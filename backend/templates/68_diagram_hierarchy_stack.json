@@ -1,0 +1,518 @@
+{
+  "id": "diagram_hierarchy_stack",
+  "name": "Diagram Hierarchy Word Stack",
+  "description": "Minimalist pure white stacked typography card alternating light sans connectors and bold anchor keywords entering sequentially (from 13.0-17.0s).",
+  "category": "mono-diagram",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "line_1",
+      "name": "Connector Line 1",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.382,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "It's about showing your",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.1,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.398,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.12,
+            "value": 0.382,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "line_2",
+      "name": "Bold Anchor 1",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.12,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.448,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Customers",
+        "fontFamily": "Inter",
+        "fontSize": 0.095,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A0A0A",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#0A0A0A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.12,
+            "value": 8.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.12,
+            "value": 0.464,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.22,
+            "value": 0.448,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "line_3",
+      "name": "Connector Line 2",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.25,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.514,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "why you're the",
+        "fontFamily": "Inter",
+        "fontSize": 0.04,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#222222",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.78,
+        "underline": false,
+        "underlineColor": "#222222",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.25,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.25,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.35,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "line_4",
+      "name": "Bold Anchor 2",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.42,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.572,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "RIGHT BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A0A0A",
+        "align": "center",
+        "letterSpacing": 0.02,
+        "lineHeight": 1.05,
+        "textTransform": "uppercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#0A0A0A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.42,
+            "value": 0.588,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.54,
+            "value": 0.572,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "line_5",
+      "name": "Closing Micro Line",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.62,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.63,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "for them.",
+        "fontFamily": "Inter",
+        "fontSize": 0.04,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#222222",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.72,
+        "underline": false,
+        "underlineColor": "#222222",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.62,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.76,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.62,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Cutout/Photo Overlay",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.86,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.32)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 1.0,
+        "height": 1.0,
+        "fit": "cover",
+        "grayscale": false,
+        "contrast": 1.1,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.91,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_11_mono_diagram.mp4",
+    "label": "Mono Diagram",
+    "start": 13.0,
+    "end": 17.0
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotionStudioProject",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "aspect",
+    "duration",
+    "fps",
+    "segments"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "aspect": {
+      "type": "object",
+      "required": [
+        "label",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 128
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 128
+        }
+      }
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [
+        24,
+        30,
+        60
+      ]
+    },
+    "audioUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audioName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "bgCenter": {
+          "type": "string"
+        },
+        "bgEdge": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "ink": {
+          "type": "string"
+        },
+        "muted": {
+          "type": "string"
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "templateId",
+          "start",
+          "end",
+          "text",
+          "layers"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "object"
+          },
+          "layers": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

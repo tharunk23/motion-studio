@@ -1,0 +1,771 @@
+{
+  "id": "doc_checklist_outro",
+  "name": "Documentary Teaser Checklist CTA",
+  "description": "Deep obsidian outro featuring a crisp Comment CTA headline, 4 blurred mystery checklist lines paired with staggered white checkbox squares, and bottom offer line (from 30.6-35.0s).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "obs_bg",
+      "name": "Obsidian Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#09090B",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "CTA Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.33,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Comment \"POS\"",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#F2F2F2",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#F2F2F2",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.3,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "blur_1",
+      "name": "Teaser Row 1",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.06,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 7,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.42,
+        "y": 0.415,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Special secret",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#D8D8DC",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#D8D8DC",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 0.55,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chk_1",
+      "name": "Checkbox 1",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.06,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.73,
+        "y": 0.415,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.088,
+        "height": 0.088,
+        "fill": "none",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.006,
+        "cornerRadius": 0.008,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.16,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.16,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "blur_2",
+      "name": "Teaser Row 2",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.12,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 7,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.42,
+        "y": 0.478,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Visual identity",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#D8D8DC",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#D8D8DC",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.55,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chk_2",
+      "name": "Checkbox 2",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.12,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.73,
+        "y": 0.478,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.088,
+        "height": 0.088,
+        "fill": "none",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.006,
+        "cornerRadius": 0.008,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "blur_3",
+      "name": "Teaser Row 3",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.18,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 7,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.42,
+        "y": 0.541,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Tone identity",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#D8D8DC",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#D8D8DC",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 0.55,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chk_3",
+      "name": "Checkbox 3",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.18,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.73,
+        "y": 0.541,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.088,
+        "height": 0.088,
+        "fill": "none",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.006,
+        "cornerRadius": 0.008,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "blur_4",
+      "name": "Teaser Row 4",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.24,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 7,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.42,
+        "y": 0.604,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Character",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#D8D8DC",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#D8D8DC",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 0.55,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chk_4",
+      "name": "Checkbox 4",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.24,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.73,
+        "y": 0.604,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.088,
+        "height": 0.088,
+        "fill": "none",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.006,
+        "cornerRadius": 0.008,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Bottom Offer Caption",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.5,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.688,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "to receive our special\nchecklist",
+        "fontFamily": "Inter",
+        "fontSize": 0.042,
+        "fontWeight": 400,
+        "fontStyle": "normal",
+        "color": "#EDEDED",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.18,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#EDEDED",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.5,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.5,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_tag",
+      "name": "Quiet Handle",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.945,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.45,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.022,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#6A6A72",
+        "align": "center",
+        "letterSpacing": 0.12,
+        "lineHeight": 1.05,
+        "textTransform": "uppercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#6A6A72",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_14_obsidian_editorial.mp4",
+    "label": "Obsidian Documentary",
+    "start": 30.6,
+    "end": 35.0
+  }
+}

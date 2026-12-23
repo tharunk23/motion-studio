@@ -1,0 +1,437 @@
+{
+  "id": "split_screen_pan",
+  "name": "Split-Screen Pan Reveal",
+  "description": "50/50 accent-and-canvas vertical split with corner crop brackets that slides horizontally to reveal the payoff line (from 0:04.5-0:06.8).",
+  "category": "transition-reveal",
+  "layers": [
+    {
+      "id": "split_panel",
+      "name": "Left Accent Panel",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.25,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.52,
+        "height": 1.04,
+        "fill": "$ACCENT",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.25,
+            "easing": "linear"
+          },
+          {
+            "t": 0.45,
+            "value": 0.25,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.78,
+            "value": -0.05,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "bracket_tl",
+      "name": "Corner Bracket TL",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.14,
+        "y": 0.14,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.8,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "shape": {
+        "kind": "bracket",
+        "width": 0.1,
+        "height": 0.06,
+        "fill": "none",
+        "stroke": "$INK",
+        "strokeWidth": 0.005,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "bracket_br",
+      "name": "Corner Bracket BR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.86,
+        "y": 0.86,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 180,
+        "opacity": 0.8,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "shape": {
+        "kind": "bracket",
+        "width": 0.1,
+        "height": 0.06,
+        "fill": "none",
+        "stroke": "$INK",
+        "strokeWidth": 0.005,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Hero Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.04,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.32,
+        "y": 0.52,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.56,
+        "height": 0.48,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.15,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.04,
+            "value": 18,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.32,
+            "value": 0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.45,
+            "value": 0.32,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.78,
+            "value": 0.22,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "First Half Text",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.56,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.68,
+        "y": 0.46,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "Every frame",
+        "fontFamily": "Inter",
+        "fontSize": 0.075,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.04,
+        "textTransform": "none",
+        "maxWidth": 0.46,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.78,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 0.68,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Revealed Line",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.46,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.62,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "tells a Story",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.095,
+        "fontWeight": 700,
+        "fontStyle": "italic",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.04,
+        "textTransform": "none",
+        "maxWidth": 0.62,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.46,
+            "value": 0.85,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.76,
+            "value": 0.56,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.46,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_label",
+      "name": "Footer Label",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.91,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.7,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "SAID OUT LOUD",
+        "fontFamily": "JetBrains Mono",
+        "fontSize": 0.024,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": 0.16,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ]
+}

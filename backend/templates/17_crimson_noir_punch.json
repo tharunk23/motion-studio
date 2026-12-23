@@ -1,0 +1,386 @@
+{
+  "id": "crimson_noir_punch",
+  "name": "Crimson Noir Interlude",
+  "description": "Deep black contrast card with soft glowing crimson corner halos, glowing white italic setup text, and sharp crimson punchline reveal (from 0:06-0:08 & 0:11-0:13).",
+  "category": "crimson-editorial",
+  "layers": [
+    {
+      "id": "noir_bg",
+      "name": "Pure Black Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.16,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#050505",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.21,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "glow_tl",
+      "name": "Crimson Corner Glow TL",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.16,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 88,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.02,
+        "y": 0.04,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.72,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.72,
+        "height": 0.85,
+        "fill": "#8A2B34",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.6,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.55,
+            "value": 0.84,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.55,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "glow_br",
+      "name": "Crimson Corner Glow BR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.16,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 88,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.98,
+        "y": 0.96,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.72,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.72,
+        "height": 0.85,
+        "fill": "#8A2B34",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.62,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.55,
+            "value": 0.82,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.52,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "White Glowing Setup",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.2,
+      "end": 0.95,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.483,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.68)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "and hope is",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 600,
+        "fontStyle": "italic",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.015,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.2,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.93,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.2,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.93,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Crimson Punchline",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.42,
+      "end": 0.95,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5345,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(150,53,62,0.75)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "not a growth plan",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 800,
+        "fontStyle": "italic",
+        "color": "#B33F4A",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#B33F4A",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.64,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.93,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.42,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.64,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.93,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_02_crimson_indigo.mp4",
+    "label": "Crimson & Indigo",
+    "start": 6.0,
+    "end": 8.0
+  }
+}

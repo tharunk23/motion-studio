@@ -1,0 +1,142 @@
+{
+  "id": "swiss_studio_outro",
+  "name": "Swiss Minimal Studio Outro",
+  "description": "Stark obsidian black outro card fading in a clean tight-tracked lowercase geometric white wordmark with subtle halo glow (from 0:13.0-0:15.1).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Pure Black Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.04,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#050505",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "brand_mark",
+      "name": "Minimal Studio Wordmark",
+      "type": "text",
+      "slotKey": "fullText",
+      "start": 0.04,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.28)",
+        "blur": 14,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "your studio",
+        "fontFamily": "Inter",
+        "fontSize": 0.095,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.06,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.04,
+            "value": 1.12,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 0.88,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.04,
+            "value": 1.12,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 0.88,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_10_swiss_red.mp4",
+    "label": "Swiss Signal-Red",
+    "start": 13.0,
+    "end": 15.1
+  }
+}

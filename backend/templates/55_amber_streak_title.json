@@ -1,0 +1,371 @@
+{
+  "id": "amber_streak_title",
+  "name": "Amber Streak Opener",
+  "description": "Deep obsidian fintech opener washed with diagonal blurred copper-amber light streaks behind a blur-to-sharp glowing center headline (from 0:00-0:01.5).",
+  "category": "amber-tech",
+  "layers": [
+    {
+      "id": "obsidian_bg",
+      "name": "Obsidian Base",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#0D0A09",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "streak_a",
+      "name": "Copper Light Beam A",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 72,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.65,
+        "y": 0.28,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -28,
+        "opacity": 0.68,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.34,
+        "height": 1.2,
+        "fill": "#BA4F2B",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.16,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.36,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.5,
+            "value": 0.56,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.74,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.26,
+            "value": 0.72,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.78,
+            "value": 0.45,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.88,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "streak_b",
+      "name": "Copper Light Beam B",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 80,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.28,
+        "y": 0.76,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 32,
+        "opacity": 0.52,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.58,
+        "height": 0.88,
+        "fill": "#D96A34",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.2,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 0.42,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.62,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.75,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.3,
+            "value": 0.55,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.75,
+            "value": 0.38,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.82,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "full_word",
+      "name": "Copper-Glow Title",
+      "type": "text",
+      "slotKey": "fullText",
+      "start": 0.04,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(217,106,52,0.58)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Contribution",
+        "fontFamily": "Inter",
+        "fontSize": 0.115,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#F3D3BE",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#F3D3BE",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.04,
+            "value": 18.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.9,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.04,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.9,
+            "value": 1.03,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 1.08,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.04,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.9,
+            "value": 1.03,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 1.08,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.9,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.4,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_09_amber_tech.mp4",
+    "label": "Amber Tech",
+    "start": 0.0,
+    "end": 1.5
+  }
+}

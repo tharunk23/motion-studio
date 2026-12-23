@@ -1,0 +1,1010 @@
+{
+  "id": "diagram_branch_map",
+  "name": "Diagram Branch Mind-Map",
+  "description": "Pure black explainer hub with 6 curved dashed arrows firing sequentially to surrounding pillars around a centered core term (from 1.5-10.5s).",
+  "category": "mono-diagram",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Pure Black Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#040404",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "hub_text",
+      "name": "Center Core Topic",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.49,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Marketing is",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.54,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.06,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.99,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "n_tl",
+      "name": "Node Top-Left",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.04,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.22,
+        "y": 0.31,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -14,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Market Research",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.32,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.12,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "n_tr",
+      "name": "Node Top-Right",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.14,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.78,
+        "y": 0.31,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 14,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Target Audience",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.32,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "n_tc",
+      "name": "Node Top-Center",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.25,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.21,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Value Proposition",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.44,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.25,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.35,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "n_bl",
+      "name": "Node Bottom-Left",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.42,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.22,
+        "y": 0.69,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 14,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Marketing Channels",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.34,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "n_br",
+      "name": "Node Bottom-Right",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.58,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.78,
+        "y": 0.69,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -14,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Content Strategy",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.34,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.58,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "n_bc",
+      "name": "Node Bottom-Center",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.72,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.79,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Marketing Campaigns",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.72,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.82,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "a_tl",
+      "name": "Arrow TL",
+      "type": "arrow",
+      "slotKey": null,
+      "start": 0.01,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "arrow": {
+        "fromLayerId": "hub_text",
+        "fromAnchor": "top",
+        "toLayerId": "n_tl",
+        "toAnchor": "bottom",
+        "style": "curved",
+        "head": "open",
+        "color": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "dashed": true,
+        "curveOffset": 0.12,
+        "drawProgress": 1.0
+      },
+      "keyframes": {
+        "drawProgress": [
+          {
+            "t": 0.01,
+            "value": 0.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.1,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "a_tr",
+      "name": "Arrow TR",
+      "type": "arrow",
+      "slotKey": null,
+      "start": 0.11,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "arrow": {
+        "fromLayerId": "hub_text",
+        "fromAnchor": "top",
+        "toLayerId": "n_tr",
+        "toAnchor": "bottom",
+        "style": "curved",
+        "head": "open",
+        "color": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "dashed": true,
+        "curveOffset": -0.12,
+        "drawProgress": 1.0
+      },
+      "keyframes": {
+        "drawProgress": [
+          {
+            "t": 0.11,
+            "value": 0.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "a_tc",
+      "name": "Arrow TC",
+      "type": "arrow",
+      "slotKey": null,
+      "start": 0.22,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "arrow": {
+        "fromLayerId": "hub_text",
+        "fromAnchor": "top",
+        "toLayerId": "n_tc",
+        "toAnchor": "bottom",
+        "style": "straight",
+        "head": "open",
+        "color": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "dashed": true,
+        "curveOffset": 0.0,
+        "drawProgress": 1.0
+      },
+      "keyframes": {
+        "drawProgress": [
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "a_bl",
+      "name": "Arrow BL",
+      "type": "arrow",
+      "slotKey": null,
+      "start": 0.39,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "arrow": {
+        "fromLayerId": "hub_text",
+        "fromAnchor": "bottom",
+        "toLayerId": "n_bl",
+        "toAnchor": "top",
+        "style": "curved",
+        "head": "open",
+        "color": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "dashed": true,
+        "curveOffset": -0.12,
+        "drawProgress": 1.0
+      },
+      "keyframes": {
+        "drawProgress": [
+          {
+            "t": 0.39,
+            "value": 0.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "a_br",
+      "name": "Arrow BR",
+      "type": "arrow",
+      "slotKey": null,
+      "start": 0.55,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "arrow": {
+        "fromLayerId": "hub_text",
+        "fromAnchor": "bottom",
+        "toLayerId": "n_br",
+        "toAnchor": "top",
+        "style": "curved",
+        "head": "open",
+        "color": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "dashed": true,
+        "curveOffset": 0.12,
+        "drawProgress": 1.0
+      },
+      "keyframes": {
+        "drawProgress": [
+          {
+            "t": 0.55,
+            "value": 0.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.66,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "a_bc",
+      "name": "Arrow BC",
+      "type": "arrow",
+      "slotKey": null,
+      "start": 0.69,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "arrow": {
+        "fromLayerId": "hub_text",
+        "fromAnchor": "bottom",
+        "toLayerId": "n_bc",
+        "toAnchor": "top",
+        "style": "straight",
+        "head": "open",
+        "color": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "dashed": true,
+        "curveOffset": 0.0,
+        "drawProgress": 1.0
+      },
+      "keyframes": {
+        "drawProgress": [
+          {
+            "t": 0.69,
+            "value": 0.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.8,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_11_mono_diagram.mp4",
+    "label": "Mono Diagram",
+    "start": 1.5,
+    "end": 10.5
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "id": "amber_triple_stack",
+  "name": "Amber Triple-Stack + Cutout",
+  "description": "Obsidian copper-streak canvas stacking a crisp white kicker, warm amber bold emphasis word, and clean bottom sub-label above a rising full-color cutout slot (from 0:01.5-0:04.5).",
+  "category": "amber-tech",
+  "layers": [
+    {
+      "id": "obsidian_bg",
+      "name": "Obsidian Base",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#0D0A09",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "streak_top",
+      "name": "Copper Beam Top",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 76,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.72,
+        "y": 0.22,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -32,
+        "opacity": 0.65,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.36,
+        "height": 1.2,
+        "fill": "#BA4F2B",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.16,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.58,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.48,
+            "value": 0.74,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.62,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 0.6,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 0.72,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.84,
+            "value": 0.2,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Top White Kicker",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.06,
+      "end": 0.88,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4003,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Daily",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.01,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.06,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.15,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 16.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Copper Emphasis Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.14,
+      "end": 0.88,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4657,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(224,120,67,0.55)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Loyalty Point",
+        "fontFamily": "Inter",
+        "fontSize": 0.115,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#E88B5D",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.92,
+        "underline": false,
+        "underlineColor": "#E88B5D",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.14,
+            "value": 14.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "sub_label",
+      "name": "Bottom Sub-Label",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.3,
+      "end": 0.88,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5312,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.9,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Accrual",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#EAEAE6",
+        "align": "center",
+        "letterSpacing": -0.01,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#EAEAE6",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.3,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.46,
+            "value": 0.92,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 0.92,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.3,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Lower Hero Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.04,
+      "end": 0.88,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.52,
+        "y": 0.78,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 30,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.78,
+        "height": 0.46,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.08,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.04,
+            "value": 0.86,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.22,
+            "value": 0.78,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.04,
+            "value": 16.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.12,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.79,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_09_amber_tech.mp4",
+    "label": "Amber Tech",
+    "start": 1.5,
+    "end": 4.5
+  }
+}

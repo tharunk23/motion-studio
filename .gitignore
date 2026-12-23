@@ -1,0 +1,29 @@
+# Dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+*.tsbuildinfo
+
+# Python virtual environment & caches
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime storage & private assets
+backend/storage/
+doomsday_images/
+
+# Environment secrets (keep .env.example)
+.env
+backend/.env
+frontend/.env
+.env.local
+.env.*.local
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

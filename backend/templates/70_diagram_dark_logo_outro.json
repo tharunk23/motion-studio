@@ -1,0 +1,322 @@
+{
+  "id": "diagram_dark_logo_outro",
+  "name": "Diagram Black Logo Flip Outro",
+  "description": "Pure black brand sign-off flipping up a sharp geometric monogram slot and clean uppercase wordmark (from 21.8-23.7s).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Pure Black Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#000000",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Brand Logo Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.46,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.46,
+        "height": 0.28,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.1,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.05,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.0,
+            "value": -14.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "brand_mark",
+      "name": "Geometric Brand Emblem",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.5,
+        "y": 0.45,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "M",
+        "fontFamily": "Inter",
+        "fontSize": 0.24,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.06,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.05,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.0,
+            "value": -14.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "brand_name",
+      "name": "Brand Wordmark",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.12,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.57,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "YOUR STUDIO",
+        "fontFamily": "Inter",
+        "fontSize": 0.04,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": 0.14,
+        "lineHeight": 1.05,
+        "textTransform": "uppercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.42,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.12,
+            "value": 0.59,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 0.57,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_11_mono_diagram.mp4",
+    "label": "Mono Diagram",
+    "start": 21.8,
+    "end": 23.7
+  }
+}

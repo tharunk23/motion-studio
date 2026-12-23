@@ -1,0 +1,651 @@
+{
+  "id": "scarlet_product_card",
+  "name": "Scarlet Product Showcase Card",
+  "description": "Deep wine backdrop holding a rounded white product showcase card with repeating bold crimson brand watermark, bursting cutout slot, and bottom UI chip bar (from 0:21-0:24).",
+  "category": "scarlet-cinema",
+  "layers": [
+    {
+      "id": "wine_bg",
+      "name": "Deep Wine Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#270104",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "showcase_card",
+      "name": "White Product Card",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.46,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 32,
+        "offsetX": 0,
+        "offsetY": 18
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.72,
+        "height": 0.52,
+        "fill": "#F2F2EE",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.035,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.98,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.02,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.97,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.98,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.02,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.97,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.5,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.46,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "brand_repeat",
+      "name": "Card Watermark Word",
+      "type": "text",
+      "slotKey": "bgWord",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.46,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.165,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#7D060B",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.88,
+        "textTransform": "uppercase",
+        "maxWidth": 0.68,
+        "underline": false,
+        "underlineColor": "#7D060B",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.5,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.46,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.98,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.02,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.97,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.98,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.02,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.97,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Product Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.46,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -10,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.42)",
+        "blur": 30,
+        "offsetX": 0,
+        "offsetY": 18
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.68,
+        "height": 0.32,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.12,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.98,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.04,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.99,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.98,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.04,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": 0.99,
+            "easing": "linear"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.0,
+            "value": -10.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": -7.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.95,
+            "value": -11.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.5,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.46,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chip_left",
+      "name": "Left Action Chip",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.32,
+        "y": 0.655,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.32,
+        "height": 0.085,
+        "fill": "#EAEAE6",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.015,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.32,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.32,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.28,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chip_right",
+      "name": "Right Action Chip",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.68,
+        "y": 0.655,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.32,
+        "height": 0.085,
+        "fill": "#EAEAE6",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.015,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.68,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.68,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.64,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chip_left_txt",
+      "name": "Left Chip Label",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.32,
+        "y": 0.655,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "VIEW",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#260204",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.28,
+        "underline": false,
+        "underlineColor": "#260204",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.32,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.32,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.28,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "chip_right_txt",
+      "name": "Right Chip Label",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.68,
+        "y": 0.655,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "BUY",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#260204",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.28,
+        "underline": false,
+        "underlineColor": "#260204",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.68,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.68,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.9,
+            "value": 0.64,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 21.0,
+    "end": 24.0
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "centered_emblem_rule",
+  "name": "Centered Emblem + Rule",
+  "description": "Engraving-style central zoom cutout with bold phrase and sharp underline rule cutting across the middle (from 0:09.0-0:10.3).",
+  "category": "emotional-climax",
+  "layers": [
+    {
+      "id": "emblem_ring",
+      "name": "Subtle Halo Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.65,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.64,
+        "height": 0.64,
+        "fill": "none",
+        "stroke": "$ACCENT",
+        "strokeWidth": 0.012,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.65,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.05,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.65,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.05,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Center Emblem Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.25)",
+        "blur": 34,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.52,
+        "height": 0.44,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.25,
+        "brightness": 1.05,
+        "halftone": true,
+        "flipX": false
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.62,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.62,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 18,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.35,
+            "value": 0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "full_text",
+      "name": "Center Statement",
+      "type": "text",
+      "slotKey": "fullText",
+      "start": 0.08,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "It's a feeling.",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.11,
+        "fontWeight": 800,
+        "fontStyle": "italic",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.02,
+        "textTransform": "none",
+        "maxWidth": 0.9,
+        "underline": true,
+        "underlineColor": "$ACCENT",
+        "underlineThickness": 0.014,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.08,
+            "value": 0.92,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.08,
+            "value": 0.92,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ]
+}

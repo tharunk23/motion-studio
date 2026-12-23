@@ -1,0 +1,384 @@
+{
+  "id": "swiss_monolith_plinth",
+  "name": "Swiss Monolith Plinth Showcase",
+  "description": "Minimalist studio gray stage featuring a rising matte-black monolith plinth, optional cutout slot perched on top, and crisp tiny black copy floating in the negative space (from 0:04.5-0:05.5).",
+  "category": "swiss-red",
+  "layers": [
+    {
+      "id": "gray_bg",
+      "name": "Studio Gray Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#D2D2CE",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "plinth_top",
+      "name": "Plinth Top Cap",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 5,
+      "transform": {
+        "x": 0.5,
+        "y": 0.59,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.44,
+        "height": 0.036,
+        "fill": "#E4E4E0",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.615,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 0.59,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "black_plinth",
+      "name": "Black Monolith Column",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 1.06,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.3)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": -8
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.44,
+        "height": 0.92,
+        "fill": "#090909",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 1.085,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Plinth Subject Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.04,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 8
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.36,
+        "height": 0.22,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.25,
+        "brightness": 0.95,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.525,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Minimal Upper Statement",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.3128,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "the thing you",
+        "fontFamily": "Inter",
+        "fontSize": 0.048,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "lowercase",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.35,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 5.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Emphasis Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.22,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.3738,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "see",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A0A0A",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#0A0A0A",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.4,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.22,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_10_swiss_red.mp4",
+    "label": "Swiss Signal-Red",
+    "start": 4.5,
+    "end": 5.5
+  }
+}

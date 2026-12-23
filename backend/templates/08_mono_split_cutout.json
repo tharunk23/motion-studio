@@ -1,0 +1,614 @@
+{
+  "id": "mono_split_cutout",
+  "name": "Mono Split Cutout",
+  "description": "Centered monochrome object cutout framed between top and bottom stacked typography with subtle corner brackets (from 0:03-0:06 & 0:19-0:21).",
+  "category": "mono-editorial",
+  "layers": [
+    {
+      "id": "brand_header",
+      "name": "Top Brand Wordmark",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.055,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.6,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "grid_bracket_tl",
+      "name": "Frame Tick TL",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.06,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.16,
+        "y": 0.31,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.22,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.1)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "bracket",
+        "width": 0.06,
+        "height": 0.04,
+        "fill": "none",
+        "stroke": "$INK",
+        "strokeWidth": 0.003,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 0.22,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.22,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "grid_bracket_br",
+      "name": "Frame Tick BR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.06,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.84,
+        "y": 0.69,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 180,
+        "opacity": 0.22,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.1)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "bracket",
+        "width": 0.06,
+        "height": 0.04,
+        "fill": "none",
+        "stroke": "$INK",
+        "strokeWidth": 0.003,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 0.22,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.22,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Center Object Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.02,
+      "end": 0.97,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 32,
+        "offsetX": 0,
+        "offsetY": 18
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.82,
+        "height": 0.36,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.18,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.02,
+            "value": 1.55,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 1.03,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 1.12,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.02,
+            "value": 1.55,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 1.03,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 1.12,
+            "easing": "linear"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.02,
+            "value": -10.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 1.5,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.02,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.95,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.02,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.09,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.97,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Top Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.12,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.27,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "Not every Business",
+        "fontFamily": "Inter",
+        "fontSize": 0.092,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 0.98,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.12,
+            "value": 0.305,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 0.27,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.27,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.12,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.32,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.95,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.26,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Bottom Payoff",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.38,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.74,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "Wants the Same Thing",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.38,
+            "value": 0.775,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.58,
+            "value": 0.74,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.74,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.38,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.95,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_01_mono_editorial.mp4",
+    "label": "Mono Editorial",
+    "start": 3.0,
+    "end": 6.0
+  }
+}

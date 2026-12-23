@@ -1,0 +1,571 @@
+{
+  "id": "editorial_dual_corner_focus",
+  "name": "Opposite-Corner Depth Frame",
+  "description": "Asymmetric depth-of-field editorial layout with blurred top-left accent orb and large sharp bottom-right cutout framing centered punchy typography (from 0:27-0:29).",
+  "category": "mono-editorial",
+  "layers": [
+    {
+      "id": "ivory_bg",
+      "name": "Ivory Studio Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F8F8F2",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "brand_header",
+      "name": "Top Brand Wordmark",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.055,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.6,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "corner_orb_tl",
+      "name": "Depth Orb Top-Left",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.1,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 14,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.04,
+        "y": 0.24,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.82,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.36,
+        "height": 0.36,
+        "fill": "#B9B9B9",
+        "stroke": "#2A2A2A",
+        "strokeWidth": 0.06,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.1,
+            "value": 0.21,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.84,
+            "value": 0.25,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.1,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.82,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.82,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.25,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.1,
+            "value": 22.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 12.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 12.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 26.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Bottom-Right Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.1,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.78,
+        "y": 0.72,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 30,
+        "offsetX": -10,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.68,
+        "height": 0.44,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.2,
+        "brightness": 1.02,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.1,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.26,
+            "value": 0.78,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.1,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.1,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.1,
+            "value": 14.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.1,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.25,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Center Setup Line",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.12,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4253,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "It just",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#262626",
+        "align": "center",
+        "letterSpacing": -0.015,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#262626",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.12,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Bold Reveal Line",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.22,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4907,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Exposes it",
+        "fontFamily": "Inter",
+        "fontSize": 0.115,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.22,
+            "value": 14.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.22,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.42,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.22,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.42,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_04_mono_pushpin.mp4",
+    "label": "Editorial Push-Pin",
+    "start": 27.0,
+    "end": 29.0
+  }
+}

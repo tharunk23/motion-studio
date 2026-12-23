@@ -1,0 +1,534 @@
+{
+  "id": "accent_card_reveal",
+  "name": "Accent Card Reveal",
+  "description": "Tilted yellow card behind foreground cutout with repeating faded background typography and micro corner labels (from 0:00-0:01.8).",
+  "category": "editorial-hero",
+  "layers": [
+    {
+      "id": "bg_word_top",
+      "name": "BG Repeating Text Top",
+      "type": "text",
+      "slotKey": "bgWord",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 1,
+      "transform": {
+        "x": 0.5,
+        "y": 0.23,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.14,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "STORYTELLING",
+        "fontFamily": "Inter",
+        "fontSize": 0.19,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.9,
+        "textTransform": "uppercase",
+        "maxWidth": 1.2,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.006,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.56,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.44,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.25,
+            "value": 0.15,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "bg_word_bottom",
+      "name": "BG Repeating Text Bottom",
+      "type": "text",
+      "slotKey": "bgWord",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 1,
+      "transform": {
+        "x": 0.5,
+        "y": 0.77,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.12,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "STORYTELLING",
+        "fontFamily": "Inter",
+        "fontSize": 0.19,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.9,
+        "textTransform": "uppercase",
+        "maxWidth": 1.2,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.006,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.42,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.58,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_card",
+      "name": "Tilted Accent Square",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 5,
+      "transform": {
+        "x": 0.5,
+        "y": 0.51,
+        "scaleX": 0.9,
+        "scaleY": 0.9,
+        "rotation": -11,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.18)",
+        "blur": 30,
+        "offsetX": 0,
+        "offsetY": 18
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.58,
+        "height": 0.34,
+        "fill": "$ACCENT",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.03,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.1,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.32,
+            "value": 1.0,
+            "easing": "easeOut"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.1,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.32,
+            "value": 1.0,
+            "easing": "easeOut"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.0,
+            "value": -28,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.35,
+            "value": -9,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": -4,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Hero Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.05,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.5,
+        "y": 0.53,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 34,
+        "offsetX": 0,
+        "offsetY": 22
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.62,
+        "height": 0.44,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.18,
+        "brightness": 1.02,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.08,
+            "value": 0.68,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.42,
+            "value": 0.52,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Lead Phrase",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.38,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "Editing is like",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.06,
+        "textTransform": "none",
+        "maxWidth": 0.85,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.006,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.43,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 0.38,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Emphasis Phrase",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.14,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.64,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "storytelling.",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.102,
+        "fontWeight": 800,
+        "fontStyle": "italic",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.006,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.14,
+            "value": 0.78,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.14,
+            "value": 0.78,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "micro_tl",
+      "name": "Micro Corner Label",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.18,
+        "y": 0.08,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.6,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "VOL. 01 // EDIT",
+        "fontFamily": "JetBrains Mono",
+        "fontSize": 0.022,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": 0.08,
+        "lineHeight": 1.2,
+        "textTransform": "uppercase",
+        "maxWidth": 0.35,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ]
+}

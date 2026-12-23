@@ -1,0 +1,374 @@
+{
+  "id": "doc_circle_portrait",
+  "name": "Documentary Circle Portrait",
+  "description": "Warm parchment editorial spotlight with a bold centered dark disc framing an optional portrait cutout behind an overlapping classic serif title (from 11.2-13.0s).",
+  "category": "obsidian-doc",
+  "layers": [
+    {
+      "id": "parch_bg",
+      "name": "Warm Parchment Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#C7C2B9",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "portrait_disc",
+      "name": "Dark Portrait Medallion",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.48,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.58,
+        "height": 0.58,
+        "fill": "#1E1E1E",
+        "stroke": "#EAE6DF",
+        "strokeWidth": 0.004,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Portrait Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.48,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.32)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.54,
+        "height": 0.34,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.18,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Overlapping Serif Name",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.545,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "Al Ries",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.148,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_tag",
+      "name": "Quiet Handle",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.945,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.45,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.022,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#3A3834",
+        "align": "center",
+        "letterSpacing": 0.12,
+        "lineHeight": 1.05,
+        "textTransform": "uppercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#3A3834",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_14_obsidian_editorial.mp4",
+    "label": "Obsidian Documentary",
+    "start": 11.2,
+    "end": 13.0
+  }
+}

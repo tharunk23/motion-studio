@@ -1,0 +1,972 @@
+{
+  "id": "clean_grid_split",
+  "name": "Clean Grid Split Cutout",
+  "description": "Minimalist off-white canvas with a subtle center graph-paper grid, floating product cutout, bold top/bottom stacked text, and quiet footer watermark (from 0:00-0:04).",
+  "category": "clean-explainer",
+  "layers": [
+    {
+      "id": "paper_bg",
+      "name": "Clean Off-White Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F3F3F3",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "center_grid",
+      "name": "Graph Paper Grid",
+      "type": "compound",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.14,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 1.0,
+            "value": -0.35,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.14,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.14,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "gh_1",
+          "name": "Grid H1",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0,
+            "y": -0.1,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "line",
+            "width": 0.68,
+            "height": 0.002,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gh_2",
+          "name": "Grid H2",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0,
+            "y": -0.05,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "line",
+            "width": 0.68,
+            "height": 0.002,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gh_3",
+          "name": "Grid H3",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0,
+            "y": 0.0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "line",
+            "width": 0.68,
+            "height": 0.002,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gh_4",
+          "name": "Grid H4",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0,
+            "y": 0.05,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "line",
+            "width": 0.68,
+            "height": 0.002,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gh_5",
+          "name": "Grid H5",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0,
+            "y": 0.1,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "line",
+            "width": 0.68,
+            "height": 0.002,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gv_1",
+          "name": "Grid V1",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": -0.32,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.002,
+            "height": 0.42,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gv_2",
+          "name": "Grid V2",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": -0.16,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.002,
+            "height": 0.42,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gv_3",
+          "name": "Grid V3",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0.0,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.002,
+            "height": 0.42,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gv_4",
+          "name": "Grid V4",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0.16,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.002,
+            "height": 0.42,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "gv_5",
+          "name": "Grid V5",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": true,
+          "blur": 0,
+          "zIndex": 2,
+          "transform": {
+            "x": 0.32,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.002,
+            "height": 0.42,
+            "fill": "#444444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lead_text",
+      "name": "Top Stacked Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.31,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "you can make\npeople buy",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#262626",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.98,
+        "textTransform": "lowercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#262626",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.33,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.31,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.45,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.2,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 1.0,
+            "value": -0.38,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.25,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.9,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Center Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.04,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.5,
+        "y": 0.495,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.26)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.54,
+        "height": 0.2,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.12,
+        "brightness": 1.02,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.04,
+            "value": -0.15,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 1.0,
+            "value": -0.35,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.04,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.04,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.1,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.87,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 10.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Bottom Stacked Payoff",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.3,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.64,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "without saying a\nWORD",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#2A2A2A",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#2A2A2A",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.3,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.52,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.3,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.46,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.9,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.3,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.87,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 1.0,
+            "value": -0.38,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_url",
+      "name": "Quiet Footer Domain",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.88,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.32,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "yourbrand.com",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#555555",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.7,
+        "underline": false,
+        "underlineColor": "#555555",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_05_clean_explainer.mp4",
+    "label": "Clean Explainer",
+    "start": 0.0,
+    "end": 4.0
+  }
+}

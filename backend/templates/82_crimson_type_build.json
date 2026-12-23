@@ -1,0 +1,304 @@
+{
+  "id": "crimson_type_build",
+  "name": "Crimson Sequential Word Build",
+  "description": "Pure black minimalist kinetic build revealing white setup, red connector, and final anchor line resolving from crimson to pure white (from 6.6-8.3s).",
+  "category": "crimson-noir",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Pure Black Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#020202",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_glow",
+      "name": "Intro Glow Phrase",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.22,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(214,60,55,0.62)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "it needs",
+        "fontFamily": "Inter",
+        "fontSize": 0.125,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#F3A6A2",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#F3A6A2",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Build Line 1",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.26,
+      "end": 0.88,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.468,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "it needs",
+        "fontFamily": "Inter",
+        "fontSize": 0.068,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.26,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_red",
+      "name": "Red Highlight Reveal",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.42,
+      "end": 0.62,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 15,
+      "transform": {
+        "x": 0.5,
+        "y": 0.532,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "consistency",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#D61914",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#D61914",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.56,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.62,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Final White Lock",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.56,
+      "end": 0.88,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.532,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "consistency",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.64,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_13_crimson_noir.mp4",
+    "label": "Crimson Noir",
+    "start": 6.6,
+    "end": 8.3
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "id": "scarlet_noir_grid",
+  "name": "Scarlet Noir Hairline Statement",
+  "description": "Deep black cinema card framed by thin hairline borders and ambient red mist highlighting a glowing crimson headline above crisp white sub-copy (from 0:08-0:11).",
+  "category": "scarlet-cinema",
+  "layers": [
+    {
+      "id": "noir_bg",
+      "name": "Pure Noir Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#060405",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "red_mist",
+      "name": "Ambient Crimson Mist",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 90,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.48,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.52,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.9,
+        "height": 0.48,
+        "fill": "#7B070C",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.25,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.35,
+            "value": 0.62,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.72,
+            "value": 0.36,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "line_top",
+      "name": "Frame Hairline Top",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.375,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.28,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "line",
+        "width": 1.04,
+        "height": 0.002,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "line_bottom",
+      "name": "Frame Hairline Bottom",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.615,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.28,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "line",
+        "width": 1.04,
+        "height": 0.002,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "line_left",
+      "name": "Frame Hairline Left",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.075,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.2,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.002,
+        "height": 1.04,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "line_right",
+      "name": "Frame Hairline Right",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.925,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.2,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.002,
+        "height": 1.04,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Glowing Crimson Statement",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.1,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.495,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(210,20,28,0.68)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "THEY WERE\nALWAYS THERE",
+        "fontFamily": "Inter",
+        "fontSize": 0.11,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#C9151B",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 0.95,
+        "textTransform": "uppercase",
+        "maxWidth": 0.82,
+        "underline": false,
+        "underlineColor": "#C9151B",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.1,
+            "value": 14.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.1,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.26,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.7,
+            "value": 0.32,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.1,
+            "value": 0.495,
+            "easing": "linear"
+          },
+          {
+            "t": 0.5,
+            "value": 0.495,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.7,
+            "value": 0.445,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.1,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.7,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.1,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.7,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Crisp White Subline",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.48,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.665,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "you just never noticed",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#EAEAE6",
+        "align": "center",
+        "letterSpacing": -0.015,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.82,
+        "underline": false,
+        "underlineColor": "#EAEAE6",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.48,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.7,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.48,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.48,
+            "value": 0.685,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.7,
+            "value": 0.655,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 8.0,
+    "end": 11.0
+  }
+}

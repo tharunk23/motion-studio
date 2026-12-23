@@ -1,0 +1,532 @@
+{
+  "id": "scarlet_magazine_column",
+  "name": "Scarlet Magazine Column Poster",
+  "description": "Editorial light-gray poster split by a tall blood-crimson vertical column, thin crimson border frame, stacked condensed white title, and overlapping cutout slot (from 0:38-0:39).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "poster_bg",
+      "name": "Editorial Gray Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#DADADA",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "crimson_col",
+      "name": "Crimson Vertical Column",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.17,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.56,
+        "height": 0.98,
+        "fill": "#850002",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.14,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.17,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.17,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": -0.55,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.8,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "frame_outline",
+      "name": "Thin Crimson Poster Frame",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.86,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.5,
+        "y": 0.25,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.72,
+        "height": 0.88,
+        "fill": "none",
+        "stroke": "#850002",
+        "strokeWidth": 0.003,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.25,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.25,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": -0.45,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.85,
+            "easing": "linear"
+          },
+          {
+            "t": 0.8,
+            "value": 0.85,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Column Display Title",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.08,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.125,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "ARCHITECTURE\nOF THE MIND",
+        "fontFamily": "Inter",
+        "fontSize": 0.068,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#EAEAE6",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.02,
+        "textTransform": "uppercase",
+        "maxWidth": 0.52,
+        "underline": false,
+        "underlineColor": "#EAEAE6",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.26,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.08,
+            "value": 0.15,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.26,
+            "value": 0.125,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.125,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": -0.35,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Column Subtitle",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.14,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.39,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.92,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "They didn't find you.\nYou were already inside them.",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#F0F0EC",
+        "align": "center",
+        "letterSpacing": -0.01,
+        "lineHeight": 1.25,
+        "textTransform": "none",
+        "maxWidth": 0.5,
+        "underline": false,
+        "underlineColor": "#F0F0EC",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 0.92,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 0.92,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.14,
+            "value": 0.39,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.39,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": -0.15,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Overlapping Center Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.06,
+      "end": 0.86,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.62,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.72,
+        "height": 0.34,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.08,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.06,
+            "value": 0.72,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.26,
+            "value": 0.62,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.62,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": -0.25,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.78,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 38.0,
+    "end": 39.5
+  }
+}

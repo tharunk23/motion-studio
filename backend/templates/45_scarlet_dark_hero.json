@@ -1,0 +1,437 @@
+{
+  "id": "scarlet_dark_hero",
+  "name": "Scarlet Dark Portrait Glow",
+  "description": "Obsidian dark canvas with subtle crimson ambient halo, crisp white kicker, glowing scarlet uppercase headline, and low-key portrait cutout slot (from 0:02-0:04).",
+  "category": "scarlet-cinema",
+  "layers": [
+    {
+      "id": "noir_bg",
+      "name": "Obsidian Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#090A0B",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "crimson_halo",
+      "name": "Ambient Scarlet Glow",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 90,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.25,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.42,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.8,
+        "height": 0.45,
+        "fill": "#9C090F",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.08,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.58,
+            "value": 0.18,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.84,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Crisp White Kicker",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.32,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.16,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "HEARING IT",
+        "fontFamily": "Inter",
+        "fontSize": 0.036,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#EAEAE6",
+        "align": "center",
+        "letterSpacing": 0.08,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#EAEAE6",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.32,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.32,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.46,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.32,
+            "value": 0.175,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.46,
+            "value": 0.16,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Glowing Scarlet Display",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.58,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.23,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(200,30,36,0.72)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "EVERYWHERE",
+        "fontFamily": "Inter",
+        "fontSize": 0.118,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#CE181E",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 0.94,
+        "textTransform": "uppercase",
+        "maxWidth": 0.92,
+        "underline": false,
+        "underlineColor": "#CE181E",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.58,
+            "value": 12.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.58,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.58,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.58,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.76,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Low-Key Portrait Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.08,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.67,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 38,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.92,
+        "height": 0.68,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.12,
+        "brightness": 0.9,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.08,
+            "value": 1.06,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.08,
+            "value": 1.06,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.08,
+            "value": 0.72,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 0.67,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 2.0,
+    "end": 4.0
+  }
+}

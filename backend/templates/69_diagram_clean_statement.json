@@ -1,0 +1,431 @@
+{
+  "id": "diagram_clean_statement",
+  "name": "Diagram Clean 2-Phase Statement",
+  "description": "Stark white editorial beat flipping smoothly from a short intro phrase to a bold centered 3-line statement (from 18.0-21.8s).",
+  "category": "mono-diagram",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "phase1_top",
+      "name": "Intro Connector",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.16,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.46,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "you need to",
+        "fontFamily": "Inter",
+        "fontSize": 0.046,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.4,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.06,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.13,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "phase1_bold",
+      "name": "Intro Focus Word",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.05,
+      "end": 0.16,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.52,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Study",
+        "fontFamily": "Inter",
+        "fontSize": 0.092,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A0A0A",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#0A0A0A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.05,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.1,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.13,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Statement Lead",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.18,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "and know your",
+        "fontFamily": "Inter",
+        "fontSize": 0.048,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.18,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Statement Core",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.42,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.502,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "MARKETING GAME",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A0A0A",
+        "align": "center",
+        "letterSpacing": -0.01,
+        "lineHeight": 1.05,
+        "textTransform": "uppercase",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#0A0A0A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.54,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.42,
+            "value": 0.522,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.54,
+            "value": 0.502,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "micro_sub",
+      "name": "Statement Payoff",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.58,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.564,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "inside out.",
+        "fontFamily": "Inter",
+        "fontSize": 0.054,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#1A1A1A",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#1A1A1A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.58,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.58,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.7,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_11_mono_diagram.mp4",
+    "label": "Mono Diagram",
+    "start": 18.0,
+    "end": 21.8
+  }
+}

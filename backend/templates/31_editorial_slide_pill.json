@@ -1,0 +1,706 @@
+{
+  "id": "editorial_slide_pill",
+  "name": "Pinned Slide-to-Action Pill",
+  "description": "Warm ivory callout with a cobalt push-pin, bold stacked heading, and an animated rounded capsule slider pill with gliding white knob (from 0:20-0:21).",
+  "category": "mono-editorial",
+  "layers": [
+    {
+      "id": "ivory_bg",
+      "name": "Ivory Studio Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F8F8F2",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "blue_pushpin",
+      "name": "Cobalt Push-Pin",
+      "type": "compound",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.89,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.34,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -10,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.26)",
+        "blur": 12,
+        "offsetX": 4,
+        "offsetY": 6
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "pin_top",
+          "name": "Pin Cap",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 18,
+          "transform": {
+            "x": 0,
+            "y": -0.025,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.078,
+            "height": 0.022,
+            "fill": "#1D63B8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0.01,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "pin_body",
+          "name": "Pin Neck",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 18,
+          "transform": {
+            "x": 0,
+            "y": -0.008,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.044,
+            "height": 0.052,
+            "fill": "#17509A",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0.008,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "pin_base",
+          "name": "Pin Collar",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 18,
+          "transform": {
+            "x": 0,
+            "y": 0.009,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.076,
+            "height": 0.018,
+            "fill": "#1D63B8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0.01,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "pin_needle",
+          "name": "Pin Needle",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 17,
+          "transform": {
+            "x": 0,
+            "y": 0.025,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 180,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "triangle",
+            "width": 0.012,
+            "height": 0.048,
+            "fill": "#555555",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lead_text",
+      "name": "Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.89,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.3977,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Conversion",
+        "fontFamily": "Inter",
+        "fontSize": 0.092,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Subtitle",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.0,
+      "end": 0.89,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.458,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Systems",
+        "fontFamily": "Inter",
+        "fontSize": 0.048,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#2A2A2A",
+        "align": "center",
+        "letterSpacing": -0.015,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#2A2A2A",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "slider_track",
+      "name": "Slider Capsule Track",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.89,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.535,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.18)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.6,
+        "height": 0.155,
+        "fill": "#9C9C9C",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0.078,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "slider_label",
+      "name": "Slider Prompt Text",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 0.89,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.54,
+        "y": 0.535,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Slide to answer",
+        "fontFamily": "Inter",
+        "fontSize": 0.036,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#EFEFEF",
+        "align": "center",
+        "letterSpacing": 0.0,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.44,
+        "underline": false,
+        "underlineColor": "#EFEFEF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.88,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.68,
+            "value": 0.35,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "slider_knob",
+      "name": "Gliding White Knob",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.89,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.275,
+        "y": 0.535,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.22)",
+        "blur": 10,
+        "offsetX": 0,
+        "offsetY": 3
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.132,
+        "height": 0.132,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.275,
+            "easing": [
+              0.45,
+              0,
+              0.55,
+              1
+            ]
+          },
+          {
+            "t": 0.74,
+            "value": 0.48,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_04_mono_pushpin.mp4",
+    "label": "Editorial Push-Pin",
+    "start": 20.0,
+    "end": 21.5
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "id": "scarlet_dot_contrast",
+  "name": "Scarlet Editorial Gold Dot",
+  "description": "Warm paper poster pairing a tight setup line over a bold condensed uppercase statement with a sharp amber-gold accent dot and subtle corner circles (from 0:26-0:28).",
+  "category": "scarlet-cinema",
+  "layers": [
+    {
+      "id": "warm_bg",
+      "name": "Warm Paper Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#EAEAE5",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "gold_dot_top",
+      "name": "Gold Accent Dot TR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.12,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.85,
+        "y": 0.25,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.088,
+        "height": 0.088,
+        "fill": "#E0A81E",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.12,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 0.85,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "gold_dot_bottom",
+      "name": "Gold Orb Bottom",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.26,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.68,
+        "y": 0.82,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.36,
+        "height": 0.36,
+        "fill": "#E0A81E",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.26,
+            "value": 0.45,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.26,
+            "value": 0.45,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.26,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.48,
+            "value": 0.82,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Setup Phrase",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.14,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4322,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "you think it's a",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#1E1E1E",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#1E1E1E",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.14,
+            "value": 0.4,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Bold Display Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.36,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5011,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "COINCIDENCE.",
+        "fontFamily": "Inter",
+        "fontSize": 0.118,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.94,
+        "textTransform": "uppercase",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.36,
+            "value": 12.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.58,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.36,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "micro_note",
+      "name": "Micro Sub-Definition",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.52,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5628,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "a remarkable, unplanned occurrence of events",
+        "fontFamily": "Inter",
+        "fontSize": 0.025,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#333333",
+        "align": "center",
+        "letterSpacing": 0.01,
+        "lineHeight": 1.2,
+        "textTransform": "none",
+        "maxWidth": 0.72,
+        "underline": false,
+        "underlineColor": "#333333",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.52,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.58,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 26.0,
+    "end": 28.0
+  }
+}

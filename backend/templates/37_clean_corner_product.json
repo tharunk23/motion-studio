@@ -1,0 +1,489 @@
+{
+  "id": "clean_corner_product",
+  "name": "Clean Diagonal Corner Product",
+  "description": "Crisp off-white editorial frame with clean upper headline stack and an oversized angled grayscale product cutout rising from the bottom-right corner (from 0:36-0:43).",
+  "category": "clean-explainer",
+  "layers": [
+    {
+      "id": "paper_bg",
+      "name": "Clean Off-White Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F3F3F3",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Primary Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.24,
+      "end": 0.84,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.28,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "when your\nproduct appears",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#262626",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 1.02,
+        "textTransform": "lowercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#262626",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.7,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.82,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.24,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.7,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.82,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.24,
+            "value": 0.3,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.28,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.28,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.82,
+            "value": -0.1,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Sub-Line Payoff",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.44,
+      "end": 0.84,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.375,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "doesn't feel like sale",
+        "fontFamily": "Inter",
+        "fontSize": 0.052,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#383838",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "lowercase",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#383838",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.44,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.58,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.7,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.82,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.56,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.7,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.82,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.44,
+            "value": 0.39,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.56,
+            "value": 0.375,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.375,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.82,
+            "value": -0.02,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Angled Product Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.22,
+      "end": 0.84,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.62,
+        "y": 0.72,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -32,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.22)",
+        "blur": 30,
+        "offsetX": -10,
+        "offsetY": 16
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.96,
+        "height": 0.56,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.08,
+        "brightness": 1.02,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.22,
+            "value": 1.05,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.72,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.72,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.82,
+            "value": -0.05,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.22,
+            "value": 0.78,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.62,
+            "easing": "linear"
+          },
+          {
+            "t": 0.68,
+            "value": 0.62,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.82,
+            "value": 0.08,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_url",
+      "name": "Quiet Footer Domain",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.88,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.32,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "yourbrand.com",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#555555",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.7,
+        "underline": false,
+        "underlineColor": "#555555",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_05_clean_explainer.mp4",
+    "label": "Clean Explainer",
+    "start": 36.0,
+    "end": 43.0
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "id": "strobe_dark_pulse",
+  "name": "Strobe Dark Mono Pulse",
+  "description": "Minimal pure black Swiss brutalist card featuring glowing tight-tracked white typography with subtle blur-to-sharp scale pulse (from 0:04-0:07.5).",
+  "category": "bw-strobe",
+  "layers": [
+    {
+      "id": "bg_black",
+      "name": "Pure Black Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#040404",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "full_word",
+      "name": "Centered Glowing Word",
+      "type": "text",
+      "slotKey": "fullText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.52)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "precision",
+        "fontFamily": "Inter",
+        "fontSize": 0.135,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#F6F6F6",
+        "align": "center",
+        "letterSpacing": -0.055,
+        "lineHeight": 0.96,
+        "textTransform": "lowercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#F6F6F6",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 10.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.118,
+            "value": 6.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.17,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.353,
+            "value": 6.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.4,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.559,
+            "value": 6.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.61,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.765,
+            "value": 6.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.82,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.86,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.1,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.118,
+            "value": 1.06,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.206,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.353,
+            "value": 1.07,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.441,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.559,
+            "value": 1.07,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.647,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.765,
+            "value": 1.08,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.853,
+            "value": 1.02,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.86,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.1,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.118,
+            "value": 1.06,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.206,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.353,
+            "value": 1.07,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.441,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.559,
+            "value": 1.07,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.647,
+            "value": 0.96,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.765,
+            "value": 1.08,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.853,
+            "value": 1.02,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "mark_white",
+      "name": "Monogram Light",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.9,
+        "y": 0.04,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.45,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "MS",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.2,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_06_bw_strobe.mp4",
+    "label": "B&W Strobe",
+    "start": 4.0,
+    "end": 7.5
+  }
+}

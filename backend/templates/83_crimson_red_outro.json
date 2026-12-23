@@ -1,0 +1,412 @@
+{
+  "id": "crimson_red_outro",
+  "name": "Crimson Red\u2192White Brand Outro",
+  "description": "Signal-red dot-pop wordmark reveal smoothly inverting to a clean white outro card with dark brand title and contact footer (from 16.7-20.1s).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "red_bg",
+      "name": "Signal Red Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.56,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#C9140E",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "white_bg",
+      "name": "Clean White End Card",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.48,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.48,
+            "value": 0.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.56,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "dot_pop",
+      "name": "White Dot Spark",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.04,
+      "end": 0.26,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.5,
+        "y": 0.45,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.028,
+        "height": 0.028,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.26,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.26,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "brand_white",
+      "name": "White Wordmark (Red Phase)",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.16,
+      "end": 0.52,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "your brand\ncreations",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 0.98,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.46,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.52,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "brand_dark",
+      "name": "Dark Wordmark (White Phase)",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.52,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "your brand\ncreations",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#262626",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 0.98,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#262626",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.52,
+            "value": 0.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.64,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "contact_footer",
+      "name": "Footer Contact Info",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.52,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.91,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "+1 000 000 0000\nwww.yourbrand.com",
+        "fontFamily": "Inter",
+        "fontSize": 0.028,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#141414",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.35,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#141414",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.52,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_13_crimson_noir.mp4",
+    "label": "Crimson Noir",
+    "start": 16.7,
+    "end": 20.1
+  }
+}

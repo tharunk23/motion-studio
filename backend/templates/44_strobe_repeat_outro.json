@@ -1,0 +1,361 @@
+{
+  "id": "strobe_repeat_outro",
+  "name": "Strobe Repeat Flash Outro",
+  "description": "Pure black punchline slam with subtle glowing white word that snaps to a stark white flash-frame ending with monogram (from 0:08-0:09.5).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "bg_black",
+      "name": "Black Punch Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.86,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#040404",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.042,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.043,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.216,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.217,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.434,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.435,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.608,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.609,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "repeat_word",
+      "name": "Punchline Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.0,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.58)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "repeat.",
+        "fontFamily": "Inter",
+        "fontSize": 0.145,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.055,
+        "lineHeight": 0.94,
+        "textTransform": "lowercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.043,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.217,
+            "value": 0.98,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.435,
+            "value": 1.02,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.609,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.043,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.217,
+            "value": 0.98,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.435,
+            "value": 1.02,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.609,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 8.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "flash_white",
+      "name": "White Flash Tail",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.86,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F6F6F6",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "mark_end",
+      "name": "Monogram Flash End",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.86,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 22,
+      "transform": {
+        "x": 0.9,
+        "y": 0.04,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.9,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "MS",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#040404",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.2,
+        "underline": false,
+        "underlineColor": "#040404",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_06_bw_strobe.mp4",
+    "label": "B&W Strobe",
+    "start": 8.0,
+    "end": 9.5
+  }
+}

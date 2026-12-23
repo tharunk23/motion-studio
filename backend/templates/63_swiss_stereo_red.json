@@ -1,0 +1,463 @@
+{
+  "id": "swiss_stereo_red",
+  "name": "Swiss Retro Stereo + Red Disc",
+  "description": "Cool gray cinema poster featuring a top framed stamp badge, bold lower-left #C10010 signal-red disc, optional grayscale portrait cutout, and tight black title (from 0:05.5-0:07.0).",
+  "category": "swiss-red",
+  "layers": [
+    {
+      "id": "gray_bg",
+      "name": "Studio Gray Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#C9C9C5",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "stereo_badge",
+      "name": "Top Cinema Stamp",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.18,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.08,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "CINEMA STEREO",
+        "fontFamily": "JetBrains Mono",
+        "fontSize": 0.026,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#161616",
+        "align": "center",
+        "letterSpacing": 0.14,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.55,
+        "underline": false,
+        "underlineColor": "#161616",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 0.85,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "red_disc",
+      "name": "Signal-Red Sun Disc",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.18,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.44,
+        "y": 0.69,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.68,
+        "height": 0.68,
+        "fill": "#C10010",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.18,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.32,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.18,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.32,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Portrait Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.18,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.52,
+        "y": 0.72,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.96,
+        "height": 0.58,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.18,
+        "brightness": 0.98,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.18,
+            "value": 0.8,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 0.72,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.05,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.05,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Upper Setup Word",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.44,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.2523,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "either",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#161616",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#161616",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.44,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.58,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Upper Payoff Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.56,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.3184,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "in movies",
+        "fontFamily": "Inter",
+        "fontSize": 0.105,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.96,
+        "textTransform": "lowercase",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.56,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_10_swiss_red.mp4",
+    "label": "Swiss Signal-Red",
+    "start": 5.5,
+    "end": 7.0
+  }
+}

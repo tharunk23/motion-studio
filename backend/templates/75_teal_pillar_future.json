@@ -1,0 +1,432 @@
+{
+  "id": "teal_pillar_future",
+  "name": "Teal Vertical Pillar Poster",
+  "description": "White studio poster with a tall vertical teal stripe, faint oversized background word, optional center cutout slot, and editorial italic/bold title pair (from 5.6-6.6s).",
+  "category": "teal-kinetic",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FCFCFC",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "teal_pillar",
+      "name": "Vertical Teal Column",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.92,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": 0.45,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.36,
+        "height": 1.04,
+        "fill": "#0A9B96",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "bg_word",
+      "name": "Vertical Watermark",
+      "type": "text",
+      "slotKey": "bgWord",
+      "start": 0.0,
+      "end": 0.92,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.72,
+        "y": 0.35,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 90,
+        "opacity": 0.08,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "FUTURE",
+        "fontFamily": "Inter",
+        "fontSize": 0.18,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 1.4,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Back Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 0.92,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.46,
+        "y": 0.44,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.32)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.8,
+        "height": 0.48,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.1,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.14,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 0.46,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Italic Script Lead",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.02,
+      "end": 0.92,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.692,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "so in the",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.088,
+        "fontWeight": 400,
+        "fontStyle": "italic",
+        "color": "#1A1A1A",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#1A1A1A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.02,
+            "value": 0.3,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.02,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Teal Bold Payoff",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.06,
+      "end": 0.92,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.772,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "future",
+        "fontFamily": "Inter",
+        "fontSize": 0.095,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A9B96",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#0A9B96",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.3,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.06,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "micro_sub",
+      "name": "Micro Caption",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.14,
+      "end": 0.92,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.848,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "The future isn't something we enter \u2014 it's something we create.",
+        "fontFamily": "Inter",
+        "fontSize": 0.022,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#4A4F4F",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.25,
+        "textTransform": "none",
+        "maxWidth": 0.68,
+        "underline": false,
+        "underlineColor": "#4A4F4F",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 0.85,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_12_teal_kinetic.mp4",
+    "label": "Teal Kinetic",
+    "start": 5.6,
+    "end": 6.6
+  }
+}

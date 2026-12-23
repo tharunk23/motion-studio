@@ -1,0 +1,391 @@
+{
+  "id": "strobe_offset_slam",
+  "name": "Strobe Offset Lockup Flip",
+  "description": "Sharp white-to-black hard flip placing an offset setup word tight against an oversized bold lowercase payoff word (from 0:01.5-0:02.5).",
+  "category": "bw-strobe",
+  "layers": [
+    {
+      "id": "bg_white",
+      "name": "Phase 1 White Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.53,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F6F6F6",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_dark",
+      "name": "Phase 1 Offset Dark Lead",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.53,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.25,
+        "y": 0.48,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "just",
+        "fontFamily": "Inter",
+        "fontSize": 0.11,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#040404",
+        "align": "center",
+        "letterSpacing": -0.055,
+        "lineHeight": 0.95,
+        "textTransform": "lowercase",
+        "maxWidth": 0.46,
+        "underline": false,
+        "underlineColor": "#040404",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.95,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.08,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.95,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.08,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "mark_dark",
+      "name": "Monogram Dark",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 0.53,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 3,
+      "transform": {
+        "x": 0.9,
+        "y": 0.04,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.9,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "MS",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#040404",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.2,
+        "underline": false,
+        "underlineColor": "#040404",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "bg_black",
+      "name": "Phase 2 Black Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.53,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#040404",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_white",
+      "name": "Phase 2 Offset White Lead",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.53,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.25,
+        "y": 0.4089,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.45)",
+        "blur": 14,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "just",
+        "fontFamily": "Inter",
+        "fontSize": 0.11,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#F6F6F6",
+        "align": "center",
+        "letterSpacing": -0.055,
+        "lineHeight": 0.95,
+        "textTransform": "lowercase",
+        "maxWidth": 0.46,
+        "underline": false,
+        "underlineColor": "#F6F6F6",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.53,
+            "value": 0.39,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.59,
+            "value": 0.4089,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_white",
+      "name": "Phase 2 Oversized Slam Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.53,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5296,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.55)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "edit",
+        "fontFamily": "Inter",
+        "fontSize": 0.28,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.065,
+        "lineHeight": 0.88,
+        "textTransform": "lowercase",
+        "maxWidth": 0.92,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.53,
+            "value": 0.8,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.65,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.53,
+            "value": 0.8,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.65,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.53,
+            "value": 10.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.61,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_06_bw_strobe.mp4",
+    "label": "B&W Strobe",
+    "start": 1.5,
+    "end": 2.5
+  }
+}

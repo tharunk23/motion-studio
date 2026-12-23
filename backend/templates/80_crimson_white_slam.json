@@ -1,0 +1,316 @@
+{
+  "id": "crimson_white_slam",
+  "name": "Crimson Black\u2192White Snap",
+  "description": "Sharp polarity cut from glowing rose word on black to stark Swiss black-on-white stacked headline (from 3.9-4.8s).",
+  "category": "crimson-noir",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Phase 1 Black",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.2,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#030303",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_glow",
+      "name": "Phase 1 Word",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.2,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(214,60,55,0.65)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Clarity",
+        "fontFamily": "Inter",
+        "fontSize": 0.17,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#F3A6A2",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#F3A6A2",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "white_bg",
+      "name": "Phase 2 White",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.2,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "White Kicker",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.2,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.432,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "it needs",
+        "fontFamily": "Inter",
+        "fontSize": 0.072,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#0A0A0A",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#0A0A0A",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.2,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.2,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "White Slam Hero",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.2,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.524,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "identity",
+        "fontFamily": "Inter",
+        "fontSize": 0.15,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#050505",
+        "align": "center",
+        "letterSpacing": -0.045,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#050505",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.2,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.2,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_13_crimson_noir.mp4",
+    "label": "Crimson Noir",
+    "start": 3.9,
+    "end": 4.8
+  }
+}

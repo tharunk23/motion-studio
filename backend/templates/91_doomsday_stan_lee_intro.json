@@ -1,0 +1,1944 @@
+{
+  "id": "doomsday_stan_lee_intro",
+  "name": "Doomsday Stan Lee Intro",
+  "description": "Custom 16:9 intro: right-to-left expanding dot→circle in emerald & warm gold, corner graphic bubbles, Stan Lee cutout overlay, and left-side bold IMAGINE/THIS using Clean Diagonal Corner Product keyframes.",
+  "category": "doomsday-custom",
+  "layers": [
+    {
+      "id": "void_bg",
+      "name": "Obsidian Emerald Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#06130E",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "b_tl_1",
+      "name": "Bubble TL Big",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 2.0,
+      "zIndex": 2,
+      "transform": {
+        "x": -0.82,
+        "y": 0.06,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.65,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.58,
+        "height": 0.58,
+        "fill": "#0F4D34",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.085,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.035,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_tl_2",
+      "name": "Bubble TL Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": -0.58,
+        "y": 0.14,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.24,
+        "height": 0.24,
+        "fill": "none",
+        "stroke": "#22E574",
+        "strokeWidth": 0.008,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.12,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.16,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_tl_3",
+      "name": "Bubble TL Gold",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": -0.95,
+        "y": 0.24,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.38,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.16,
+        "height": 0.16,
+        "fill": "#E9C893",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.258,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.222,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_bl_1",
+      "name": "Bubble BL Big",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 2.0,
+      "zIndex": 2,
+      "transform": {
+        "x": -0.88,
+        "y": 0.94,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.72,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.5,
+        "height": 0.5,
+        "fill": "#0C3B28",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.915,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.965,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_bl_2",
+      "name": "Bubble BL Mint",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": -0.52,
+        "y": 0.88,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.34,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.16,
+        "height": 0.16,
+        "fill": "#22E574",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.902,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.858,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_bl_3",
+      "name": "Bubble BL Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": -0.72,
+        "y": 0.78,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.45,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.2,
+        "height": 0.2,
+        "fill": "none",
+        "stroke": "#F0D9B5",
+        "strokeWidth": 0.006,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.765,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.795,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_tr_1",
+      "name": "Bubble TR Big",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 2.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 1.84,
+        "y": 0.05,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.6,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.54,
+        "height": 0.54,
+        "fill": "#0F5036",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.072,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.028,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_tr_2",
+      "name": "Bubble TR Gold",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": 1.56,
+        "y": 0.11,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.4,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.15,
+        "height": 0.15,
+        "fill": "#E9C893",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.092,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.128,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_tr_3",
+      "name": "Bubble TR Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": 1.66,
+        "y": 0.23,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.5,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.22,
+        "height": 0.22,
+        "fill": "none",
+        "stroke": "#22E574",
+        "strokeWidth": 0.007,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.246,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.214,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_br_1",
+      "name": "Bubble BR Big",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 2.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 1.88,
+        "y": 0.95,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.75,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.62,
+        "height": 0.62,
+        "fill": "#0B3A27",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.926,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.974,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_br_2",
+      "name": "Bubble BR Mint",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": 1.52,
+        "y": 0.86,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.3,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.18,
+        "height": 0.18,
+        "fill": "#22E574",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.88,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.84,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "b_br_3",
+      "name": "Bubble BR Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 3,
+      "transform": {
+        "x": 1.68,
+        "y": 0.74,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.48,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.14,
+        "height": 0.14,
+        "fill": "none",
+        "stroke": "#F0D9B5",
+        "strokeWidth": 0.006,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.722,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.758,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.82,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "circle_glow",
+      "name": "Hero Circle Aura",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 58.0,
+      "zIndex": 5,
+      "transform": {
+        "x": 1.16,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.55,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 1.44,
+        "height": 1.44,
+        "fill": "#22E574",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 1.92,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.16,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.06,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.06,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.2,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.34,
+            "value": 0.42,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_circle",
+      "name": "Expanding Dot → Circle",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 7,
+      "transform": {
+        "x": 1.16,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 36.0,
+        "offsetX": -12.0,
+        "offsetY": 14.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 1.24,
+        "height": 1.24,
+        "fill": "#0F5A39",
+        "stroke": "#EED4A6",
+        "strokeWidth": 0.011,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 1.92,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.16,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.06,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.06,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.34,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_ring",
+      "name": "Circle Accent Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.14,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 8,
+      "transform": {
+        "x": 1.16,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.65,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 24.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 1.38,
+        "height": 1.38,
+        "fill": "none",
+        "stroke": "#22E574",
+        "strokeWidth": 0.005,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.14,
+            "value": 0.35,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.14,
+            "value": 0.35,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 0.65,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Stan Lee Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.22,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 1.16,
+        "y": 0.54,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.52)",
+        "blur": 32.0,
+        "offsetX": -8.0,
+        "offsetY": 12.0
+      },
+      "text": null,
+      "shape": null,
+      "image": {
+        "assetId": "v2_stan_lee",
+        "url": "/media/cutouts/v2_stan_lee_cut.png",
+        "width": 1.04,
+        "height": 0.78,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.08,
+        "brightness": 1.02,
+        "halftone": false,
+        "flipX": false
+      },
+      "arrow": null,
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.22,
+            "value": 0.7,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 0.54,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 0.52,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.22,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.22,
+            "value": 0.88,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "IMAGINE (Bold Caps)",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.24,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 22,
+      "transform": {
+        "x": -0.22,
+        "y": 0.42,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.58)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": {
+        "content": "IMAGINE",
+        "fontFamily": "Inter",
+        "fontSize": 0.205,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#F7EFE0",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 0.98,
+        "textTransform": "uppercase",
+        "maxWidth": 1.45,
+        "underline": false,
+        "underlineColor": "#22E574",
+        "underlineThickness": 0.006,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "shape": null,
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.24,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.24,
+            "value": 0.44,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.42,
+            "easing": "linear"
+          },
+          {
+            "t": 0.82,
+            "value": 0.42,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.96,
+            "value": 0.04,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "THIS (Animated Sub-Word)",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.4,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 22,
+      "transform": {
+        "x": -0.22,
+        "y": 0.575,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 18.0,
+        "offsetX": 0.0,
+        "offsetY": 6.0
+      },
+      "text": {
+        "content": "THIS",
+        "fontFamily": "Inter",
+        "fontSize": 0.142,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#22E574",
+        "align": "center",
+        "letterSpacing": 0.12,
+        "lineHeight": 1.02,
+        "textTransform": "uppercase",
+        "maxWidth": 1.25,
+        "underline": true,
+        "underlineColor": "#EED4A6",
+        "underlineThickness": 0.008,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "shape": null,
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.4,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.54,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.4,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.52,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.4,
+            "value": 0.59,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.52,
+            "value": 0.575,
+            "easing": "linear"
+          },
+          {
+            "t": 0.82,
+            "value": 0.575,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.96,
+            "value": 0.18,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ]
+}

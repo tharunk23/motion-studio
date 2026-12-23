@@ -1,0 +1,423 @@
+{
+  "id": "mono_halo_focus",
+  "name": "Mono Halo Focus Circle",
+  "description": "Ultra-minimal editorial statement encircled by a sleek slightly tilted thin oval highlight ring (from 0:13-0:15).",
+  "category": "mono-editorial",
+  "layers": [
+    {
+      "id": "brand_header",
+      "name": "Top Brand Wordmark",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.055,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.6,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "focus_oval",
+      "name": "Sketch Oval Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.1,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -4,
+        "opacity": 0.72,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.1)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.82,
+        "height": 0.24,
+        "fill": "none",
+        "stroke": "$INK",
+        "strokeWidth": 0.005,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.1,
+            "value": 0.14,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.1,
+            "value": 0.55,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.1,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 0.72,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 0.72,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Upper Setup",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4428,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "That's not",
+        "fontFamily": "Inter",
+        "fontSize": 0.045,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.015,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 8.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Circled Statement",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.08,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5027,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "The work We do",
+        "fontFamily": "Inter",
+        "fontSize": 0.09,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.78,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.08,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.3,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 10.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.08,
+            "value": 0.44,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.08,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.08,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.89,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_01_mono_editorial.mp4",
+    "label": "Mono Editorial",
+    "start": 13.0,
+    "end": 15.0
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "id": "teal_portrait_hero",
+  "name": "Teal Underlined Portrait Hero",
+  "description": "White clean portrait card with bold rising cutout slot, dark connector kicker, and crisp underlined teal payoff word (from 8.0-9.1s).",
+  "category": "teal-kinetic",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FCFCFC",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Rising Portrait Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 0.96,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.72,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.32)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.92,
+        "height": 0.62,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.15,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.72,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Dark Setup Kicker",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.04,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.21,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "take it",
+        "fontFamily": "Inter",
+        "fontSize": 0.068,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.3,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.04,
+            "value": 0.34,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.22,
+            "value": 0.21,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Underlined Teal Hero",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.16,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.295,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "seriously",
+        "fontFamily": "Inter",
+        "fontSize": 0.12,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#0A9B96",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": true,
+        "underlineColor": "#0A9B96",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.16,
+            "value": 10.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.5,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_12_teal_kinetic.mp4",
+    "label": "Teal Kinetic",
+    "start": 8.0,
+    "end": 9.1
+  }
+}

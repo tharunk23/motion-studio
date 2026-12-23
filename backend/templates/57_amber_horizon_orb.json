@@ -1,0 +1,485 @@
+{
+  "id": "amber_horizon_orb",
+  "name": "Amber Horizon Orb Showcase",
+  "description": "Dramatic rising copper-amber glowing sun orb on deep obsidian framing bold top title, clean subtitle, and a foreground hero cutout (from 0:04.5-0:07.5).",
+  "category": "amber-tech",
+  "layers": [
+    {
+      "id": "obsidian_bg",
+      "name": "Obsidian Base",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#0D0A09",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "sun_orb",
+      "name": "Rising Copper Horizon Orb",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.76,
+      "visible": true,
+      "locked": false,
+      "blur": 4,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.62,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.92,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(200,109,66,0.55)",
+        "blur": 48,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.96,
+        "height": 0.96,
+        "fill": "#BA653C",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.86,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.03,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 1.18,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.86,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.03,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 1.18,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 4.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 4.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 26.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.9,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Copper-Tinted Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.74,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.1633,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(224,120,67,0.48)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Accumulation",
+        "fontFamily": "Inter",
+        "fontSize": 0.115,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#F0AA82",
+        "align": "center",
+        "letterSpacing": -0.035,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.92,
+        "underline": false,
+        "underlineColor": "#F0AA82",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 10.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.73,
+            "value": 18.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.25,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.16,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "White Subline",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.12,
+      "end": 0.74,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.2271,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.95,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Within the Ecosystem",
+        "fontFamily": "Inter",
+        "fontSize": 0.038,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.01,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.12,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.26,
+            "value": 0.95,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.95,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.12,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.73,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Foreground Silhouette Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 0.76,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.69,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.48)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 1.0,
+        "height": 0.62,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.15,
+        "brightness": 0.95,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.74,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.2,
+            "value": 0.69,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.74,
+            "value": 20.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.7,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.12,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.75,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_09_amber_tech.mp4",
+    "label": "Amber Tech",
+    "start": 4.5,
+    "end": 7.5
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "id": "radial_dial_wheel",
+  "name": "Radial Dial Word Wheel",
+  "description": "Pure black kinetic wheel anchored off the right edge with a glowing white hub; rotating radial spokes align keywords horizontally beside a static left anchor phrase (from 0:00-0:06.5).",
+  "category": "radial-dial",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Pure Black Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#000000",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "anchor_phrase",
+      "name": "Static Anchor Phrase",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.23,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.28)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Branding is",
+        "fontFamily": "Inter",
+        "fontSize": 0.068,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.42,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.06,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.99,
+            "value": 0.15,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "dial_hub",
+      "name": "Right-Edge White Hub",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 1.0,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.4)",
+        "blur": 28,
+        "offsetX": -6,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.34,
+        "height": 0.34,
+        "fill": "#FFFFFF",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.99,
+            "value": 0.3,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "dial_wheel",
+      "name": "Rotating Spoke Wheel",
+      "type": "compound",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 1.0,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -52,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "keyframes": {
+        "rotation": [
+          {
+            "t": 0.0,
+            "value": -52.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.13,
+            "value": -52.0,
+            "easing": [
+              0.65,
+              0,
+              0.35,
+              1
+            ]
+          },
+          {
+            "t": 0.21,
+            "value": -26.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.34,
+            "value": -26.0,
+            "easing": [
+              0.65,
+              0,
+              0.35,
+              1
+            ]
+          },
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.55,
+            "value": 0.0,
+            "easing": [
+              0.65,
+              0,
+              0.35,
+              1
+            ]
+          },
+          {
+            "t": 0.62,
+            "value": 26.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.76,
+            "value": 26.0,
+            "easing": [
+              0.65,
+              0,
+              0.35,
+              1
+            ]
+          },
+          {
+            "t": 0.83,
+            "value": 52.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 52.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.93,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.99,
+            "value": 0.15,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "spoke_1",
+          "name": "Spoke 1 (PERCEPTION)",
+          "type": "text",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 12,
+          "transform": {
+            "x": -0.234,
+            "y": -0.168,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": 52,
+            "opacity": 0.85,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "text": {
+            "content": "PERCEPTION",
+            "fontFamily": "Inter",
+            "fontSize": 0.036,
+            "fontWeight": 500,
+            "fontStyle": "normal",
+            "color": "#FFFFFF",
+            "align": "center",
+            "letterSpacing": 0.04,
+            "lineHeight": 1.0,
+            "textTransform": "uppercase",
+            "maxWidth": 0.36,
+            "underline": false,
+            "underlineColor": "#FFFFFF",
+            "underlineThickness": 0.003,
+            "backgroundColor": null,
+            "paddingX": 0,
+            "paddingY": 0
+          },
+          "keyframes": {
+            "opacity": [
+              {
+                "t": 0.0,
+                "value": 1.0,
+                "easing": "linear"
+              },
+              {
+                "t": 0.13,
+                "value": 1.0,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.21,
+                "value": 0.36,
+                "easing": "linear"
+              },
+              {
+                "t": 0.93,
+                "value": 0.36,
+                "easing": "linear"
+              }
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "spoke_2",
+          "name": "Spoke 2 (CONNECTION)",
+          "type": "text",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 12,
+          "transform": {
+            "x": -0.342,
+            "y": -0.094,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": 26,
+            "opacity": 0.85,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "text": {
+            "content": "CONNECTION",
+            "fontFamily": "Inter",
+            "fontSize": 0.036,
+            "fontWeight": 500,
+            "fontStyle": "normal",
+            "color": "#FFFFFF",
+            "align": "center",
+            "letterSpacing": 0.04,
+            "lineHeight": 1.0,
+            "textTransform": "uppercase",
+            "maxWidth": 0.36,
+            "underline": false,
+            "underlineColor": "#FFFFFF",
+            "underlineThickness": 0.003,
+            "backgroundColor": null,
+            "paddingX": 0,
+            "paddingY": 0
+          },
+          "keyframes": {
+            "opacity": [
+              {
+                "t": 0.0,
+                "value": 0.38,
+                "easing": "linear"
+              },
+              {
+                "t": 0.13,
+                "value": 0.38,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.21,
+                "value": 1.0,
+                "easing": "linear"
+              },
+              {
+                "t": 0.34,
+                "value": 1.0,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.42,
+                "value": 0.38,
+                "easing": "linear"
+              }
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "spoke_3",
+          "name": "Spoke 3 (IDENTITY)",
+          "type": "text",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 12,
+          "transform": {
+            "x": -0.38,
+            "y": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": 0,
+            "opacity": 0.9,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "text": {
+            "content": "IDENTITY",
+            "fontFamily": "Inter",
+            "fontSize": 0.036,
+            "fontWeight": 600,
+            "fontStyle": "normal",
+            "color": "#FFFFFF",
+            "align": "center",
+            "letterSpacing": 0.04,
+            "lineHeight": 1.0,
+            "textTransform": "uppercase",
+            "maxWidth": 0.36,
+            "underline": false,
+            "underlineColor": "#FFFFFF",
+            "underlineThickness": 0.003,
+            "backgroundColor": null,
+            "paddingX": 0,
+            "paddingY": 0
+          },
+          "keyframes": {
+            "opacity": [
+              {
+                "t": 0.0,
+                "value": 0.25,
+                "easing": "linear"
+              },
+              {
+                "t": 0.34,
+                "value": 0.38,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.42,
+                "value": 1.0,
+                "easing": "linear"
+              },
+              {
+                "t": 0.55,
+                "value": 1.0,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.62,
+                "value": 0.38,
+                "easing": "linear"
+              }
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "spoke_4",
+          "name": "Spoke 4 (TRUST)",
+          "type": "text",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 12,
+          "transform": {
+            "x": -0.342,
+            "y": 0.094,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": -26,
+            "opacity": 0.85,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "text": {
+            "content": "TRUST",
+            "fontFamily": "Inter",
+            "fontSize": 0.036,
+            "fontWeight": 500,
+            "fontStyle": "normal",
+            "color": "#FFFFFF",
+            "align": "center",
+            "letterSpacing": 0.04,
+            "lineHeight": 1.0,
+            "textTransform": "uppercase",
+            "maxWidth": 0.36,
+            "underline": false,
+            "underlineColor": "#FFFFFF",
+            "underlineThickness": 0.003,
+            "backgroundColor": null,
+            "paddingX": 0,
+            "paddingY": 0
+          },
+          "keyframes": {
+            "opacity": [
+              {
+                "t": 0.0,
+                "value": 0.2,
+                "easing": "linear"
+              },
+              {
+                "t": 0.55,
+                "value": 0.38,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.62,
+                "value": 1.0,
+                "easing": "linear"
+              },
+              {
+                "t": 0.76,
+                "value": 1.0,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.83,
+                "value": 0.38,
+                "easing": "linear"
+              }
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "spoke_5",
+          "name": "Spoke 5 Final Word",
+          "type": "text",
+          "slotKey": "accentText",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 14,
+          "transform": {
+            "x": -0.234,
+            "y": 0.168,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": -52,
+            "opacity": 1.0,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": true,
+            "color": "rgba(255,255,255,0.35)",
+            "blur": 12,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "text": {
+            "content": "EVERYTHING",
+            "fontFamily": "Inter",
+            "fontSize": 0.04,
+            "fontWeight": 800,
+            "fontStyle": "normal",
+            "color": "#FFFFFF",
+            "align": "center",
+            "letterSpacing": 0.04,
+            "lineHeight": 1.0,
+            "textTransform": "uppercase",
+            "maxWidth": 0.4,
+            "underline": false,
+            "underlineColor": "#FFFFFF",
+            "underlineThickness": 0.003,
+            "backgroundColor": null,
+            "paddingX": 0,
+            "paddingY": 0
+          },
+          "keyframes": {
+            "opacity": [
+              {
+                "t": 0.0,
+                "value": 0.16,
+                "easing": "linear"
+              },
+              {
+                "t": 0.76,
+                "value": 0.38,
+                "easing": [
+                  0.65,
+                  0,
+                  0.35,
+                  1
+                ]
+              },
+              {
+                "t": 0.83,
+                "value": 1.0,
+                "easing": "linear"
+              },
+              {
+                "t": 0.94,
+                "value": 1.0,
+                "easing": "linear"
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_08_radial_dial.mp4",
+    "label": "Radial Dial",
+    "start": 0.0,
+    "end": 6.5
+  }
+}

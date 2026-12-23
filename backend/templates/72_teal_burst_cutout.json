@@ -1,0 +1,558 @@
+{
+  "id": "teal_burst_cutout",
+  "name": "Teal Concentric Ring + Boxed Tag",
+  "description": "White studio canvas with soft concentric arc rings, bottom-right teal disc, optional portrait cutout, boxed tilted keyword, and solid teal highlight pill (from 1.8-3.2s).",
+  "category": "teal-kinetic",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FCFCFC",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "arc_outer",
+      "name": "Soft Arc Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.94,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.14,
+        "y": 0.14,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.62,
+        "height": 0.62,
+        "fill": "none",
+        "stroke": "#EAECEC",
+        "strokeWidth": 0.035,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "teal_disc",
+      "name": "Bottom-Right Teal Disc",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.08,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.72,
+        "y": 0.84,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.68,
+        "height": 0.68,
+        "fill": "#0A9B96",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.08,
+            "value": 0.6,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 2.8,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.08,
+            "value": 0.6,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.3,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 2.8,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Portrait Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.06,
+      "end": 0.95,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.38,
+        "y": 0.68,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.32)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.84,
+        "height": 0.62,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.1,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.06,
+            "value": -0.08,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.38,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.06,
+            "value": 14.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Lead Line",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.06,
+      "end": 0.94,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.64,
+        "y": 0.23,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "they're",
+        "fontFamily": "Inter",
+        "fontSize": 0.078,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#151515",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.46,
+        "underline": false,
+        "underlineColor": "#151515",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.06,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.06,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "box_word",
+      "name": "Tilted Keyword",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.14,
+      "end": 0.94,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.62,
+        "y": 0.305,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -5,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Born",
+        "fontFamily": "Inter",
+        "fontSize": 0.075,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.42,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": "#FFFFFF",
+        "paddingX": 0.025,
+        "paddingY": 0.008
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.14,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "conn_word",
+      "name": "Connector Word",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.26,
+      "end": 0.94,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.62,
+        "y": 0.375,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "with",
+        "fontFamily": "Inter",
+        "fontSize": 0.066,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#151515",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.36,
+        "underline": false,
+        "underlineColor": "#151515",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.26,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.4,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Teal Highlight Pill",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.38,
+      "end": 0.94,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.66,
+        "y": 0.445,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -3,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "potential",
+        "fontFamily": "Inter",
+        "fontSize": 0.066,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.52,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": "#0A9B96",
+        "paddingX": 0.03,
+        "paddingY": 0.01
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.54,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.38,
+            "value": 12.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_12_teal_kinetic.mp4",
+    "label": "Teal Kinetic",
+    "start": 1.8,
+    "end": 3.2
+  }
+}

@@ -1,0 +1,934 @@
+{
+  "id": "scarlet_three_step_flow",
+  "name": "Scarlet 3-Step Node Timeline",
+  "description": "Clean light-gray editorial canvas with 3 alternating horizontal outlined capsule bands anchored by bold blood-crimson circles revealing sequentially (from 0:30-0:36).",
+  "category": "scarlet-cinema",
+  "layers": [
+    {
+      "id": "gray_bg",
+      "name": "Light Studio Gray Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#DDDDDC",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "track_1",
+      "name": "Step 1 Outline Bar",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.56,
+        "y": 0.25,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.94,
+        "height": 0.28,
+        "fill": "none",
+        "stroke": "#1C1C1C",
+        "strokeWidth": 0.004,
+        "cornerRadius": 0.14,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 0.56,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.56,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.54,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.4,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "node_1",
+      "name": "Crimson Node 1",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.23,
+        "y": 0.25,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.25,
+        "height": 0.25,
+        "fill": "#8F0003",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "step_1_txt",
+      "name": "Step 1 Text",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.05,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.65,
+        "y": 0.25,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "First time\nthey forget it.",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#161616",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.08,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#161616",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.05,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.05,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "track_2",
+      "name": "Step 2 Outline Bar",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.3,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.44,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.94,
+        "height": 0.28,
+        "fill": "none",
+        "stroke": "#1C1C1C",
+        "strokeWidth": 0.004,
+        "cornerRadius": 0.14,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.3,
+            "value": 0.08,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.48,
+            "value": 0.44,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.44,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.46,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.3,
+            "value": 0.4,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "node_2",
+      "name": "Crimson Node 2",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.3,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.77,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.25,
+        "height": 0.25,
+        "fill": "#8F0003",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.3,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.3,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.48,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "step_2_txt",
+      "name": "Step 2 Text",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.36,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.35,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Second time\nthey notice.",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#161616",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.08,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#161616",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.36,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.36,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "track_3",
+      "name": "Step 3 Outline Bar",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.56,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.56,
+        "y": 0.75,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.94,
+        "height": 0.28,
+        "fill": "none",
+        "stroke": "#1C1C1C",
+        "strokeWidth": 0.004,
+        "cornerRadius": 0.14,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.56,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.72,
+            "value": 0.56,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.56,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.54,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.56,
+            "value": 0.4,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "node_3",
+      "name": "Crimson Node 3",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.56,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.23,
+        "y": 0.75,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 22,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.25,
+        "height": 0.25,
+        "fill": "#8F0003",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.72,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "step_3_txt",
+      "name": "Step 3 Text",
+      "type": "text",
+      "slotKey": "bgWord",
+      "start": 0.62,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.65,
+        "y": 0.75,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Third time\nthey buy.",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#161616",
+        "align": "center",
+        "letterSpacing": -0.025,
+        "lineHeight": 1.08,
+        "textTransform": "none",
+        "maxWidth": 0.48,
+        "underline": false,
+        "underlineColor": "#161616",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.62,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.76,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.62,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.76,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.86,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 30.0,
+    "end": 36.0
+  }
+}

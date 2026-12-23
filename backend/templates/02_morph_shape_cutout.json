@@ -1,0 +1,344 @@
+{
+  "id": "morph_shape_cutout",
+  "name": "Morph Shape & Hero Cutout",
+  "description": "Large shaded accent circle scaling out of a blur behind a sliding monochrome cutout with mid-beat text swap (from 0:02.0-0:04.2).",
+  "category": "impact-cutout",
+  "layers": [
+    {
+      "id": "accent_circle",
+      "name": "Accent Circle",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 38,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.66,
+        "height": 0.66,
+        "fill": "$ACCENT",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.32,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.05,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.12,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.32,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 1.05,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.12,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 14,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Hero Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.06,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.56,
+        "y": 0.58,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.35)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 18
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.64,
+        "height": 0.52,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.2,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.06,
+            "value": 0.85,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.38,
+            "value": 0.55,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Opening Phrase",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.54,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "Every cut",
+        "fontFamily": "Inter",
+        "fontSize": 0.11,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.006,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.15,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.46,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.54,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.52,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.25,
+            "value": 0.44,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Payoff Phrase",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.48,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "text": {
+        "content": "is a Decision",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.105,
+        "fontWeight": 700,
+        "fontStyle": "italic",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "none",
+        "maxWidth": 0.88,
+        "underline": true,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.007,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.48,
+            "value": 0.72,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.48,
+            "value": 0.72,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.48,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.58,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ]
+}

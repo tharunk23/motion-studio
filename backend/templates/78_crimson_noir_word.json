@@ -1,0 +1,300 @@
+{
+  "id": "crimson_noir_word",
+  "name": "Crimson Noir Glow Opener",
+  "description": "Deep obsidian opener with bottom crimson mist typing out a bi-color kicker before snapping to a glowing oversized white payoff word (from 0.0-2.3s).",
+  "category": "crimson-noir",
+  "layers": [
+    {
+      "id": "black_bg",
+      "name": "Obsidian Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#050404",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "red_mist",
+      "name": "Bottom Crimson Glow",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.44,
+      "visible": true,
+      "locked": false,
+      "blur": 80,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.98,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.65,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 1.0,
+        "height": 0.45,
+        "fill": "#7E0A07",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Bi-Color Hook Line",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.42,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(214,25,20,0.45)",
+        "blur": 16,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Before a brand",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#F2F2F2",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#F2F2F2",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.4,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.42,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.2,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Glowing White Hero Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.43,
+      "end": 0.88,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.42)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Works",
+        "fontFamily": "Inter",
+        "fontSize": 0.175,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.43,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.62,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.43,
+            "value": 12.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.62,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.43,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.62,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.43,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.62,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_13_crimson_noir.mp4",
+    "label": "Crimson Noir",
+    "start": 0.0,
+    "end": 2.3
+  }
+}

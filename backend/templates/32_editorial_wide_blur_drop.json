@@ -1,0 +1,476 @@
+{
+  "id": "editorial_wide_blur_drop",
+  "name": "Wide-Track Setup + Blur Drop",
+  "description": "Minimalist pacing break with ultra-wide tracked uppercase setup line followed by a whip-blurred kinetic word sweeping into center (from 0:23-0:25).",
+  "category": "mono-editorial",
+  "layers": [
+    {
+      "id": "ivory_bg",
+      "name": "Ivory Studio Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#F8F8F2",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "brand_header",
+      "name": "Top Brand Wordmark",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.055,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.6,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Wide-Tracked Setup Line",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.435,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "WHEN THOSE ARE",
+        "fontFamily": "Inter",
+        "fontSize": 0.036,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#2A2A2A",
+        "align": "center",
+        "letterSpacing": 0.36,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#2A2A2A",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.84,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.62,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.84,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.435,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.435,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.86,
+            "value": 0.86,
+            "easing": "linear"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.0,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.86,
+            "value": 12.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.82,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.82,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Whip-Blur Impact Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.26,
+      "end": 0.86,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.505,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Unclear",
+        "fontFamily": "Inter",
+        "fontSize": 0.145,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.045,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.26,
+            "value": 16.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.62,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.84,
+            "value": 16.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.26,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.85,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.26,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.86,
+            "value": 0.85,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.26,
+            "value": 0.505,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.505,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.86,
+            "value": 0.96,
+            "easing": "linear"
+          }
+        ],
+        "rotation": [
+          {
+            "t": 0.26,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.6,
+            "value": 0.0,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.86,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.26,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.62,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.85,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_04_mono_pushpin.mp4",
+    "label": "Editorial Push-Pin",
+    "start": 23.0,
+    "end": 25.0
+  }
+}

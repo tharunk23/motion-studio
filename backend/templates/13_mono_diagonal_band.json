@@ -1,0 +1,477 @@
+{
+  "id": "mono_diagonal_band",
+  "name": "Mono Diagonal Ribbon Band",
+  "description": "High-contrast dark diagonal band slashing across the ivory canvas with white rotated typography on each end and centered hero cutout (from 0:25-0:27).",
+  "category": "mono-editorial",
+  "layers": [
+    {
+      "id": "brand_header",
+      "name": "Top Brand Wordmark",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.055,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.032,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "$INK",
+        "align": "center",
+        "letterSpacing": 0.06,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.6,
+        "underline": false,
+        "underlineColor": "$INK",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "diag_band",
+      "name": "Diagonal Dark Band",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.08,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -42,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.22)",
+        "blur": 24,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 2.2,
+        "height": 0.25,
+        "fill": "#1F1F1F",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.08,
+            "value": 0.24,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.4,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.08,
+            "value": 0.72,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.4,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.08,
+            "value": 0.12,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.4,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.08,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Center Band Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.1,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.56,
+        "height": 0.32,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.2,
+        "brightness": 1.05,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.1,
+            "value": 0.36,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.1,
+            "value": 0.62,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.1,
+            "value": 0.65,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.1,
+            "value": 0.65,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.1,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Band Lower-Left Text",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.5,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.2,
+        "y": 0.65,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -42,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "Ready",
+        "fontFamily": "Inter",
+        "fontSize": 0.088,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.5,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.5,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.64,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.5,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.64,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.5,
+            "value": 0.16,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.64,
+            "value": 0.2,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Band Upper-Right Text",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.36,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.78,
+        "y": 0.36,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -42,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "Business",
+        "fontFamily": "Inter",
+        "fontSize": 0.082,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 0.96,
+        "textTransform": "none",
+        "maxWidth": 0.55,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.36,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.36,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.36,
+            "value": 0.72,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.5,
+            "value": 0.78,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_01_mono_editorial.mp4",
+    "label": "Mono Editorial",
+    "start": 25.0,
+    "end": 27.0
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "id": "clean_cta_button",
+  "name": "Clean Clickable CTA Outro",
+  "description": "Minimalist white CTA outro with clean prompt copy, tactile double-bordered white pill button, and an animated clicking pointer cursor (from 0:49-0:54).",
+  "category": "outro",
+  "layers": [
+    {
+      "id": "paper_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FAFAFA",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "CTA Prompt Line",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.46,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.435,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "The real shift begins when\nyou check the",
+        "fontFamily": "Inter",
+        "fontSize": 0.048,
+        "fontWeight": 500,
+        "fontStyle": "normal",
+        "color": "#262626",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.18,
+        "textTransform": "none",
+        "maxWidth": 0.84,
+        "underline": false,
+        "underlineColor": "#262626",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.46,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.46,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.66,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.46,
+            "value": 0.455,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.64,
+            "value": 0.435,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "cta_pill_shadow",
+      "name": "Button Base Layer",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.75,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 8,
+      "transform": {
+        "x": 0.5,
+        "y": 0.59,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.22)",
+        "blur": 22,
+        "offsetX": 6,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.44,
+        "height": 0.145,
+        "fill": "#EAEAEA",
+        "stroke": "#262626",
+        "strokeWidth": 0.005,
+        "cornerRadius": 0.04,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.75,
+            "value": 0.65,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.75,
+            "value": 0.65,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.75,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.8,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "cta_pill_top",
+      "name": "Button Face Layer",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.75,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.58,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.44,
+        "height": 0.14,
+        "fill": "#FFFFFF",
+        "stroke": "#1C1C1C",
+        "strokeWidth": 0.005,
+        "cornerRadius": 0.04,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.75,
+            "value": 0.65,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.75,
+            "value": 0.65,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.75,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.8,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.75,
+            "value": 0.58,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.58,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.589,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.92,
+            "value": 0.58,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "CTA Button Label",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.77,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.58,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "LINK IN BIO",
+        "fontFamily": "Inter",
+        "fontSize": 0.048,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#1E1E1E",
+        "align": "center",
+        "letterSpacing": 0.01,
+        "lineHeight": 1.0,
+        "textTransform": "uppercase",
+        "maxWidth": 0.4,
+        "underline": false,
+        "underlineColor": "#1E1E1E",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.77,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.83,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.77,
+            "value": 0.58,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 0.58,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.589,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.92,
+            "value": 0.58,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "click_cursor",
+      "name": "Clicking Pointer Cursor",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.76,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.54,
+        "y": 0.625,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -28,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.22)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 2
+      },
+      "shape": {
+        "kind": "triangle",
+        "width": 0.048,
+        "height": 0.06,
+        "fill": "#444444",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.76,
+            "value": 0.66,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": 0.54,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.76,
+            "value": 0.7,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.85,
+            "value": 0.625,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.76,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.8,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.76,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.85,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.88,
+            "value": 0.8,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.76,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.8,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_url",
+      "name": "Quiet Footer Domain",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.88,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.32,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "yourbrand.com",
+        "fontFamily": "Inter",
+        "fontSize": 0.03,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#555555",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.7,
+        "underline": false,
+        "underlineColor": "#555555",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_05_clean_explainer.mp4",
+    "label": "Clean Explainer",
+    "start": 49.0,
+    "end": 54.0
+  }
+}

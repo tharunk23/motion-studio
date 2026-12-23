@@ -1,0 +1,1199 @@
+{
+  "id": "doomsday_loki_steve_split",
+  "name": "Doomsday Split-Screen Loki → Steve",
+  "description": "Custom 16:9 Split-Screen Pan Reveal: left green sliding panel carries slightly blurred Loki God of Stories and wipes away to reveal Loki TVA underneath, opposite Steve Rogers on the right, with crisp bold+italic text.",
+  "category": "doomsday-custom",
+  "layers": [
+    {
+      "id": "void_bg",
+      "name": "Dark Emerald Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#05110C",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "bg_glow_tl",
+      "name": "Ambient Glow TL",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 82.0,
+      "zIndex": 1,
+      "transform": {
+        "x": -0.55,
+        "y": 0.18,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.28,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.92,
+        "height": 0.92,
+        "fill": "#10B981",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.12,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.9,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.12,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "bg_glow_br",
+      "name": "Ambient Glow BR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 88.0,
+      "zIndex": 1,
+      "transform": {
+        "x": 1.55,
+        "y": 0.85,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.26,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 1.05,
+        "height": 1.05,
+        "fill": "#16A34A",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 1.08,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 1.08,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.92,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "bg_glow_mid",
+      "name": "Ambient Glow Center",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 96.0,
+      "zIndex": 1,
+      "transform": {
+        "x": 0.5,
+        "y": 0.52,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.2,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 1.18,
+        "height": 1.18,
+        "fill": "#22E574",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.14,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.55,
+            "value": 0.28,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.18,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "bg_orb_tr",
+      "name": "Ambient Ring TR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 14.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 1.58,
+        "y": 0.14,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.32,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.34,
+        "height": 0.34,
+        "fill": "none",
+        "stroke": "#22E574",
+        "strokeWidth": 0.008,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.16,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.11,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "bg_orb_bl",
+      "name": "Ambient Ring BL",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 14.0,
+      "zIndex": 2,
+      "transform": {
+        "x": -0.52,
+        "y": 0.86,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.3,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 0.3,
+        "height": 0.3,
+        "fill": "none",
+        "stroke": "#5CF5A2",
+        "strokeWidth": 0.007,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.84,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.89,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "steve_glow",
+      "name": "Spotlight Circle (Steve → Loki)",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 66.0,
+      "zIndex": 2,
+      "transform": {
+        "x": 1.24,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.58,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "circle",
+        "width": 1.28,
+        "height": 1.28,
+        "fill": "#22E574",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 1.24,
+            "easing": "linear"
+          },
+          {
+            "t": 0.42,
+            "value": 1.24,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.8,
+            "value": -0.18,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.96,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.42,
+            "value": 1.02,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.8,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.96,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.42,
+            "value": 1.02,
+            "easing": "easeInOut"
+          },
+          {
+            "t": 0.8,
+            "value": 1.06,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "steve_overlay",
+      "name": "Steve Rogers (04_steve_rogers_cap)",
+      "type": "image",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 3.0,
+      "zIndex": 3,
+      "transform": {
+        "x": 1.2,
+        "y": 0.52,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.92,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.58)",
+        "blur": 28.0,
+        "offsetX": -8.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": null,
+      "image": {
+        "assetId": "v2_cap_suit",
+        "url": "/media/cutouts/v2_cap_suit_cut.png",
+        "width": 1.18,
+        "height": 0.96,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.08,
+        "brightness": 0.88,
+        "halftone": false,
+        "flipX": false
+      },
+      "arrow": null,
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 9.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 3.0,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 2.8,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": 1.32,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.45,
+            "value": 1.26,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.78,
+            "value": 1.22,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.96,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.96,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.04,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "loki_tva_under",
+      "name": "Loki TVA Reveal (01_loki_tva)",
+      "type": "image",
+      "slotKey": null,
+      "start": 0.36,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 3.0,
+      "zIndex": 4,
+      "transform": {
+        "x": -0.18,
+        "y": 0.54,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.95,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(34,229,116,0.34)",
+        "blur": 26.0,
+        "offsetX": 6.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": null,
+      "image": {
+        "assetId": "v2_loki_tva",
+        "url": "/media/cutouts/v2_loki_tva_cut.png",
+        "width": 1.08,
+        "height": 0.96,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.08,
+        "brightness": 0.9,
+        "halftone": false,
+        "flipX": false
+      },
+      "arrow": null,
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.36,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.58,
+            "value": 0.96,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.36,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.62,
+            "value": 3.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.36,
+            "value": 0.14,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.78,
+            "value": -0.14,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.36,
+            "value": 0.94,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.78,
+            "value": 1.02,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.36,
+            "value": 0.94,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.78,
+            "value": 1.02,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "split_panel",
+      "name": "Green Sliding Panel",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.25,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.92,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 32.0,
+        "offsetX": 10.0,
+        "offsetY": 0.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "rect",
+        "width": 0.52,
+        "height": 1.04,
+        "fill": "#117A42",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.25,
+            "easing": "linear"
+          },
+          {
+            "t": 0.42,
+            "value": 0.25,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.78,
+            "value": -0.32,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Loki God Overlay (03_loki_god_of_stories)",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 0.68,
+      "visible": true,
+      "locked": false,
+      "blur": 2.8,
+      "zIndex": 8,
+      "transform": {
+        "x": -0.28,
+        "y": 0.52,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.96,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.52)",
+        "blur": 28.0,
+        "offsetX": 0.0,
+        "offsetY": 10.0
+      },
+      "text": null,
+      "shape": null,
+      "image": {
+        "assetId": "v2_loki_god",
+        "url": "/media/cutouts/v2_loki_god_cut.png",
+        "width": 1.18,
+        "height": 0.96,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.1,
+        "brightness": 0.92,
+        "halftone": false,
+        "flipX": false
+      },
+      "arrow": null,
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 14.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 2.8,
+            "easing": "linear"
+          },
+          {
+            "t": 0.44,
+            "value": 2.8,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.64,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": -0.28,
+            "easing": "linear"
+          },
+          {
+            "t": 0.45,
+            "value": -0.28,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.68,
+            "value": -0.82,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.3,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 0.96,
+            "easing": "linear"
+          },
+          {
+            "t": 0.44,
+            "value": 0.96,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.64,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "cinema_scrim",
+      "name": "Cinema Scrim Overlay",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.38,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#020806",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "bracket_tl",
+      "name": "Corner Bracket TL",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 18,
+      "transform": {
+        "x": -0.85,
+        "y": 0.12,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "bracket",
+        "width": 0.12,
+        "height": 0.08,
+        "fill": "none",
+        "stroke": "#ECF8F1",
+        "strokeWidth": 0.006,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "bracket_br",
+      "name": "Corner Bracket BR",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 18,
+      "transform": {
+        "x": 1.85,
+        "y": 0.88,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 180.0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.65)",
+        "blur": 22.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": null,
+      "shape": {
+        "kind": "bracket",
+        "width": 0.12,
+        "height": 0.08,
+        "fill": "none",
+        "stroke": "#22E574",
+        "strokeWidth": 0.006,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "image": null,
+      "arrow": null,
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "First Half Text",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 22,
+      "transform": {
+        "x": 0.5,
+        "y": 0.41,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.88)",
+        "blur": 26.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": {
+        "content": "You have",
+        "fontFamily": "Inter",
+        "fontSize": 0.105,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#ECF8F1",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.02,
+        "textTransform": "none",
+        "maxWidth": 0.96,
+        "underline": false,
+        "underlineColor": "#22E574",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "shape": null,
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.86,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.28,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.45,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0.0,
+              0.24,
+              1.0
+            ]
+          },
+          {
+            "t": 0.76,
+            "value": 0.52,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Revealed Line",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.44,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 24,
+      "transform": {
+        "x": 0.5,
+        "y": 0.55,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.90)",
+        "blur": 28.0,
+        "offsetX": 0.0,
+        "offsetY": 8.0
+      },
+      "text": {
+        "content": "two people.",
+        "fontFamily": "Playfair Display",
+        "fontSize": 0.132,
+        "fontWeight": 700,
+        "fontStyle": "italic",
+        "color": "#22E574",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.02,
+        "textTransform": "none",
+        "maxWidth": 1.05,
+        "underline": false,
+        "underlineColor": "#22E574",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "shape": null,
+      "image": null,
+      "arrow": null,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.44,
+            "value": 0.9,
+            "easing": [
+              0.22,
+              1.0,
+              0.36,
+              1.0
+            ]
+          },
+          {
+            "t": 0.74,
+            "value": 0.52,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.58,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.44,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.6,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ]
+}

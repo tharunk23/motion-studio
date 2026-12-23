@@ -1,0 +1,645 @@
+{
+  "id": "teal_card_cutout",
+  "name": "Teal Rounded Card + Pill Hook",
+  "description": "Crisp white editorial frame featuring a rounded teal backdrop card, optional cutout slot, stacked teal/black display type, and a slanted yellow pill tag (from 0.0-1.8s).",
+  "category": "teal-kinetic",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FCFCFC",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "teal_card",
+      "name": "Rounded Teal Card",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.04,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.36,
+        "y": 0.57,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.64,
+        "height": 0.54,
+        "fill": "#0A9B96",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.045,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.04,
+            "value": 0.14,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.26,
+            "value": 0.36,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.36,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.98,
+            "value": -0.25,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.04,
+            "value": 1.15,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.26,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.04,
+            "value": 14.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 16.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Subject Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.05,
+      "end": 0.98,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.64,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.32)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.88,
+        "height": 0.52,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.1,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.05,
+            "value": -0.1,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.26,
+            "value": 0.5,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.98,
+            "value": -0.2,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.05,
+            "value": 16.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 16.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Teal Top Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.14,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.165,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Ideas",
+        "fontFamily": "Inter",
+        "fontSize": 0.115,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0A9B96",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#0A9B96",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.14,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.14,
+            "value": 14.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.3,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 16.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.86,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.98,
+            "value": -0.15,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Dark Stacked Word",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.24,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 15,
+      "transform": {
+        "x": 0.5,
+        "y": 0.256,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Aren't",
+        "fontFamily": "Inter",
+        "fontSize": 0.112,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.36,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.24,
+            "value": 12.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.4,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 16.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.86,
+            "value": 0.5,
+            "easing": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          },
+          {
+            "t": 0.98,
+            "value": -0.18,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "sub_bold",
+      "name": "Punchline Word",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.44,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 15,
+      "transform": {
+        "x": 0.45,
+        "y": 0.345,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "Created",
+        "fontFamily": "Inter",
+        "fontSize": 0.105,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#0B0B0B",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.66,
+        "underline": false,
+        "underlineColor": "#0B0B0B",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.6,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.44,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.64,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 0.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 14.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "pill_tag",
+      "name": "Yellow Slanted Pill",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.38,
+      "end": 0.98,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.8,
+        "y": 0.305,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": -6,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "just",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 700,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.24,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.005,
+        "backgroundColor": "#F6E51C",
+        "paddingX": 0.025,
+        "paddingY": 0.008
+      },
+      "keyframes": {
+        "x": [
+          {
+            "t": 0.38,
+            "value": 1.12,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.5,
+            "value": 0.8,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.38,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.46,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.98,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_12_teal_kinetic.mp4",
+    "label": "Teal Kinetic",
+    "start": 0.0,
+    "end": 1.8
+  }
+}

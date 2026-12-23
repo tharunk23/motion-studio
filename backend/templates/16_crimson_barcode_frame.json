@@ -1,0 +1,1225 @@
+{
+  "id": "crimson_barcode_frame",
+  "name": "Crimson Barcode Cutout Frame",
+  "description": "White canvas with sharp black corner flares, italic setup above bold-italic crimson headline, floating central cutout, and bottom editorial barcode strip (from 0:03-0:06).",
+  "category": "crimson-editorial",
+  "layers": [
+    {
+      "id": "white_bg",
+      "name": "Clean White Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#FCFCFC",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "corner_flare_tr",
+      "name": "Corner Flare TR",
+      "type": "compound",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.94,
+        "y": 0.06,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.22)",
+        "blur": 14,
+        "offsetX": -4,
+        "offsetY": 4
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.85,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.85,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.7,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "tr_top",
+          "name": "TR Top Spike",
+          "type": "shape",
+          "slotKey": null,
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 4,
+          "transform": {
+            "x": -0.1,
+            "y": -0.02,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": -108,
+            "opacity": 1.0,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "triangle",
+            "width": 0.14,
+            "height": 0.42,
+            "fill": "#050505",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "tr_side",
+          "name": "TR Side Spike",
+          "type": "shape",
+          "slotKey": null,
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 4,
+          "transform": {
+            "x": 0.02,
+            "y": 0.07,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": 196,
+            "opacity": 1.0,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "triangle",
+            "width": 0.14,
+            "height": 0.36,
+            "fill": "#050505",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "corner_flare_bl",
+      "name": "Corner Flare BL",
+      "type": "compound",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.05,
+        "y": 0.96,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 180,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 4,
+        "offsetY": -4
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.85,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.85,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.18,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.7,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "bl_top",
+          "name": "BL Bottom Spike",
+          "type": "shape",
+          "slotKey": null,
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 4,
+          "transform": {
+            "x": -0.1,
+            "y": -0.02,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": -108,
+            "opacity": 1.0,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "triangle",
+            "width": 0.14,
+            "height": 0.42,
+            "fill": "#050505",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bl_side",
+          "name": "BL Side Spike",
+          "type": "shape",
+          "slotKey": null,
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 4,
+          "transform": {
+            "x": 0.02,
+            "y": 0.06,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "rotation": 196,
+            "opacity": 1.0,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "triangle",
+            "width": 0.12,
+            "height": 0.28,
+            "fill": "#050505",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "barcode_strip",
+      "name": "Editorial Barcode Strip",
+      "type": "compound",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.5,
+        "y": 0.905,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.62,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.78,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.2,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.35,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.18,
+            "value": 0.62,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": [
+        {
+          "id": "bc_1",
+          "name": "Bar 1",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": -0.15,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.012,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_2",
+          "name": "Bar 2",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": -0.125,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.006,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_3",
+          "name": "Bar 3",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": -0.1,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.02,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_4",
+          "name": "Bar 4",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": -0.068,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.008,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_5",
+          "name": "Bar 5",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": -0.044,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.018,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_6",
+          "name": "Bar 6",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": -0.012,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.01,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_7",
+          "name": "Bar 7",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": 0.014,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.022,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_8",
+          "name": "Bar 8",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": 0.048,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.008,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_9",
+          "name": "Bar 9",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": 0.075,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.014,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_10",
+          "name": "Bar 10",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": 0.105,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.006,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_11",
+          "name": "Bar 11",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": 0.132,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.02,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        },
+        {
+          "id": "bc_12",
+          "name": "Bar 12",
+          "type": "shape",
+          "start": 0.0,
+          "end": 1.0,
+          "visible": true,
+          "locked": false,
+          "blur": 0,
+          "zIndex": 6,
+          "transform": {
+            "x": 0.158,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0,
+            "opacity": 1,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+          },
+          "shadow": {
+            "enabled": false,
+            "color": "rgba(0,0,0,0)",
+            "blur": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          "shape": {
+            "kind": "rect",
+            "width": 0.008,
+            "height": 0.056,
+            "fill": "#1B1B1B",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "cornerRadius": 0,
+            "blendMode": "normal"
+          },
+          "keyframes": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lead_text",
+      "name": "Italic Setup Line",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.2737,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "A brand without a content strategy",
+        "fontFamily": "Inter",
+        "fontSize": 0.036,
+        "fontWeight": 500,
+        "fontStyle": "italic",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.06,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 0.3,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.28,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "value": 0.47,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.36,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.0,
+            "value": 6.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Crimson Bold-Italic Payoff",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.56,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.3915,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.2)",
+        "blur": 12,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "is just\nposting and\nhoping",
+        "fontFamily": "Inter",
+        "fontSize": 0.112,
+        "fontWeight": 900,
+        "fontStyle": "italic",
+        "color": "#96353E",
+        "align": "center",
+        "letterSpacing": -0.04,
+        "lineHeight": 0.9,
+        "textTransform": "lowercase",
+        "maxWidth": 0.88,
+        "underline": false,
+        "underlineColor": "#96353E",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.56,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.76,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.56,
+            "value": 14.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.88,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.56,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.56,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.86,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Center Chess Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 20,
+      "transform": {
+        "x": 0.5,
+        "y": 0.62,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 16
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.72,
+        "height": 0.38,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.18,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.78,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.66,
+            "easing": "linear"
+          },
+          {
+            "t": 1.0,
+            "value": 0.64,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_02_crimson_indigo.mp4",
+    "label": "Crimson & Indigo",
+    "start": 3.0,
+    "end": 6.0
+  }
+}

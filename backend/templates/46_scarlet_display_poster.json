@@ -1,0 +1,468 @@
+{
+  "id": "scarlet_display_poster",
+  "name": "Scarlet Display Poster",
+  "description": "Deep blood-crimson poster backdrop with a lighter vertical center stripe, massive stacked white condensed headline, and full-color lower hero cutout (from 0:04-0:06 & 0:15-0:18).",
+  "category": "scarlet-cinema",
+  "layers": [
+    {
+      "id": "crimson_bg",
+      "name": "Deep Crimson Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.16,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#430003",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.21,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.45,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "crimson_stripe",
+      "name": "Center Crimson Panel",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.16,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 2,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 0.62,
+        "height": 1.04,
+        "fill": "#6B0007",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.16,
+            "value": 0.15,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.46,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.16,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.35,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Stacked Poster Headline",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.2,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.295,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "RED\nCAR",
+        "fontFamily": "Inter",
+        "fontSize": 0.225,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#EAEAE6",
+        "align": "center",
+        "letterSpacing": -0.045,
+        "lineHeight": 0.88,
+        "textTransform": "uppercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#EAEAE6",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.2,
+            "value": 1.1,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.2,
+            "value": 1.1,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.44,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.2,
+            "value": 10.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.42,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.2,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.38,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.32,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Poster Sub-Tag",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.28,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.89,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.9,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "Every single time.",
+        "fontFamily": "Inter",
+        "fontSize": 0.044,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#F0F0EC",
+        "align": "center",
+        "letterSpacing": -0.01,
+        "lineHeight": 1.1,
+        "textTransform": "none",
+        "maxWidth": 0.8,
+        "underline": false,
+        "underlineColor": "#F0F0EC",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.28,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.46,
+            "value": 0.9,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 0.9,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.3,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Lower Hero Cutout Slot",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.18,
+      "end": 1.0,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.71,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 34,
+        "offsetX": 0,
+        "offsetY": 18
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.92,
+        "height": 0.38,
+        "fit": "contain",
+        "grayscale": false,
+        "contrast": 1.1,
+        "brightness": 1.0,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.18,
+            "value": 0.84,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.32,
+            "value": 0.71,
+            "easing": "linear"
+          }
+        ],
+        "scaleX": [
+          {
+            "t": 0.18,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.18,
+            "value": 0.94,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.84,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.18,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.84,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 1.0,
+            "value": 0.45,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_07_scarlet_cinema.mp4",
+    "label": "Scarlet Cinema",
+    "start": 4.0,
+    "end": 6.0
+  }
+}

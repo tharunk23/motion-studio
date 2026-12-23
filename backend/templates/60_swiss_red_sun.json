@@ -1,0 +1,595 @@
+{
+  "id": "swiss_red_sun",
+  "name": "Swiss Signal-Red Sun Poster",
+  "description": "Cool studio gray poster anchored by a bold #C10010 signal-red sun disc, optional grayscale foreground cutout slot, crisp white overlapping headline, and mini barcode accent (from 0:00-0:01.5).",
+  "category": "swiss-red",
+  "layers": [
+    {
+      "id": "gray_bg",
+      "name": "Studio Gray Canvas",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#C8C8C4",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "red_sun",
+      "name": "Signal-Red Sun Disc",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 4,
+      "transform": {
+        "x": 0.42,
+        "y": 0.41,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(193,0,16,0.22)",
+        "blur": 26,
+        "offsetX": 0,
+        "offsetY": 12
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.62,
+        "height": 0.62,
+        "fill": "#C10010",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.92,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.03,
+            "easing": "linear"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.44,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.22,
+            "value": 0.41,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_dot",
+      "name": "Corner Red Dot",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 6,
+      "transform": {
+        "x": 0.85,
+        "y": 0.78,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.1,
+        "height": 0.1,
+        "fill": "#C10010",
+        "stroke": "none",
+        "strokeWidth": 0,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.0,
+            "value": 0.8,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.0,
+            "value": 0.8,
+            "easing": "overshoot"
+          },
+          {
+            "t": 0.22,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "micro_tl",
+      "name": "Poster Corner Tag",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 12,
+      "transform": {
+        "x": 0.16,
+        "y": 0.08,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 0.85,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "text": {
+        "content": "ISSUE 01\nSTUDIO",
+        "fontFamily": "Inter",
+        "fontSize": 0.028,
+        "fontWeight": 800,
+        "fontStyle": "normal",
+        "color": "#111111",
+        "align": "center",
+        "letterSpacing": 0.04,
+        "lineHeight": 1.15,
+        "textTransform": "uppercase",
+        "maxWidth": 0.28,
+        "underline": false,
+        "underlineColor": "#111111",
+        "underlineThickness": 0.003,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "hero_img",
+      "name": "Optional Subject Cutout",
+      "type": "image",
+      "slotKey": "heroImage",
+      "start": 0.0,
+      "end": 0.96,
+      "visible": false,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.52,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.34)",
+        "blur": 28,
+        "offsetX": 0,
+        "offsetY": 14
+      },
+      "image": {
+        "assetId": null,
+        "url": "",
+        "width": 0.78,
+        "height": 0.52,
+        "fit": "contain",
+        "grayscale": true,
+        "contrast": 1.18,
+        "brightness": 1.02,
+        "halftone": false,
+        "flipX": false
+      },
+      "keyframes": {
+        "y": [
+          {
+            "t": 0.0,
+            "value": 0.56,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.24,
+            "value": 0.52,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.0,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "lead_text",
+      "name": "Setup Phrase",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.24,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 16,
+      "transform": {
+        "x": 0.5,
+        "y": 0.3936,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.38)",
+        "blur": 14,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "getting good",
+        "fontFamily": "Inter",
+        "fontSize": 0.068,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.03,
+        "lineHeight": 1.0,
+        "textTransform": "lowercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.004,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.24,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.46,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "blur": [
+          {
+            "t": 0.24,
+            "value": 8.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.44,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.24,
+            "value": 0.44,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.46,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "accent_text",
+      "name": "Impact Phrase",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.48,
+      "end": 0.96,
+      "visible": true,
+      "locked": false,
+      "blur": 0,
+      "zIndex": 18,
+      "transform": {
+        "x": 0.5,
+        "y": 0.4678,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(0,0,0,0.42)",
+        "blur": 16,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "text": {
+        "content": "at editing",
+        "fontFamily": "Inter",
+        "fontSize": 0.125,
+        "fontWeight": 900,
+        "fontStyle": "normal",
+        "color": "#FFFFFF",
+        "align": "center",
+        "letterSpacing": -0.045,
+        "lineHeight": 0.94,
+        "textTransform": "lowercase",
+        "maxWidth": 0.9,
+        "underline": false,
+        "underlineColor": "#FFFFFF",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0,
+        "paddingY": 0
+      },
+      "keyframes": {
+        "blur": [
+          {
+            "t": 0.48,
+            "value": 12.0,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.76,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.48,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.92,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.96,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ],
+        "x": [
+          {
+            "t": 0.48,
+            "value": 0.45,
+            "easing": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          },
+          {
+            "t": 0.74,
+            "value": 0.5,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_10_swiss_red.mp4",
+    "label": "Swiss Signal-Red",
+    "start": 0.0,
+    "end": 1.5
+  }
+}

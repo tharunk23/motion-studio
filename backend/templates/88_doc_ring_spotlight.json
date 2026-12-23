@@ -1,0 +1,463 @@
+{
+  "id": "doc_ring_spotlight",
+  "name": "Documentary Glowing Ring Spotlight",
+  "description": "Minimal obsidian spotlight featuring a pulsing white neon halo ring above 3 sequential clean editorial caption phases (from 17.6-20.6s).",
+  "category": "obsidian-doc",
+  "layers": [
+    {
+      "id": "obs_bg",
+      "name": "Obsidian Backdrop",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": true,
+      "blur": 0.0,
+      "zIndex": 0,
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "rect",
+        "width": 1.04,
+        "height": 1.04,
+        "fill": "#09090B",
+        "stroke": "none",
+        "strokeWidth": 0.0,
+        "cornerRadius": 0.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "ring_core",
+      "name": "Primary White Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 10,
+      "transform": {
+        "x": 0.5,
+        "y": 0.45,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(255,255,255,0.7)",
+        "blur": 18,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.34,
+        "height": 0.34,
+        "fill": "none",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.008,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {},
+      "children": []
+    },
+    {
+      "id": "ring_pulse",
+      "name": "Echo Pulse Ring",
+      "type": "shape",
+      "slotKey": null,
+      "start": 0.45,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 9,
+      "transform": {
+        "x": 0.5,
+        "y": 0.45,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "shape": {
+        "kind": "circle",
+        "width": 0.34,
+        "height": 0.34,
+        "fill": "none",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.005,
+        "cornerRadius": 1.0,
+        "blendMode": "normal"
+      },
+      "keyframes": {
+        "scaleX": [
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 1.28,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.32,
+            "easing": "linear"
+          }
+        ],
+        "scaleY": [
+          {
+            "t": 0.45,
+            "value": 1.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 1.28,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 1.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 1.32,
+            "easing": "linear"
+          }
+        ],
+        "opacity": [
+          {
+            "t": 0.45,
+            "value": 0.7,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.68,
+            "value": 0.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.74,
+            "value": 0.7,
+            "easing": "easeOut"
+          },
+          {
+            "t": 1.0,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "cap_1",
+      "name": "Phase 1 Caption",
+      "type": "text",
+      "slotKey": "leadText",
+      "start": 0.04,
+      "end": 0.25,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.59,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "If you're not first",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 400,
+        "fontStyle": "normal",
+        "color": "#EAEAEA",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#EAEAEA",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.04,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.14,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.21,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.25,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "cap_2",
+      "name": "Phase 2 Caption",
+      "type": "text",
+      "slotKey": "accentText",
+      "start": 0.34,
+      "end": 0.72,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.59,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "In a mental keyword",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 400,
+        "fontStyle": "normal",
+        "color": "#EAEAEA",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#EAEAEA",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.34,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.5,
+            "value": 1.0,
+            "easing": "linear"
+          },
+          {
+            "t": 0.66,
+            "value": 1.0,
+            "easing": "easeIn"
+          },
+          {
+            "t": 0.72,
+            "value": 0.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "cap_3",
+      "name": "Phase 3 Caption",
+      "type": "text",
+      "slotKey": null,
+      "start": 0.74,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.59,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 1.0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "you become invisible",
+        "fontFamily": "Inter",
+        "fontSize": 0.056,
+        "fontWeight": 400,
+        "fontStyle": "normal",
+        "color": "#EAEAEA",
+        "align": "center",
+        "letterSpacing": -0.02,
+        "lineHeight": 1.05,
+        "textTransform": "none",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#EAEAEA",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {
+        "opacity": [
+          {
+            "t": 0.74,
+            "value": 0.0,
+            "easing": "easeOut"
+          },
+          {
+            "t": 0.9,
+            "value": 1.0,
+            "easing": "linear"
+          }
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "footer_tag",
+      "name": "Quiet Handle",
+      "type": "text",
+      "slotKey": "microCopy",
+      "start": 0.0,
+      "end": 1.0,
+      "visible": true,
+      "locked": false,
+      "blur": 0.0,
+      "zIndex": 14,
+      "transform": {
+        "x": 0.5,
+        "y": 0.945,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "rotation": 0.0,
+        "opacity": 0.45,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.28)",
+        "blur": 20,
+        "offsetX": 0,
+        "offsetY": 10
+      },
+      "text": {
+        "content": "YOUR BRAND",
+        "fontFamily": "Inter",
+        "fontSize": 0.022,
+        "fontWeight": 600,
+        "fontStyle": "normal",
+        "color": "#6A6A72",
+        "align": "center",
+        "letterSpacing": 0.12,
+        "lineHeight": 1.05,
+        "textTransform": "uppercase",
+        "maxWidth": 0.86,
+        "underline": false,
+        "underlineColor": "#6A6A72",
+        "underlineThickness": 0.005,
+        "backgroundColor": null,
+        "paddingX": 0.0,
+        "paddingY": 0.0
+      },
+      "keyframes": {},
+      "children": []
+    }
+  ],
+  "reference": {
+    "videoUrl": "/media/references/ref_14_obsidian_editorial.mp4",
+    "label": "Obsidian Documentary",
+    "start": 17.6,
+    "end": 20.6
+  }
+}

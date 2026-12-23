@@ -1,0 +1,110 @@
+{
+  "id": "premium_legacy_poster",
+  "name": "Legacy Movie Poster",
+  "category": "Premium",
+  "isPremium": true,
+  "description": "Dark grainy movie-poster layout with animated film scratches, B&W edge-faded cutout portrait, 3 duotone rounded frames, Anton heading, 3 synced colors, 16:9 & 9:16 layouts, and Stage 1/2 keyframed animation.",
+  "posterConfig": {
+    "aspectKey": "16:9",
+    "colors": {
+      "bg": "#070709",
+      "textAndBorder": "#F2F0EA",
+      "accent": "#E11D2E"
+    },
+    "bgFx": {
+      "grain": 42,
+      "scratches": 36,
+      "dust": 30,
+      "flicker": 14,
+      "vignette": 62
+    },
+    "images": {
+      "main": "/media/uploads/poster_ph_main.png",
+      "rectLeft": "/media/uploads/poster_ph_left.png",
+      "rectRightTop": "/media/uploads/poster_ph_rt.png",
+      "rectRightBottom": "/media/uploads/poster_ph_rb.png"
+    },
+    "mainImage": {
+      "contrast": 1.28,
+      "brightness": 1.02,
+      "grain": 22,
+      "edgeFade": 68,
+      "tintStrength": 0,
+      "kenBurns": true,
+      "fit": "contain"
+    },
+    "rects": {
+      "duotoneIntensity": 92,
+      "borderWidth": 3.5,
+      "cornerRadius": 14
+    },
+    "text": {
+      "fontFamily": "Anton",
+      "letterSpacing": 0.04,
+      "heading": "IRON MAN",
+      "headingSize": 1.0,
+      "subheading": "\u201cGENIUS. BILLIONAIRE. PLAYBOY. PHILANTHROPIST.\u201d",
+      "subheadingSize": 1.0,
+      "showHeaderStrip": true,
+      "headerLeft": "STUDIO LEGACY EDITION",
+      "headerRight": "PREMIUM POSTER CUT",
+      "headerSize": 1.0,
+      "showQuote": true,
+      "quote": "\u201cSOMETIMES YOU GOTTA\nRUN BEFORE YOU\nCAN WALK.\u201d",
+      "quoteSize": 1.0,
+      "showIcon": true,
+      "iconStyle": "reactor",
+      "iconSize": 1.0,
+      "rectLeftTopCap": "",
+      "rectLeftBotCap": "PROOF OF POWER",
+      "rectRightTopTopCap": "I AM LEGACY",
+      "rectRightTopBotCap": "STARK ARCHIVE",
+      "rectRightBotTopCap": "PART OF THE JOURNEY\nIS THE END.",
+      "rectRightBotBotCap": "",
+      "showCaptions": true,
+      "captionSize": 1.0
+    },
+    "animation": {
+      "stage1FadeDur": 1.2,
+      "stage1ScaleFrom": 1.04,
+      "stage2Delay": 0.2,
+      "rectSlideDur": 0.9,
+      "rectSlideDist": 0.72,
+      "rectStagger": 0.14,
+      "textFadeDur": 0.8,
+      "totalDuration": 6.0,
+      "holdAtEnd": 2.2,
+      "easing": "easeOutCubic",
+      "exitReverse": false,
+      "loop": false
+    },
+    "layout": {
+      "main": { "x": 0.49, "y": 0.46, "w": 0.34, "h": 0.80, "scale": 1 },
+      "rectLeft": { "x": 0.165, "y": 0.62, "w": 0.21, "h": 0.23, "scale": 1 },
+      "rectRightTop": { "x": 0.825, "y": 0.25, "w": 0.23, "h": 0.23, "scale": 1 },
+      "rectRightBottom": { "x": 0.815, "y": 0.625, "w": 0.24, "h": 0.23, "scale": 1 },
+      "heading": { "x": 0.50, "y": 0.835 },
+      "subheading": { "x": 0.50, "y": 0.935 },
+      "quote": { "x": 0.165, "y": 0.34 },
+      "icon": { "x": 0.115, "y": 0.165 }
+    }
+  },
+  "layers": [
+    {
+      "id": "poster_bg",
+      "name": "Film Background",
+      "type": "shape",
+      "start": 0,
+      "end": 1,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1, "anchorX": 0.5, "anchorY": 0.5 },
+      "shadow": { "enabled": false, "color": "rgba(0,0,0,0)", "blur": 0, "offsetX": 0, "offsetY": 0 },
+      "shape": { "kind": "rect", "width": 1.0, "height": 1.0, "fill": "#070709", "stroke": "none", "strokeWidth": 0, "cornerRadius": 0, "blendMode": "normal" },
+      "keyframes": {},
+      "children": []
+    }
+  ]
+}
