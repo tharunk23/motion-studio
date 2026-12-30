@@ -1,0 +1,92 @@
+{
+  "id": "premium_scarlet_letterbox",
+  "name": "Scarlet Letterbox",
+  "category": "Premium",
+  "isPremium": true,
+  "description": "Cinematic dark gradient title card with one cutout portrait, wide-tracked sub heading, letter-by-letter condensed main heading behind the subject, equal top/bottom letterbox mask bars, and synchronized left slide-out exit.",
+  "scarletConfig": {
+    "aspectKey": "9:16",
+    "lockAspect": false,
+    "colors": { "main": "#C81020", "sub": "#F5F5F7", "bg": "#09090B" },
+    "background": {
+      "glowOpacity": 18,
+      "gradAngle": 180,
+      "gradPosX": 50,
+      "gradPosY": 36,
+      "gradSpread": 78,
+      "vertLinesOpacity": 16,
+      "grainOpacity": 14
+    },
+    "image": {
+      "url": "/media/uploads/cinema_ph_subj_b.png",
+      "cropZoom": 1.0,
+      "panX": 0,
+      "panY": 0,
+      "shadow": 55,
+      "brightness": 0.92,
+      "contrast": 1.16,
+      "vignette": 32,
+      "driftOn": true,
+      "zoomAmount": 8,
+      "driftAmount": 3.5
+    },
+    "subHeading": {
+      "text": "HEARING IT",
+      "fontFamily": "Montserrat",
+      "fontSize": 1.0,
+      "fontWeight": 300,
+      "letterSpacing": 0.24,
+      "lineHeight": 1.1,
+      "opacity": 96,
+      "glow": 8,
+      "align": "center"
+    },
+    "mainHeading": {
+      "text": "EVERYWHERE",
+      "fontFamily": "Bebas Neue",
+      "fontSize": 1.0,
+      "fontWeight": 700,
+      "letterSpacing": 0.02,
+      "lineHeight": 0.92,
+      "opacity": 100,
+      "glow": 12,
+      "align": "center",
+      "behindSubject": true
+    },
+    "mask": {
+      "on": true,
+      "heightPct": 12
+    },
+    "animation": {
+      "bgFadeDur": 0.60,
+      "stageDelay": 0.12,
+      "subWordDur": 0.38,
+      "subStagger": 0.15,
+      "mainLetterDur": 0.32,
+      "mainStagger": 0.045,
+      "maskInDur": 0.40,
+      "holdDur": 0.85,
+      "exitDur": 0.60,
+      "slideDist": 1.08,
+      "exitReverse": false,
+      "easing": "easeOutCubic",
+      "loop": false,
+      "manualDuration": 0
+    },
+    "layout": {
+      "image": { "x": 0.50, "y": 0.67, "w": 0.96, "h": 0.66, "scale": 1 },
+      "subHeading": { "x": 0.50, "y": 0.215, "scale": 1 },
+      "mainHeading": { "x": 0.50, "y": 0.305, "scale": 1 }
+    }
+  },
+  "layers": [
+    {
+      "id": "sl_bg", "name": "Scarlet Dark Backdrop", "type": "shape", "start": 0, "end": 1,
+      "visible": true, "locked": true, "blur": 0, "zIndex": 0,
+      "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1, "anchorX": 0.5, "anchorY": 0.5 },
+      "shadow": { "enabled": false, "color": "rgba(0,0,0,0)", "blur": 0, "offsetX": 0, "offsetY": 0 },
+      "shape": { "kind": "rect", "width": 1.0, "height": 1.0, "fill": "#09090B", "stroke": "none", "strokeWidth": 0, "cornerRadius": 0, "blendMode": "normal" },
+      "keyframes": {}, "children": []
+    }
+  ]
+}

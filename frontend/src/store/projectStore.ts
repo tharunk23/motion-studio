@@ -1,11 +1,17 @@
 import { create } from "zustand";
 import { STARTER_TEMPLATES } from "../data/starterTemplates";
+import { computeCinemaTimeline, getCinemaPresetDefaults } from "../engine/cinemaDefaults";
+import { applyMonoKitPreset, computeMonoKitTimeline, detectMonoKitAspectKey } from "../engine/monoKitDefaults";
+import { computeScarletTimeline, detectScarletAspectKey, getScarletAspectDimensions, getScarletLayoutForKey } from "../engine/scarletDefaults";
+import { computePrismTimeline, detectPrismAspectKey, getPrismAspectDimensions, getPrismLayoutForKey, getPrismRectsForKey } from "../engine/prismDefaults";
+import { computeNewsReportTimeline, detectNewsReportAspectKey, getNewsReportAspectDimensions, getNewsReportLayoutForKey } from "../engine/newsReportDefaults";
 import { FILTER_PRESETS } from "../engine/effects";
+import { getNewsLayoutForKey } from "../engine/newsDefaults";
 import { detectPosterAspectKey, getPosterLayoutForKey } from "../engine/posterDefaults";
 import { autoAdaptSegmentToAspect } from "../engine/responsive";
 import { buildLocalDraftSegments, instantiateTemplate } from "../engine/templateEngine";
 import type {
-  AspectConfig, AudioClip, CustomFontAsset, EasingValue, Keyframe, Layer, Palette, PosterConfig, PosterElementKey, Project, Segment, ShapeKind, TemplateDef, Transform, TransitionConfig, UploadedImageAsset,
+  AspectConfig, AudioClip, CinemaConfig, CinemaElementKey, CustomFontAsset, EasingValue, Keyframe, Layer, MonoKitAspectKey, MonoKitConfig, NewsConfig, NewsElementKey, NewsReportAspectKey, NewsReportConfig, NewsReportElementKey, Palette, PosterConfig, PosterElementKey, PrismAspectKey, PrismConfig, PrismElementKey, Project, ScarletAspectKey, ScarletConfig, ScarletElementKey, Segment, ShapeKind, TemplateDef, Transform, TransitionConfig, UploadedImageAsset,
 } from "../types/scene";
 
 const DEFAULT_PALETTE: Palette = {
@@ -120,6 +126,12 @@ interface EditorState {
   isPlaying: boolean;
   selectedLayerIds: string[];
   selectedPosterEl: PosterElementKey | null;
+  selectedNewsEl: NewsElementKey | null;
+  selectedCinemaEl: CinemaElementKey | null;
+  selectedScarletEl: ScarletElementKey | null;
+  selectedPrismEl: PrismElementKey | null;
+  selectedNewsReportEl: NewsReportElementKey | null;
+  selectedMonoKitElId: string | null;
   selectedAudioClipId: string | null;
   activeSegmentId: string | null;
   backendOnline: boolean;
@@ -152,6 +164,12 @@ interface EditorState {
   selectSegment: (segId: string) => void;
   selectLayer: (layerId: string | null, additive?: boolean) => void;
   selectPosterEl: (key: PosterElementKey | null) => void;
+  selectNewsEl: (key: NewsElementKey | null) => void;
+  selectCinemaEl: (key: CinemaElementKey | null) => void;
+  selectScarletEl: (key: ScarletElementKey | null) => void;
+  selectPrismEl: (key: PrismElementKey | null) => void;
+  selectNewsReportEl: (key: NewsReportElementKey | null) => void;
+  selectMonoKitEl: (elId: string | null) => void;
   selectAudioClip: (clipId: string | null) => void;
 
   undo: () => void;
@@ -163,6 +181,12 @@ interface EditorState {
   adaptAllSegmentsToAspect: () => void;
   deleteSelectedLayers: () => void;
   reorderLayerZ: (segId: string, layerId: string, delta: number) => void;
+  reorderLayersByDrag: (segId: string, sourceLayerId: string, targetLayerId: string) => void;
+  duplicateLayer: (segId: string, layerId: string) => string | null;
+  alignSelectedLayers: (segId: string, mode: "left" | "centerX" | "right" | "top" | "centerY" | "bottom") => void;
+  copiedStyle: Record<string, unknown> | null;
+  copyLayerStyle: (segId: string, layerId: string) => void;
+  pasteLayerStyle: (segId: string, layerIds: string[]) => void;
 
   addTextLayer: (segId: string) => void;
   addShapeLayer: (segId: string, kind: ShapeKind) => void;
@@ -186,6 +210,18 @@ interface EditorState {
   applyFilterPresetToAllMedia: (presetId: string) => void;
   updatePosterConfig: (segId: string, updater: (cfg: PosterConfig) => PosterConfig, pushUndo?: boolean) => void;
   reflowPosterForAspect: (segId: string, key: PosterConfig["aspectKey"]) => void;
+  updateNewsConfig: (segId: string, updater: (cfg: NewsConfig) => NewsConfig, pushUndo?: boolean) => void;
+  reflowNewsForAspect: (segId: string, key: NewsConfig["aspectKey"]) => void;
+  updateCinemaConfig: (segId: string, updater: (cfg: CinemaConfig) => CinemaConfig, pushUndo?: boolean) => void;
+  reflowCinemaForAspect: (segId: string, key: CinemaConfig["aspectKey"]) => void;
+  updateScarletConfig: (segId: string, updater: (cfg: ScarletConfig) => ScarletConfig, pushUndo?: boolean) => void;
+  reflowScarletForAspect: (segId: string, key: ScarletAspectKey) => void;
+  updatePrismConfig: (segId: string, updater: (cfg: PrismConfig) => PrismConfig, pushUndo?: boolean) => void;
+  reflowPrismForAspect: (segId: string, key: PrismAspectKey) => void;
+  updateNewsReportConfig: (segId: string, updater: (cfg: NewsReportConfig) => NewsReportConfig, pushUndo?: boolean) => void;
+  reflowNewsReportForAspect: (segId: string, key: NewsReportAspectKey) => void;
+  updateMonoKitConfig: (segId: string, updater: (cfg: MonoKitConfig) => MonoKitConfig, pushUndo?: boolean) => void;
+  reflowMonoKitForAspect: (segId: string, key: MonoKitAspectKey) => void;
   resizeSegment: (segId: string, edge: "left" | "right", newTime: number, ripple?: boolean, pushUndo?: boolean) => void;
   setSegmentDuration: (segId: string, newDuration: number, ripple?: boolean) => void;
   splitSegmentAt: (segId: string, time: number) => void;
@@ -236,8 +272,15 @@ export const useProjectStore = create<EditorState>((set, get) => {
     isPlaying: false,
     selectedLayerIds: [],
     selectedPosterEl: null,
+    selectedNewsEl: null,
+    selectedCinemaEl: null,
+    selectedScarletEl: null,
+    selectedPrismEl: null,
+    selectedNewsReportEl: null,
+    selectedMonoKitElId: null,
     selectedAudioClipId: null,
     activeSegmentId: INITIAL_PROJECT.segments[0]?.id || null,
+    copiedStyle: null,
     backendOnline: false,
     geminiConfigured: false,
     statusMessage: "Ready (starter draft loaded)",
@@ -299,11 +342,53 @@ export const useProjectStore = create<EditorState>((set, get) => {
       const next = clone(get().project);
       next.aspect = aspect;
       const key = detectPosterAspectKey(aspect.width, aspect.height);
-      next.segments = next.segments.map((s) =>
-        s.posterConfig
-          ? { ...s, posterConfig: { ...s.posterConfig, aspectKey: key, layout: getPosterLayoutForKey(key) } }
-          : s
-      );
+      next.segments = next.segments.map((s) => {
+        let updated = s;
+        if (updated.posterConfig) {
+          updated = { ...updated, posterConfig: { ...updated.posterConfig, aspectKey: key, layout: getPosterLayoutForKey(key) } };
+        }
+        if (updated.newsConfig) {
+          updated = { ...updated, newsConfig: { ...updated.newsConfig, aspectKey: key, layout: getNewsLayoutForKey(key) } };
+        }
+        if (updated.cinemaConfig) {
+          const cp = getCinemaPresetDefaults(key);
+          updated = {
+            ...updated,
+            cinemaConfig: {
+              ...updated.cinemaConfig,
+              aspectKey: key,
+              banner: { ...updated.cinemaConfig.banner, ...cp.banner },
+              text: { ...updated.cinemaConfig.text, align: cp.align },
+              layout: cp.layout,
+            },
+          };
+        }
+        if (updated.scarletConfig && !updated.scarletConfig.lockAspect) {
+          const sk = detectScarletAspectKey(aspect.width, aspect.height);
+          updated = { ...updated, scarletConfig: { ...updated.scarletConfig, aspectKey: sk, layout: getScarletLayoutForKey(sk) } };
+        }
+        if (updated.prismConfig && !updated.prismConfig.lockAspect) {
+          const pk = detectPrismAspectKey(aspect.width, aspect.height);
+          updated = {
+            ...updated,
+            prismConfig: {
+              ...updated.prismConfig,
+              aspectKey: pk,
+              layout: getPrismLayoutForKey(pk),
+              rects: { ...updated.prismConfig.rects, items: getPrismRectsForKey(pk) },
+            },
+          };
+        }
+        if (updated.newsReportConfig && !updated.newsReportConfig.lockAspect) {
+          const nk = detectNewsReportAspectKey(aspect.width, aspect.height);
+          updated = { ...updated, newsReportConfig: { ...updated.newsReportConfig, aspectKey: nk, layout: getNewsReportLayoutForKey(nk) } };
+        }
+        if (updated.monoKitConfig) {
+          const mkKey = detectMonoKitAspectKey(aspect.width, aspect.height);
+          updated = { ...updated, monoKitConfig: applyMonoKitPreset(updated.monoKitConfig, mkKey) };
+        }
+        return updated;
+      });
       commitProject(next);
     },
     setPalette: (patch) => {
@@ -359,7 +444,25 @@ export const useProjectStore = create<EditorState>((set, get) => {
       }
     },
     selectPosterEl: (key) => {
-      set({ selectedPosterEl: key, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+      set({ selectedPosterEl: key, selectedNewsEl: null, selectedCinemaEl: null, selectedScarletEl: null, selectedPrismEl: null, selectedNewsReportEl: null, selectedMonoKitElId: null, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+    },
+    selectNewsEl: (key) => {
+      set({ selectedNewsEl: key, selectedPosterEl: null, selectedCinemaEl: null, selectedScarletEl: null, selectedPrismEl: null, selectedNewsReportEl: null, selectedMonoKitElId: null, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+    },
+    selectCinemaEl: (key) => {
+      set({ selectedCinemaEl: key, selectedPosterEl: null, selectedNewsEl: null, selectedScarletEl: null, selectedPrismEl: null, selectedNewsReportEl: null, selectedMonoKitElId: null, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+    },
+    selectScarletEl: (key) => {
+      set({ selectedScarletEl: key, selectedPosterEl: null, selectedNewsEl: null, selectedCinemaEl: null, selectedPrismEl: null, selectedNewsReportEl: null, selectedMonoKitElId: null, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+    },
+    selectPrismEl: (key) => {
+      set({ selectedPrismEl: key, selectedPosterEl: null, selectedNewsEl: null, selectedCinemaEl: null, selectedScarletEl: null, selectedNewsReportEl: null, selectedMonoKitElId: null, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+    },
+    selectNewsReportEl: (key) => {
+      set({ selectedNewsReportEl: key, selectedPosterEl: null, selectedNewsEl: null, selectedCinemaEl: null, selectedScarletEl: null, selectedPrismEl: null, selectedMonoKitElId: null, selectedLayerIds: key ? [] : get().selectedLayerIds, selectedAudioClipId: null });
+    },
+    selectMonoKitEl: (elId) => {
+      set({ selectedMonoKitElId: elId, selectedPosterEl: null, selectedNewsEl: null, selectedCinemaEl: null, selectedScarletEl: null, selectedPrismEl: null, selectedNewsReportEl: null, selectedLayerIds: elId ? [] : get().selectedLayerIds, selectedAudioClipId: null });
     },
     selectAudioClip: (clipId) => {
       set({ selectedAudioClipId: clipId, selectedLayerIds: clipId ? [] : get().selectedLayerIds });
@@ -446,11 +549,181 @@ export const useProjectStore = create<EditorState>((set, get) => {
     },
 
     reorderLayerZ: (segId, layerId, delta) => {
+      if (delta === 0) return;
       const next = clone(get().project);
       const seg = next.segments.find((s) => s.id === segId);
       if (!seg) return;
-      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({ ...l, zIndex: l.zIndex + delta }));
+      // Visual order is descending zIndex (index 0 = front/top, last = back/bottom)
+      const sorted = [...seg.layers].sort((a, b) => b.zIndex - a.zIndex);
+      const idx = sorted.findIndex((l) => l.id === layerId);
+      if (idx === -1) return;
+      const targetIdx = delta > 0 ? idx - 1 : idx + 1;
+      if (targetIdx < 0 || targetIdx >= sorted.length) return;
+      const [moved] = sorted.splice(idx, 1);
+      sorted.splice(targetIdx, 0, moved);
+      const topZ = sorted.length * 10;
+      sorted.forEach((l, i) => { l.zIndex = topZ - i * 10; });
+      seg.layers = sorted;
       commitProject(next);
+    },
+
+    reorderLayersByDrag: (segId, sourceLayerId, targetLayerId) => {
+      if (sourceLayerId === targetLayerId) return;
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      // Display order is descending zIndex (top row = highest zIndex)
+      const sorted = [...seg.layers].sort((a, b) => b.zIndex - a.zIndex);
+      const fromIdx = sorted.findIndex((l) => l.id === sourceLayerId);
+      const toIdx = sorted.findIndex((l) => l.id === targetLayerId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = sorted.splice(fromIdx, 1);
+      sorted.splice(toIdx, 0, moved);
+      const topZ = sorted.length * 10;
+      sorted.forEach((l, i) => { l.zIndex = topZ - i * 10; });
+      seg.layers = sorted;
+      commitProject(next);
+    },
+
+    duplicateLayer: (segId, layerId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return null;
+      const src = seg.layers.find((l) => l.id === layerId);
+      if (!src) return null;
+      const copy: Layer = clone(src);
+      const newId = `${segId}_dup_${Date.now().toString(36).slice(-5)}`;
+      copy.id = newId;
+      copy.name = `${src.name} copy`;
+      copy.zIndex = src.zIndex + 2;
+      copy.transform.x = Number(Math.min(0.96, src.transform.x + 0.03).toFixed(4));
+      copy.transform.y = Number(Math.min(0.96, src.transform.y + 0.03).toFixed(4));
+      seg.layers.push(copy);
+      commitProject(next);
+      set({ selectedLayerIds: [newId], statusMessage: `Duplicated "${src.name}"` });
+      return newId;
+    },
+
+    alignSelectedLayers: (segId, mode) => {
+      const { selectedLayerIds, project } = get();
+      if (!selectedLayerIds.length) return;
+      const next = clone(project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const targets = seg.layers.filter((l) => selectedLayerIds.includes(l.id));
+      if (!targets.length) return;
+      let val = 0.5;
+      if (mode === "left") val = targets.length > 1 ? Math.min(...targets.map((l) => l.transform.x)) : 0.14;
+      if (mode === "right") val = targets.length > 1 ? Math.max(...targets.map((l) => l.transform.x)) : 0.86;
+      if (mode === "centerX") val = targets.length > 1 ? targets.reduce((a, l) => a + l.transform.x, 0) / targets.length : 0.5;
+      if (mode === "top") val = targets.length > 1 ? Math.min(...targets.map((l) => l.transform.y)) : 0.14;
+      if (mode === "bottom") val = targets.length > 1 ? Math.max(...targets.map((l) => l.transform.y)) : 0.86;
+      if (mode === "centerY") val = targets.length > 1 ? targets.reduce((a, l) => a + l.transform.y, 0) / targets.length : 0.5;
+
+      const isX = mode === "left" || mode === "centerX" || mode === "right";
+      targets.forEach((l) => {
+        const key = isX ? "x" : "y";
+        const delta = val - l.transform[key];
+        l.transform[key] = Number(val.toFixed(4));
+        if (l.keyframes?.[key]?.length) {
+          l.keyframes[key] = l.keyframes[key].map((k) => ({ ...k, value: Number((k.value + delta).toFixed(4)) }));
+        }
+      });
+      commitProject(next);
+      set({ statusMessage: `Aligned ${targets.length} layer(s) (${mode})` });
+    },
+
+    copyLayerStyle: (segId, layerId) => {
+      const seg = get().project.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const findRec = (arr: Layer[]): Layer | null => {
+        for (const l of arr) {
+          if (l.id === layerId) return l;
+          if (l.children?.length) { const f = findRec(l.children); if (f) return f; }
+        }
+        return null;
+      };
+      const l = findRec(seg.layers);
+      if (!l) return;
+      const firstEasing = Object.values(l.keyframes || {})[0]?.[0]?.easing;
+      const stylePack: Record<string, unknown> = {
+        opacity: l.transform.opacity,
+        blur: l.blur,
+        shadow: clone(l.shadow),
+        easing: firstEasing,
+      };
+      if (l.type === "text" && l.text) {
+        stylePack.textStyle = {
+          fontFamily: l.text.fontFamily,
+          fontWeight: l.text.fontWeight,
+          fontStyle: l.text.fontStyle,
+          color: l.text.color,
+          letterSpacing: l.text.letterSpacing,
+          textTransform: l.text.textTransform,
+          underline: l.text.underline,
+          underlineColor: l.text.underlineColor,
+          backgroundColor: l.text.backgroundColor,
+        };
+      }
+      if (l.type === "shape" && l.shape) {
+        stylePack.shapeStyle = {
+          fill: l.shape.fill, stroke: l.shape.stroke, strokeWidth: l.shape.strokeWidth, cornerRadius: l.shape.cornerRadius,
+        };
+      }
+      if ((l.type === "image" && l.image) || (l.type === "video" && l.video)) {
+        const m = l.image || l.video!;
+        stylePack.mediaFilter = {
+          grayscale: m.grayscale, contrast: m.contrast, brightness: m.brightness,
+          saturate: m.saturate ?? 1, hueRotate: m.hueRotate ?? 0, sepia: m.sepia ?? 0,
+          invert: m.invert ?? 0, vignette: m.vignette ?? 0, filterPreset: m.filterPreset || "none",
+        };
+      }
+      set({ copiedStyle: stylePack, statusMessage: `Copied style from "${l.name}"` });
+    },
+
+    pasteLayerStyle: (segId, layerIds) => {
+      const style = get().copiedStyle;
+      if (!style || !layerIds.length) return;
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const idSet = new Set(layerIds);
+      const applyRec = (arr: Layer[]): Layer[] =>
+        arr.map((l) => {
+          let u = l;
+          if (idSet.has(l.id)) {
+            u = {
+              ...l,
+              blur: typeof style.blur === "number" ? style.blur : l.blur,
+              transform: { ...l.transform, opacity: typeof style.opacity === "number" ? style.opacity : l.transform.opacity },
+              shadow: style.shadow ? clone(style.shadow as Layer["shadow"]) : l.shadow,
+            };
+            if (style.easing && u.keyframes) {
+              const nk: Layer["keyframes"] = {};
+              for (const [p, list] of Object.entries(u.keyframes)) {
+                nk[p] = list.map((k, i) => (i === 0 ? { ...k, easing: style.easing as EasingValue } : k));
+              }
+              u.keyframes = nk;
+            }
+            if (u.type === "text" && u.text && style.textStyle) {
+              u.text = { ...u.text, ...(style.textStyle as Partial<NonNullable<Layer["text"]>>) };
+            }
+            if (u.type === "shape" && u.shape && style.shapeStyle) {
+              u.shape = { ...u.shape, ...(style.shapeStyle as Partial<NonNullable<Layer["shape"]>>) };
+            }
+            if (u.type === "image" && u.image && style.mediaFilter) {
+              u.image = { ...u.image, ...(style.mediaFilter as Partial<NonNullable<Layer["image"]>>) };
+            }
+            if (u.type === "video" && u.video && style.mediaFilter) {
+              u.video = { ...u.video, ...(style.mediaFilter as Partial<NonNullable<Layer["video"]>>) };
+            }
+          }
+          if (u.children?.length) u = { ...u, children: applyRec(u.children) };
+          return u;
+        });
+      seg.layers = applyRec(seg.layers);
+      commitProject(next);
+      set({ statusMessage: `Pasted style onto ${layerIds.length} layer(s)` });
     },
 
     addTextLayer: (segId) => {
@@ -964,14 +1237,14 @@ export const useProjectStore = create<EditorState>((set, get) => {
       const existingImgLayer = old.layers.find((l) => l.type === "image" && l.image?.url);
       const preservedAsset = existingImgLayer?.image?.url
         ? assets.find((a) => a.assetId === existingImgLayer.image?.assetId) || {
-            assetId: existingImgLayer.image.assetId || "preserved",
-            name: existingImgLayer.name,
-            url: existingImgLayer.image.url,
-            cutoutUrl: existingImgLayer.image.url,
-            useAt: null,
-            endAt: null,
-            useCutout: true,
-          }
+          assetId: existingImgLayer.image.assetId || "preserved",
+          name: existingImgLayer.name,
+          url: existingImgLayer.image.url,
+          cutoutUrl: existingImgLayer.image.url,
+          useAt: null,
+          endAt: null,
+          useCutout: true,
+        }
         : null;
 
       const segInst = instantiateTemplate(
@@ -990,6 +1263,99 @@ export const useProjectStore = create<EditorState>((set, get) => {
         segInst.posterConfig.layout = getPosterLayoutForKey(key);
         const wantDur = Math.max(2, segInst.posterConfig.animation.totalDuration || 6);
         if (segInst.end - segInst.start < wantDur - 0.1) {
+          const delta = wantDur - (segInst.end - segInst.start);
+          segInst.end = Number((segInst.start + wantDur).toFixed(3));
+          for (let i = idx + 1; i < next.segments.length; i++) {
+            next.segments[i].start = Number((next.segments[i].start + delta).toFixed(3));
+            next.segments[i].end = Number((next.segments[i].end + delta).toFixed(3));
+          }
+          recalcProjectDuration(next);
+        }
+      }
+      if (segInst.newsConfig) {
+        const key = detectPosterAspectKey(next.aspect.width, next.aspect.height);
+        segInst.newsConfig.aspectKey = key;
+        segInst.newsConfig.layout = getNewsLayoutForKey(key);
+        const wantDur = Math.max(2, segInst.newsConfig.animation.totalDuration || 6);
+        if (segInst.end - segInst.start < wantDur - 0.1) {
+          const delta = wantDur - (segInst.end - segInst.start);
+          segInst.end = Number((segInst.start + wantDur).toFixed(3));
+          for (let i = idx + 1; i < next.segments.length; i++) {
+            next.segments[i].start = Number((next.segments[i].start + delta).toFixed(3));
+            next.segments[i].end = Number((next.segments[i].end + delta).toFixed(3));
+          }
+          recalcProjectDuration(next);
+        }
+      }
+      if (segInst.cinemaConfig) {
+        const key = detectPosterAspectKey(next.aspect.width, next.aspect.height);
+        const cp = getCinemaPresetDefaults(key);
+        segInst.cinemaConfig.aspectKey = key;
+        segInst.cinemaConfig.banner = { ...segInst.cinemaConfig.banner, ...cp.banner };
+        segInst.cinemaConfig.text = { ...segInst.cinemaConfig.text, align: cp.align };
+        segInst.cinemaConfig.layout = cp.layout;
+        const wantDur = Math.max(3, computeCinemaTimeline(segInst.cinemaConfig.animation).total);
+        if (segInst.end - segInst.start < wantDur - 0.1) {
+          const delta = wantDur - (segInst.end - segInst.start);
+          segInst.end = Number((segInst.start + wantDur).toFixed(3));
+          for (let i = idx + 1; i < next.segments.length; i++) {
+            next.segments[i].start = Number((next.segments[i].start + delta).toFixed(3));
+            next.segments[i].end = Number((next.segments[i].end + delta).toFixed(3));
+          }
+          recalcProjectDuration(next);
+        }
+      }
+      if (segInst.scarletConfig) {
+        const sk = detectScarletAspectKey(next.aspect.width, next.aspect.height);
+        segInst.scarletConfig.aspectKey = sk;
+        segInst.scarletConfig.layout = getScarletLayoutForKey(sk);
+        const wantDur = Math.max(1.5, computeScarletTimeline(segInst.scarletConfig).total);
+        if (Math.abs(segInst.end - segInst.start - wantDur) > 0.1) {
+          const delta = wantDur - (segInst.end - segInst.start);
+          segInst.end = Number((segInst.start + wantDur).toFixed(3));
+          for (let i = idx + 1; i < next.segments.length; i++) {
+            next.segments[i].start = Number((next.segments[i].start + delta).toFixed(3));
+            next.segments[i].end = Number((next.segments[i].end + delta).toFixed(3));
+          }
+          recalcProjectDuration(next);
+        }
+      }
+      if (segInst.prismConfig) {
+        const pk = detectPrismAspectKey(next.aspect.width, next.aspect.height);
+        segInst.prismConfig.aspectKey = pk;
+        segInst.prismConfig.layout = getPrismLayoutForKey(pk);
+        segInst.prismConfig.rects.items = getPrismRectsForKey(pk);
+        const wantDur = Math.max(1.5, computePrismTimeline(segInst.prismConfig).total);
+        if (Math.abs(segInst.end - segInst.start - wantDur) > 0.1) {
+          const delta = wantDur - (segInst.end - segInst.start);
+          segInst.end = Number((segInst.start + wantDur).toFixed(3));
+          for (let i = idx + 1; i < next.segments.length; i++) {
+            next.segments[i].start = Number((next.segments[i].start + delta).toFixed(3));
+            next.segments[i].end = Number((next.segments[i].end + delta).toFixed(3));
+          }
+          recalcProjectDuration(next);
+        }
+      }
+      if (segInst.newsReportConfig) {
+        const nk = detectNewsReportAspectKey(next.aspect.width, next.aspect.height);
+        segInst.newsReportConfig.aspectKey = nk;
+        segInst.newsReportConfig.layout = getNewsReportLayoutForKey(nk);
+        const wantDur = Math.max(1.5, computeNewsReportTimeline(segInst.newsReportConfig).total);
+        if (Math.abs(segInst.end - segInst.start - wantDur) > 0.1) {
+          const delta = wantDur - (segInst.end - segInst.start);
+          segInst.end = Number((segInst.start + wantDur).toFixed(3));
+          for (let i = idx + 1; i < next.segments.length; i++) {
+            next.segments[i].start = Number((next.segments[i].start + delta).toFixed(3));
+            next.segments[i].end = Number((next.segments[i].end + delta).toFixed(3));
+          }
+          recalcProjectDuration(next);
+        }
+      }
+      if (segInst.monoKitConfig) {
+        const mkKey = detectMonoKitAspectKey(next.aspect.width, next.aspect.height);
+        segInst.monoKitConfig = applyMonoKitPreset(segInst.monoKitConfig, mkKey);
+        const wantDur = Math.max(1.2, computeMonoKitTimeline(segInst.monoKitConfig).total);
+        if (Math.abs(segInst.end - segInst.start - wantDur) > 0.1) {
           const delta = wantDur - (segInst.end - segInst.start);
           segInst.end = Number((segInst.start + wantDur).toFixed(3));
           for (let i = idx + 1; i < next.segments.length; i++) {
@@ -1091,6 +1457,149 @@ export const useProjectStore = create<EditorState>((set, get) => {
       seg.posterConfig.layout = getPosterLayoutForKey(key);
       commitProject(next);
       set({ statusMessage: `Reflowed poster layout to ${key}` });
+    },
+
+    updateNewsConfig: (segId, updater, pushUndo = false) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.newsConfig) return;
+      seg.newsConfig = updater(clone(seg.newsConfig));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    reflowNewsForAspect: (segId, key) => {
+      const presetAspect: Record<NewsConfig["aspectKey"], AspectConfig> = {
+        "16:9": { label: "16:9 YouTube", width: 1920, height: 1080 },
+        "9:16": { label: "9:16 Vertical", width: 1080, height: 1920 },
+        "1:1": { label: "1:1 Square", width: 1080, height: 1080 },
+        "4:5": { label: "4:5 Portrait", width: 1080, height: 1350 },
+        "21:9": { label: "21:9 Ultrawide", width: 2560, height: 1080 },
+      };
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.newsConfig) return;
+      next.aspect = presetAspect[key];
+      seg.newsConfig.aspectKey = key;
+      seg.newsConfig.layout = getNewsLayoutForKey(key);
+      commitProject(next);
+      set({ statusMessage: `Reflowed news layout to ${key}` });
+    },
+
+    updateCinemaConfig: (segId, updater, pushUndo = false) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.cinemaConfig) return;
+      seg.cinemaConfig = updater(clone(seg.cinemaConfig));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    reflowCinemaForAspect: (segId, key) => {
+      const presetAspect: Record<CinemaConfig["aspectKey"], AspectConfig> = {
+        "16:9": { label: "16:9 YouTube", width: 1920, height: 1080 },
+        "9:16": { label: "9:16 Vertical", width: 1080, height: 1920 },
+        "1:1": { label: "1:1 Square", width: 1080, height: 1080 },
+        "4:5": { label: "4:5 Portrait", width: 1080, height: 1350 },
+        "21:9": { label: "21:9 Ultrawide", width: 2560, height: 1080 },
+      };
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.cinemaConfig) return;
+      const cp = getCinemaPresetDefaults(key);
+      next.aspect = presetAspect[key];
+      seg.cinemaConfig.aspectKey = key;
+      seg.cinemaConfig.banner = { ...seg.cinemaConfig.banner, ...cp.banner };
+      seg.cinemaConfig.text = { ...seg.cinemaConfig.text, align: cp.align };
+      seg.cinemaConfig.layout = cp.layout;
+      commitProject(next);
+      set({ statusMessage: `Reflowed cinema key-art layout to ${key}` });
+    },
+
+    updateScarletConfig: (segId, updater, pushUndo = false) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.scarletConfig) return;
+      seg.scarletConfig = updater(clone(seg.scarletConfig));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    reflowScarletForAspect: (segId, key) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.scarletConfig) return;
+      next.aspect = getScarletAspectDimensions(key);
+      seg.scarletConfig.aspectKey = key;
+      seg.scarletConfig.layout = getScarletLayoutForKey(key);
+      commitProject(next);
+      set({ statusMessage: `Reflowed Scarlet Letterbox layout to ${key}` });
+    },
+
+    updatePrismConfig: (segId, updater, pushUndo = false) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.prismConfig) return;
+      seg.prismConfig = updater(clone(seg.prismConfig));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    reflowPrismForAspect: (segId, key) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.prismConfig) return;
+      next.aspect = getPrismAspectDimensions(key);
+      seg.prismConfig.aspectKey = key;
+      seg.prismConfig.layout = getPrismLayoutForKey(key);
+      seg.prismConfig.rects.items = getPrismRectsForKey(key);
+      commitProject(next);
+      set({ statusMessage: `Reflowed Prism Columns layout to ${key}` });
+    },
+
+    updateNewsReportConfig: (segId, updater, pushUndo = false) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.newsReportConfig) return;
+      seg.newsReportConfig = updater(clone(seg.newsReportConfig));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    reflowNewsReportForAspect: (segId, key) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.newsReportConfig) return;
+      next.aspect = getNewsReportAspectDimensions(key);
+      seg.newsReportConfig.aspectKey = key;
+      seg.newsReportConfig.layout = getNewsReportLayoutForKey(key);
+      commitProject(next);
+      set({ statusMessage: `Reflowed News Report layout to ${key}` });
+    },
+
+    updateMonoKitConfig: (segId, updater, pushUndo = false) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.monoKitConfig) return;
+      seg.monoKitConfig = updater(clone(seg.monoKitConfig));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    reflowMonoKitForAspect: (segId, key) => {
+      const presetAspect: Record<MonoKitAspectKey, AspectConfig> = {
+        "16:9": { label: "16:9 YouTube", width: 1920, height: 1080 },
+        "9:16": { label: "9:16 Vertical", width: 1080, height: 1920 },
+        "1:1": { label: "1:1 Square", width: 1080, height: 1080 },
+        "4:5": { label: "4:5 Portrait", width: 1080, height: 1350 },
+      };
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.monoKitConfig) return;
+      next.aspect = presetAspect[key];
+      seg.monoKitConfig = applyMonoKitPreset(seg.monoKitConfig, key);
+      commitProject(next);
+      set({ statusMessage: `Reflowed minimalist layout to ${key}` });
     },
 
     resizeSegment: (segId, edge, newTime, ripple = true, pushUndo = false) => {

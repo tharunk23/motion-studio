@@ -16,12 +16,15 @@ __pycache__/
 backend/storage/
 doomsday_images/
 
-# Environment secrets (keep .env.example)
+# Environment secrets & cookies (keep .env.example)
 .env
 backend/.env
 frontend/.env
+memelab-server/.env
 .env.local
 .env.*.local
+*_cookies.txt
+cookies.txt
 
 # Logs & OS junk
 *.log

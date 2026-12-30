@@ -5,11 +5,13 @@ import { LeftPanel } from "./components/LeftPanel";
 import { RightInspector } from "./components/RightInspector";
 import { Timeline } from "./components/Timeline";
 import { TopBar } from "./components/TopBar";
+import { MemeLabPage } from "./memelab/MemeLabPage";
 import { api } from "./services/api";
 import { useProjectStore } from "./store/projectStore";
 
-export const App: React.FC = () => {
+const StudioApp: React.FC<{ onOpenMemeLab: () => void }> = ({ onOpenMemeLab }) => {
   const [exportOpen, setExportOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const {
     autoSave, saveVersion, backendOnline, project,
     setBackendInfo, setTemplates, setFonts, setProject, setStatus, setLastSavedLabel,
@@ -110,6 +112,122 @@ export const App: React.FC = () => {
         const st = useProjectStore.getState();
         if (st.selectedAudioClipId) st.removeAudioClip(st.selectedAudioClipId);
         else deleteSelectedLayers();
+      } else if (e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        const st = useProjectStore.getState();
+        if (st.selectedAudioClipId) st.duplicateAudioClip(st.selectedAudioClipId);
+        else if (st.activeSegmentId && st.selectedLayerIds.length === 1) st.duplicateLayer(st.activeSegmentId, st.selectedLayerIds[0]);
+        else if (st.activeSegmentId) st.duplicateSegment(st.activeSegmentId);
+      } else if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        const st = useProjectStore.getState();
+        if (st.selectedAudioClipId) st.splitAudioClipAt(st.selectedAudioClipId, st.currentTime);
+        else if (st.activeSegmentId) st.splitSegmentAt(st.activeSegmentId, st.currentTime);
+      } else if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        const st = useProjectStore.getState();
+        const seg = st.project.segments.find((x) => x.id === st.activeSegmentId);
+        if (seg) {
+          st.seekTo(seg.start);
+          st.setIsPlaying(true);
+        }
+      } else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+        const st = useProjectStore.getState();
+        const segId = st.activeSegmentId;
+        if (!segId) return;
+        const step = e.shiftKey ? 0.02 : 0.002;
+        const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+        const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+        if (st.selectedLayerIds.length > 0) {
+          e.preventDefault();
+          st.selectedLayerIds.forEach((lid) => {
+            st.updateLayer(segId, lid, (l) => {
+              const nk = { ...l.keyframes };
+              if (dx !== 0 && nk.x?.length) nk.x = nk.x.map((k) => ({ ...k, value: Number((k.value + dx).toFixed(4)) }));
+              if (dy !== 0 && nk.y?.length) nk.y = nk.y.map((k) => ({ ...k, value: Number((k.value + dy).toFixed(4)) }));
+              return {
+                ...l,
+                transform: {
+                  ...l.transform,
+                  x: Number((l.transform.x + dx).toFixed(4)),
+                  y: Number((l.transform.y + dy).toFixed(4)),
+                },
+                keyframes: nk,
+              };
+            }, false);
+          });
+        } else if (st.selectedPosterEl && st.selectedPosterEl !== "bg" && st.selectedPosterEl !== "captions" && st.selectedPosterEl !== "header" && st.selectedPosterEl !== "subheading") {
+          e.preventDefault();
+          const pKey = st.selectedPosterEl;
+          st.updatePosterConfig(segId, (c) => {
+            if (pKey === "main" || pKey === "rectLeft" || pKey === "rectRightTop" || pKey === "rectRightBottom") {
+              c.layout[pKey] = {
+                ...c.layout[pKey],
+                x: Number(Math.max(0.03, Math.min(0.97, c.layout[pKey].x + dx)).toFixed(4)),
+                y: Number(Math.max(0.03, Math.min(0.97, c.layout[pKey].y + dy)).toFixed(4)),
+              };
+            } else {
+              c.layout[pKey] = {
+                x: Number(Math.max(0.03, Math.min(0.97, c.layout[pKey].x + dx)).toFixed(4)),
+                y: Number(Math.max(0.03, Math.min(0.97, c.layout[pKey].y + dy)).toFixed(4)),
+              };
+            }
+            return c;
+          }, false);
+        } else if (st.selectedNewsEl && st.selectedNewsEl !== "bg" && st.selectedNewsEl !== "blurryText") {
+          e.preventDefault();
+          const nKey = st.selectedNewsEl;
+          st.updateNewsConfig(segId, (c) => {
+            if (nKey === "main" || nKey === "secondary") {
+              c.layout[nKey] = {
+                ...c.layout[nKey],
+                x: Number(Math.max(0.03, Math.min(0.97, c.layout[nKey].x + dx)).toFixed(4)),
+                y: Number(Math.max(0.03, Math.min(0.97, c.layout[nKey].y + dy)).toFixed(4)),
+              };
+            } else {
+              c.layout[nKey] = {
+                x: Number(Math.max(0.03, Math.min(0.97, c.layout[nKey].x + dx)).toFixed(4)),
+                y: Number(Math.max(0.03, Math.min(0.97, c.layout[nKey].y + dy)).toFixed(4)),
+              };
+            }
+            return c;
+          }, false);
+        } else if (st.selectedCinemaEl && st.selectedCinemaEl !== "bg" && st.selectedCinemaEl !== "filmFx") {
+          e.preventDefault();
+          const cKey = st.selectedCinemaEl;
+          st.updateCinemaConfig(segId, (c) => {
+            if (cKey === "subjectA" || cKey === "subjectB") {
+              const slotKey = c.subjects.swapPositions ? (cKey === "subjectA" ? "subjectB" : "subjectA") : cKey;
+              c.layout[slotKey] = {
+                ...c.layout[slotKey],
+                x: Number(Math.max(0.03, Math.min(0.97, c.layout[slotKey].x + dx)).toFixed(4)),
+                y: Number(Math.max(0.03, Math.min(0.97, c.layout[slotKey].y + dy)).toFixed(4)),
+              };
+            } else if (cKey === "banner") {
+              c.banner.posY = Number(Math.max(0.1, Math.min(0.85, c.banner.posY + dy)).toFixed(4));
+            } else {
+              c.layout.title = {
+                x: Number(Math.max(0.05, Math.min(0.95, c.layout.title.x + dx)).toFixed(4)),
+                y: Number(Math.max(0.05, Math.min(0.95, c.layout.title.y + dy)).toFixed(4)),
+              };
+            }
+            return c;
+          }, false);
+        } else if (st.selectedMonoKitElId) {
+          e.preventDefault();
+          const elId = st.selectedMonoKitElId;
+          st.updateMonoKitConfig(segId, (c) => {
+            const target = c.elements.find((x) => x.id === elId);
+            if (target) {
+              target.layout.x = Number(Math.max(0.03, Math.min(0.97, target.layout.x + dx)).toFixed(4));
+              target.layout.y = Number(Math.max(0.03, Math.min(0.97, target.layout.y + dy)).toFixed(4));
+            }
+            return c;
+          }, false);
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -118,7 +236,11 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-shell">
-      <TopBar onOpenExport={() => setExportOpen(true)} />
+      <TopBar
+        onOpenExport={() => setExportOpen(true)}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
+        onOpenMemeLab={onOpenMemeLab}
+      />
       <div className="workspace">
         <LeftPanel />
         <CanvasViewport />
@@ -126,8 +248,62 @@ export const App: React.FC = () => {
       </div>
       <Timeline />
       {exportOpen && <ExportModal onClose={() => setExportOpen(false)} />}
+      {shortcutsOpen && (
+        <div className="modal-backdrop" onClick={() => setShortcutsOpen(false)}>
+          <div className="modal-card" style={{ width: 410 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <strong>Keyboard Shortcuts</strong>
+              <button className="icon-btn" onClick={() => setShortcutsOpen(false)}>✕</button>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: "8px 12px", fontSize: 12 }}>
+              {[
+                ["Space", "Play / Pause"],
+                ["R", "Replay active scene from start"],
+                ["S", "Split segment / audio at playhead"],
+                ["Ctrl + D", "Duplicate layer / audio / segment"],
+                ["Arrow Keys", "Nudge selected element finely"],
+                ["Shift + Arrows", "Nudge selected element 10× faster"],
+                ["Ctrl + Z / Y", "Undo / Redo"],
+                ["Ctrl + G", "Compound selected layers"],
+                ["Delete", "Delete selected layer / audio clip"],
+                ["Double-click", "Edit text directly on stage or rename layer"],
+                ["Ctrl + Scroll", "Zoom timeline in / out"],
+                ["?", "Toggle this shortcuts guide"],
+              ].map(([k, desc]) => (
+                <React.Fragment key={k}>
+                  <code style={{ background: "var(--bg-0)", border: "1px solid var(--border)", padding: "2px 6px", borderRadius: 4, textAlign: "center", fontSize: 11 }}>{k}</code>
+                  <span style={{ color: "var(--text-1)", alignSelf: "center" }}>{desc}</span>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
+};
+
+export const App: React.FC = () => {
+  const [pathname, setPathname] = useState<string>(() => window.location.pathname);
+
+  useEffect(() => {
+    const onPop = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const navigate = (nextPath: string) => {
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, "", nextPath);
+      setPathname(nextPath);
+    }
+  };
+
+  if (pathname === "/memelab" || pathname.startsWith("/memelab/")) {
+    return <MemeLabPage onBack={() => navigate("/")} />;
+  }
+
+  return <StudioApp onOpenMemeLab={() => navigate("/memelab")} />;
 };
 
 export default App;

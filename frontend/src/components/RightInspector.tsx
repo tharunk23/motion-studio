@@ -1,21 +1,29 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Copy, Diamond, Film, ImagePlus, RefreshCw, Save, Scissors, Trash2, Volume2, VolumeX } from "lucide-react";
+import { ClipboardCopy, ClipboardPaste, Copy, Diamond, Film, ImagePlus, Pause, Play, RefreshCw, RotateCcw, Save, Scissors, Trash2, Volume2, VolumeX } from "lucide-react";
 import { FILTER_PRESETS, TRANSITION_OPTIONS } from "../engine/effects";
 import { evaluateLayerAtTime, findLayerById, flattenLayers } from "../engine/evaluator";
 import { api } from "../services/api";
 import { useProjectStore } from "../store/projectStore";
 import type { AnchorSide, EasingValue, LibraryVideoItem, MediaFilterFields, ShapeKind, TemplateDef, TransitionType } from "../types/scene";
+import { CinemaInspector } from "./CinemaInspector";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { EasingEditor } from "./EasingEditor";
+import { MonoKitInspector } from "./MonoKitInspector";
+import { NewsInspector } from "./NewsInspector";
+import { NewsReportInspector } from "./NewsReportInspector";
 import { PosterInspector } from "./PosterInspector";
+import { PrismInspector } from "./PrismInspector";
 import { ReferenceModal } from "./ReferenceModal";
+import { ScarletInspector } from "./ScarletInspector";
 
 export const RightInspector: React.FC = () => {
   const {
-    project, templates, activeSegmentId, selectedLayerIds, selectedAudioClipId, currentTime,
+    project, templates, activeSegmentId, selectedLayerIds, selectedAudioClipId, currentTime, isPlaying, copiedStyle,
     fonts, assets, backendOnline,
     updateLayer, transformSegmentAllLayers, adaptSegmentToAspect, adaptAllSegmentsToAspect,
     setSegmentDuration, splitSegmentAt, duplicateSegment,
     setSegmentTransition, applyTransitionToAllSegments, applyFilterPresetToAllMedia,
+    copyLayerStyle, pasteLayerStyle, seekTo, setIsPlaying,
     addVideoLayer, replaceLayerWithVideo, replaceVideoWithImage, splitVideoLayerAt, toggleVideoBackground,
     updateAudioClip, removeAudioClip, splitAudioClipAt, duplicateAudioClip,
     setPalette, toggleKeyframeAtCurrent, addAllTransformKeyframesAtCurrent, setStatus,
@@ -92,7 +100,7 @@ export const RightInspector: React.FC = () => {
       <ReferenceModal
         template={activeTpl}
         isActive={true}
-        onApply={() => {}}
+        onApply={() => { }}
         onClose={() => setShowRefModal(false)}
       />
     ) : null;
@@ -152,23 +160,38 @@ export const RightInspector: React.FC = () => {
     }
   };
 
+  const stickyBar = (
+    <div className="sticky-inspector-bar">
+      <button className="primary" style={{ padding: "4px 9px", fontSize: 11 }} onClick={() => setIsPlaying(!isPlaying)}>
+        {isPlaying ? <Pause size={11} /> : <Play size={11} />} {isPlaying ? "Pause" : "Play"}
+      </button>
+      <button
+        style={{ padding: "4px 8px", fontSize: 11 }}
+        title="Replay active scene from start (R)"
+        onClick={() => { if (activeSeg) { seekTo(activeSeg.start); setIsPlaying(true); } }}
+      >
+        <RotateCcw size={11} /> Replay
+      </button>
+      {activeSeg && selected && (
+        <>
+          <button className="icon-btn" title="Copy style" onClick={() => copyLayerStyle(activeSeg.id, selected.id)}><ClipboardCopy size={11} /></button>
+          <button className="icon-btn" title="Paste style" disabled={!copiedStyle} onClick={() => pasteLayerStyle(activeSeg.id, [selected.id])}><ClipboardPaste size={11} /></button>
+        </>
+      )}
+    </div>
+  );
+
   const renderFilterSection = (
     media: MediaFilterFields,
     onPatch: (patch: Partial<MediaFilterFields>) => void
   ) => {
     const presetVal = media.filterPreset || "none";
     return (
-      <div className="section">
-        <div className="section-title">
-          <span>Color Filter & Grade</span>
-          <button
-            className="kf-btn"
-            title="Reset filter back to original colors"
-            onClick={() => onPatch({ ...FILTER_PRESETS[0].values, filterPreset: "none" })}
-          >
-            Reset
-          </button>
-        </div>
+      <CollapsibleSection
+        title="Color Filter & Grade"
+        defaultOpen={false}
+        onReset={() => onPatch({ ...FILTER_PRESETS[0].values, filterPreset: "none" })}
+      >
         <div className="field">
           <span>Preset</span>
           <select
@@ -218,7 +241,7 @@ export const RightInspector: React.FC = () => {
         <button style={{ justifyContent: "center" }} onClick={() => applyFilterPresetToAllMedia(presetVal)}>
           Apply "{FILTER_PRESETS.find((p) => p.id === presetVal)?.label || "Preset"}" to All Media
         </button>
-      </div>
+      </CollapsibleSection>
     );
   };
 
@@ -315,6 +338,78 @@ export const RightInspector: React.FC = () => {
     );
   }
 
+  // Dedicated Scarlet Letterbox inspector when this premium template is active
+  if (activeSeg?.scarletConfig && !selected) {
+    return (
+      <ScarletInspector
+        segId={activeSeg.id}
+        config={activeSeg.scarletConfig}
+        libImages={libImages}
+        onRefreshLibrary={refreshLibrary}
+      />
+    );
+  }
+
+  // Dedicated Prism Columns inspector when this premium template is active
+  if (activeSeg?.prismConfig && !selected) {
+    return (
+      <PrismInspector
+        segId={activeSeg.id}
+        config={activeSeg.prismConfig}
+        libImages={libImages}
+        onRefreshLibrary={refreshLibrary}
+      />
+    );
+  }
+
+  // Dedicated News Report collection inspector when a News Report preset is active
+  if (activeSeg?.newsReportConfig && !selected) {
+    return (
+      <NewsReportInspector
+        segId={activeSeg.id}
+        config={activeSeg.newsReportConfig}
+        libImages={libImages}
+        onRefreshLibrary={refreshLibrary}
+      />
+    );
+  }
+
+  // Dedicated universal JSON-driven Minimalist Kit inspector
+  if (activeSeg?.monoKitConfig && !selected) {
+    return (
+      <MonoKitInspector
+        segId={activeSeg.id}
+        config={activeSeg.monoKitConfig}
+        libImages={libImages}
+        onRefreshLibrary={refreshLibrary}
+      />
+    );
+  }
+
+  // Dedicated Cinema Key-Art Poster inspector when this premium template is active
+  if (activeSeg?.cinemaConfig && !selected) {
+    return (
+      <CinemaInspector
+        segId={activeSeg.id}
+        config={activeSeg.cinemaConfig}
+        libImages={libImages}
+        onRefreshLibrary={refreshLibrary}
+      />
+    );
+  }
+
+  // Dedicated News Explainer inspector when this premium template is active
+  if (activeSeg?.newsConfig && !selected) {
+    return (
+      <NewsInspector
+        segId={activeSeg.id}
+        config={activeSeg.newsConfig}
+        libImages={libImages}
+        onRefreshLibrary={refreshLibrary}
+      />
+    );
+  }
+
   // Dedicated Legacy Movie Poster inspector when this premium template is active
   if (activeSeg?.posterConfig && !selected) {
     return (
@@ -381,10 +476,10 @@ export const RightInspector: React.FC = () => {
 
     return (
       <aside className="panel right">
+        {stickyBar}
         <div className="panel-scroll">
           {activeSeg && (
-            <div className="section">
-              <div className="section-title">Segment Duration & Actions</div>
+            <CollapsibleSection title="Segment Duration & Actions" defaultOpen={true}>
               <div className="field-row">
                 <div className="field">
                   <span>Duration (s)</span>
@@ -415,12 +510,11 @@ export const RightInspector: React.FC = () => {
               <button style={{ justifyContent: "center" }} onClick={handleSaveCustomTemplate}>
                 <Save size={12} /> Save as Custom Template
               </button>
-            </div>
+            </CollapsibleSection>
           )}
 
           {activeSeg && (
-            <div className="section">
-              <div className="section-title">Scene Transitions (0 – 5s)</div>
+            <CollapsibleSection title="Scene Transitions (0 – 5s)" defaultOpen={false}>
               <div className="field">
                 <span>Transition In</span>
                 <select
@@ -509,12 +603,11 @@ export const RightInspector: React.FC = () => {
                   }
                 />
               </div>
-            </div>
+            </CollapsibleSection>
           )}
 
           {activeSeg && (
-            <div className="section">
-              <div className="section-title">Scale & Adapt (9:16 → 16:9)</div>
+            <CollapsibleSection title="Scale & Adapt (9:16 → 16:9)" defaultOpen={false}>
               <div className="field-row">
                 <button className="primary" style={{ justifyContent: "center" }} onClick={() => adaptSegmentToAspect(activeSeg.id)}>
                   Auto-Adapt Scene
@@ -534,7 +627,7 @@ export const RightInspector: React.FC = () => {
                 <button onClick={() => transformSegmentAllLayers(activeSeg.id, { offsetX: -0.05 })}>← Left</button>
                 <button onClick={() => transformSegmentAllLayers(activeSeg.id, { offsetX: 0.05 })}>→ Right</button>
               </div>
-            </div>
+            </CollapsibleSection>
           )}
 
           {activeSeg && (
@@ -680,12 +773,13 @@ export const RightInspector: React.FC = () => {
 
   return (
     <aside className="panel right">
+      {stickyBar}
       <div className="panel-scroll">
-        <div className="section">
-          <div className="section-title">
-            <span>{selected.type.toUpperCase()} Layer</span>
-            <span className="hint">z:{selected.zIndex}</span>
-          </div>
+        <CollapsibleSection
+          title={`${selected.type.toUpperCase()} Layer (z:${selected.zIndex})`}
+          defaultOpen={true}
+          onReset={() => upd((l) => ({ ...l, blur: 0, transform: { ...l.transform, scaleX: 1, scaleY: 1, rotation: 0, opacity: 1 } }))}
+        >
           <button
             className="kf-btn"
             style={{ justifyContent: "center" }}
@@ -770,7 +864,7 @@ export const RightInspector: React.FC = () => {
             <div className="field"><span>In (0–1)</span><input type="number" min={0} max={1} step={0.02} value={selected.start} onChange={(e) => upd((l) => ({ ...l, start: Number(e.target.value) }))} /></div>
             <div className="field"><span>Out (0–1)</span><input type="number" min={0} max={1} step={0.02} value={selected.end} onChange={(e) => upd((l) => ({ ...l, end: Number(e.target.value) }))} /></div>
           </div>
-        </div>
+        </CollapsibleSection>
 
         {selected.type === "text" && selected.text && (
           <div className="section">

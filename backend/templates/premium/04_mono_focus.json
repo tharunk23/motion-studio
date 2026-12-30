@@ -1,0 +1,105 @@
+{
+  "id": "premium_mono_focus",
+  "name": "Minimalist Mono Focus",
+  "category": "Premium",
+  "isPremium": true,
+  "description": "Minimalist editorial layout with dashed grid, monochrome hero image, staggered blur-to-focus upper and lower typography, two continuously rotating corner accents, and a unified blur-out exit.",
+  "monoKitConfig": {
+    "badge": "Mono",
+    "aspectKey": "16:9",
+    "colors": { "bg": "#F2F2F0", "grid": "#C8C8C6", "text": "#1A1A1A", "ribbon": "#C4C4C2", "iconTint": "#B5B5B5", "accent": "#3A3A38" },
+    "background": {
+      "vignetteOpacity": 36, "gridOn": true, "gridOpacity": 62, "gridLineWidth": 1.2,
+      "gridCols": 4, "gridRows": 4, "gridWidth": 0.44, "gridHeight": 0.56, "gridFadeOnExit": true,
+      "bgImgUrl": "", "bgImgOn": false, "bgImgOpacity": 0, "bgImgGrayscale": 100, "bgImgBlur": 0
+    },
+    "timing": {
+      "holdDur": 1.30, "easing": "easeOutCubic", "loop": false, "manualDuration": 0,
+      "exit": { "on": true, "dur": 0.45, "mode": "blurOut", "rotateDeg": 0, "blur": 20, "affectsGrid": true, "affectsIcons": false }
+    },
+    "presets": {
+      "16:9": {
+        "gridWidth": 0.44, "gridHeight": 0.56,
+        "elements": {
+          "hero": { "x": 0.50, "y": 0.50, "w": 0.44, "h": 0.40, "scale": 1 },
+          "upper": { "x": 0.50, "y": 0.19, "w": 0.42, "h": 0.16, "scale": 1 },
+          "lower": { "x": 0.50, "y": 0.81, "w": 0.42, "h": 0.16, "scale": 1 },
+          "iconTL": { "x": 0.055, "y": 0.095, "w": 0.16, "h": 0.16, "scale": 1 },
+          "iconBR": { "x": 0.945, "y": 0.905, "w": 0.16, "h": 0.16, "scale": 1 }
+        }
+      },
+      "9:16": {
+        "gridWidth": 0.60, "gridHeight": 0.40,
+        "elements": {
+          "hero": { "x": 0.50, "y": 0.51, "w": 0.80, "h": 0.30, "scale": 1 },
+          "upper": { "x": 0.50, "y": 0.29, "w": 0.80, "h": 0.13, "scale": 1 },
+          "lower": { "x": 0.50, "y": 0.71, "w": 0.80, "h": 0.13, "scale": 1 },
+          "iconTL": { "x": 0.08, "y": 0.06, "w": 0.16, "h": 0.16, "scale": 1 },
+          "iconBR": { "x": 0.92, "y": 0.94, "w": 0.16, "h": 0.16, "scale": 1 }
+        }
+      },
+      "4:5": {
+        "gridWidth": 0.56, "gridHeight": 0.46,
+        "elements": {
+          "hero": { "x": 0.50, "y": 0.50, "w": 0.72, "h": 0.36, "scale": 1 },
+          "upper": { "x": 0.50, "y": 0.24, "w": 0.72, "h": 0.16, "scale": 1 },
+          "lower": { "x": 0.50, "y": 0.76, "w": 0.72, "h": 0.16, "scale": 1 },
+          "iconTL": { "x": 0.075, "y": 0.07, "w": 0.16, "h": 0.16, "scale": 1 },
+          "iconBR": { "x": 0.925, "y": 0.93, "w": 0.16, "h": 0.16, "scale": 1 }
+        }
+      },
+      "1:1": {
+        "gridWidth": 0.54, "gridHeight": 0.50,
+        "elements": {
+          "hero": { "x": 0.50, "y": 0.50, "w": 0.62, "h": 0.38, "scale": 1 },
+          "upper": { "x": 0.50, "y": 0.21, "w": 0.68, "h": 0.16, "scale": 1 },
+          "lower": { "x": 0.50, "y": 0.79, "w": 0.68, "h": 0.16, "scale": 1 },
+          "iconTL": { "x": 0.07, "y": 0.08, "w": 0.16, "h": 0.16, "scale": 1 },
+          "iconBR": { "x": 0.93, "y": 0.92, "w": 0.16, "h": 0.16, "scale": 1 }
+        }
+      }
+    },
+    "elements": [
+      {
+        "id": "hero", "label": "Central Hero Image", "kind": "image", "visible": true, "selectable": true, "zIndex": 1,
+        "layout": { "x": 0.50, "y": 0.50, "w": 0.44, "h": 0.40, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.35, "fromOpacity": 0, "fromBlur": 18, "fromScale": 1.06, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "floatAmp": 8 },
+        "image": { "url": "/media/uploads/mono_ph_hero.png", "slotTag": "M-IMG", "opacity": 100, "grayscale": 100, "contrast": 1.08, "brightness": 1.02, "shadowOpacity": 24, "feather": 0, "blur": 0, "blendMode": "normal", "cropZoom": 1, "panX": 0, "panY": 0, "cuttable": true }
+      },
+      {
+        "id": "upper", "label": "Upper Text", "kind": "text", "visible": true, "selectable": true, "zIndex": 2,
+        "layout": { "x": 0.50, "y": 0.19, "w": 0.42, "h": 0.16, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.35, "fromOpacity": 0, "fromBlur": 18, "fromScale": 1.0, "fromOffsetX": 0, "fromOffsetY": 0.015, "fromRotate": 0 },
+        "text": { "line1": "If you're", "line2": "Comparing", "fontFamily": "Montserrat", "line1Size": 1, "line2Size": 1, "line1Weight": 500, "line2Weight": 800, "letterSpacing": -0.025, "lineGap": 0.16, "opacity": 100, "line1Opacity": 100, "line2Opacity": 100, "align": "center", "colorKey": "text" }
+      },
+      {
+        "id": "lower", "label": "Lower Text", "kind": "text", "visible": true, "selectable": true, "zIndex": 3,
+        "layout": { "x": 0.50, "y": 0.81, "w": 0.42, "h": 0.16, "scale": 1 },
+        "anim": { "delay": 0.45, "dur": 0.35, "fromOpacity": 0, "fromBlur": 18, "fromScale": 1.0, "fromOffsetX": 0, "fromOffsetY": 0.015, "fromRotate": 0 },
+        "text": { "line1": "Us with other", "line2": "Agencies", "fontFamily": "Montserrat", "line1Size": 1, "line2Size": 1, "line1Weight": 500, "line2Weight": 800, "letterSpacing": -0.025, "lineGap": 0.16, "opacity": 55, "line1Opacity": 100, "line2Opacity": 100, "align": "center", "colorKey": "text" }
+      },
+      {
+        "id": "iconTL", "label": "Corner Accent (TL)", "kind": "icon", "visible": true, "selectable": true, "zIndex": 4, "ignoreExit": true,
+        "layout": { "x": 0.055, "y": 0.095, "w": 0.16, "h": 0.16, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.1, "fromOpacity": 1, "fromBlur": 0, "fromScale": 1, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "spinSpeed": 10, "driftAmp": 10 },
+        "image": { "url": "/media/uploads/mono_ph_icon_tl.svg", "slotTag": "ICON", "opacity": 92, "grayscale": 0, "contrast": 1, "brightness": 1, "shadowOpacity": 0, "feather": 0, "blur": 0, "blendMode": "normal", "cropZoom": 1, "panX": 0, "panY": 0, "tintKey": "iconTint", "tintStrength": 35 }
+      },
+      {
+        "id": "iconBR", "label": "Corner Accent (BR)", "kind": "icon", "visible": true, "selectable": true, "zIndex": 5, "ignoreExit": true,
+        "layout": { "x": 0.945, "y": 0.905, "w": 0.16, "h": 0.16, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.1, "fromOpacity": 1, "fromBlur": 0, "fromScale": 1, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "spinSpeed": -10, "driftAmp": 10 },
+        "image": { "url": "/media/uploads/mono_ph_icon_br.svg", "slotTag": "ICON", "opacity": 92, "grayscale": 0, "contrast": 1, "brightness": 1, "shadowOpacity": 0, "feather": 0, "blur": 0, "blendMode": "normal", "cropZoom": 1, "panX": 0, "panY": 0, "tintKey": "iconTint", "tintStrength": 35 }
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "mono_bg", "name": "Light Studio Backdrop", "type": "shape", "start": 0, "end": 1,
+      "visible": true, "locked": true, "blur": 0, "zIndex": 0,
+      "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1, "anchorX": 0.5, "anchorY": 0.5 },
+      "shadow": { "enabled": false, "color": "rgba(0,0,0,0)", "blur": 0, "offsetX": 0, "offsetY": 0 },
+      "shape": { "kind": "rect", "width": 1.0, "height": 1.0, "fill": "#F2F2F0", "stroke": "none", "strokeWidth": 0, "cornerRadius": 0, "blendMode": "normal" },
+      "keyframes": {}, "children": []
+    }
+  ]
+}

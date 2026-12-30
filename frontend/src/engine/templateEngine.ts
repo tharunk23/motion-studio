@@ -112,6 +112,12 @@ export function instantiateTemplate(
     slots,
     layers: cloned.map(remap),
     posterConfig: tpl.posterConfig ? JSON.parse(JSON.stringify(tpl.posterConfig)) : null,
+    newsConfig: tpl.newsConfig ? JSON.parse(JSON.stringify(tpl.newsConfig)) : null,
+    cinemaConfig: tpl.cinemaConfig ? JSON.parse(JSON.stringify(tpl.cinemaConfig)) : null,
+    scarletConfig: tpl.scarletConfig ? JSON.parse(JSON.stringify(tpl.scarletConfig)) : null,
+    prismConfig: tpl.prismConfig ? JSON.parse(JSON.stringify(tpl.prismConfig)) : null,
+    newsReportConfig: tpl.newsReportConfig ? JSON.parse(JSON.stringify(tpl.newsReportConfig)) : null,
+    monoKitConfig: tpl.monoKitConfig ? JSON.parse(JSON.stringify(tpl.monoKitConfig)) : null,
   };
 }
 
@@ -128,13 +134,13 @@ export function buildLocalDraftSegments(
   const chunks = sentences.length
     ? sentences
     : [
-        "Editing is like storytelling.",
-        "Every cut is a decision.",
-        "Every frame tells a story.",
-        "Editing is more than a skill.",
-        "It's a feeling.",
-        "edit by Studio Cut",
-      ];
+      "Editing is like storytelling.",
+      "Every cut is a decision.",
+      "Every frame tells a story.",
+      "Editing is more than a skill.",
+      "It's a feeling.",
+      "edit by Studio Cut",
+    ];
 
   let cursor = 0;
   const segments: Segment[] = chunks.map((text, idx) => {

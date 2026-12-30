@@ -299,6 +299,231 @@ export interface PosterConfig {
   };
 }
 
+export type NewsElementKey =
+  | "bg"
+  | "blurryText"
+  | "secondary"
+  | "main"
+  | "heading"
+  | "subheading";
+
+export interface NewsConfig {
+  aspectKey: "16:9" | "9:16" | "1:1" | "4:5" | "21:9";
+  visibility?: Partial<Record<NewsElementKey, boolean>>;
+  colors: {
+    paper: string;
+    accent: string;
+    ink: string;
+  };
+  bgFx: {
+    paperTexture: number;      // 0..100
+    dotSize: number;           // 0.5..8 px
+    dotSpacing: number;        // 8..44 px
+    dotOpacity: number;        // 0..100
+    tornCorners: boolean;
+    tornIntensity: number;     // 0..100
+    inkSplatter: boolean;
+    splatterIntensity: number; // 0..100
+  };
+  blurryFx: {
+    blurAmount: number; // 0..14 px
+    showSocialCards: boolean;
+    showParagraph: boolean;
+    showMiniSub: boolean;
+    showBottomStrip: boolean;
+    card1Name: string;
+    card1Meta: string;
+    card1Text: string;
+    card2Name: string;
+    card2Meta: string;
+    card2Text: string;
+    miniSub: string;
+    miniSubHighlight: string;
+    paragraph: string;
+    bottomStrip: string;
+  };
+  images: {
+    main: string;
+    secondary: string;
+  };
+  mainImage: {
+    contrast: number;
+    brightness: number;
+    outlineWidth: number; // 0..24 px
+    dropShadow: number;   // 0..80
+    kenBurns: boolean;
+    cropZoom: number;     // 1..2.5
+    panX: number;         // -0.5..0.5
+    panY: number;         // -0.5..0.5
+  };
+  secondaryImage: {
+    tintIntensity: number; // 0..100
+    outlineColorMode: "white" | "ink" | "none";
+    outlineWidth: number;  // 0..12
+    cropZoom: number;
+    panX: number;
+    panY: number;
+  };
+  text: {
+    heading: string;
+    headingFont: string;
+    bodyFont: string;
+    headingSize: number;
+    letterSpacing: number;
+    barPadX: number;
+    barPadY: number;
+    barOffsetRand: number;
+    barRotRand: number;
+    subheading: string;
+    subheadingHighlight: string;
+    subheadingSize: number;
+    showSubheading: boolean;
+  };
+  animation: {
+    fadeDur: number;
+    slideDur: number;
+    slideDist: number;
+    stagger: number;
+    stageDelay: number;
+    totalDuration: number;
+    holdAtEnd: number;
+    easing: "easeOutCubic" | "easeInOut" | "easeOutExpo" | "spring";
+    exitReverse: boolean;
+    loop: boolean;
+  };
+  layout: {
+    main: PosterBox;
+    secondary: PosterBox;
+    heading: { x: number; y: number };
+    subheading: { x: number; y: number };
+  };
+}
+
+export type CinemaElementKey =
+  | "bg"
+  | "banner"
+  | "title"
+  | "subjectA"
+  | "subjectB"
+  | "filmFx";
+
+export interface CinemaConfig {
+  aspectKey: "16:9" | "9:16" | "1:1" | "4:5" | "21:9";
+  visibility?: Partial<Record<CinemaElementKey, boolean>>;
+  colors: {
+    base: string;
+    banner: string;
+    text: string;
+  };
+  tintHarmony: number; // 0..100
+  background: {
+    url: string;
+    opacity: number; // 0..100
+    blendMode: "normal" | "multiply" | "soft-light" | "overlay" | "screen";
+    desaturate: number; // 0..100
+    brightness: number;
+    contrast: number;
+    blur: number; // 0..20
+    cropZoom: number;
+    panX: number;
+    panY: number;
+    kenBurns: boolean;
+    mistOpacity: number; // 0..100
+    mistHeight: number;  // 10..100
+    vignetteOpacity: number; // 0..100
+    vignetteHeight: number;  // 10..70
+    vignetteSoftness: number; // 10..100
+  };
+  banner: {
+    width: number;  // 0.3..1.05
+    height: number; // 0.14..0.65
+    posY: number;   // 0.1..0.85
+    cornerRadius: number;
+    opacity: number; // 0..100
+    grungeIntensity: number; // 0..100
+    innerVignette: number;   // 0..100
+    roughEdge: boolean;
+    inFront: boolean;
+  };
+  text: {
+    heading: string;
+    fontFamily: string;
+    fontSize: number;
+    lineHeight: number;
+    letterSpacing: number;
+    align: "left" | "center" | "right";
+    vAlign: "top" | "middle" | "bottom";
+    distress: number; // 0..100
+    shadow: number;   // 0..60
+    colorOverride: string;
+    showTagline: boolean;
+    tagline: string;
+    showCredit: boolean;
+    credit: string;
+    showYear: boolean;
+    year: string;
+  };
+  subjects: {
+    urlA: string;
+    urlB: string;
+    saturation: number; // 0..100
+    contrast: number;
+    brightness: number;
+    warmth: number; // -50..50
+    tintStrength: number; // 0..100
+    bottomFeather: number; // 0..100
+    sepShadow: number; // 0..100
+    flipA: boolean;
+    flipB: boolean;
+    cropZoomA: number;
+    panXA: number;
+    panYA: number;
+    cropZoomB: number;
+    panXB: number;
+    panYB: number;
+    swapOrder: boolean;
+    swapPositions: boolean;
+  };
+  filmFx: {
+    grainOn: boolean;
+    grain: number;
+    dustOn: boolean;
+    dust: number;
+    scratchesOn: boolean;
+    scratches: number;
+    vignetteOn: boolean;
+    vignette: number;
+    flickerOn: boolean;
+    flicker: number;
+  };
+  animation: {
+    bgFadeDur: number;
+    bannerDelay: number;
+    bannerStyle: "wipeLeft" | "wipeCenter" | "slideLeft" | "fade";
+    bannerDur: number;
+    titleOffset: number;
+    titleStyle: "maskSlideUp" | "fadeTrack" | "slideLeft" | "wipeH";
+    titleDur: number;
+    titleStagger: number;
+    subjOffset: number;
+    subjDur: number;
+    subjStagger: number;
+    subjSlideDist: number;
+    holdDur: number;
+    parallax: boolean;
+    easing: "easeOutCubic" | "easeOutExpo" | "easeInOut" | "spring";
+    exitOn: boolean;
+    exitDur: number;
+    loop: boolean;
+    manualDuration: number; // 0 = auto
+  };
+  layout: {
+    subjectA: PosterBox;
+    subjectB: PosterBox;
+    title: { x: number; y: number };
+  };
+}
+
 export interface Segment {
   id: string;
   templateId: string;
@@ -311,6 +536,12 @@ export interface Segment {
   transitionIn?: TransitionConfig | null;
   transitionOut?: TransitionConfig | null;
   posterConfig?: PosterConfig | null;
+  newsConfig?: NewsConfig | null;
+  cinemaConfig?: CinemaConfig | null;
+  scarletConfig?: ScarletConfig | null;
+  prismConfig?: PrismConfig | null;
+  newsReportConfig?: NewsReportConfig | null;
+  monoKitConfig?: MonoKitConfig | null;
 }
 
 export interface Project {
@@ -333,15 +564,718 @@ export interface TemplateReference {
   end: number;
 }
 
+export type MonoKitAspectKey = "16:9" | "9:16" | "1:1" | "4:5";
+
+export type MonoKitElementKind = "image" | "text" | "bullets" | "ribbon" | "shape" | "icon";
+
+export interface MonoKitElementAnim {
+  delay: number;        // s
+  dur: number;          // s
+  fromOpacity: number;  // 0..1
+  fromBlur: number;     // px
+  fromScale: number;    // 0.2..2.5
+  fromOffsetX: number;  // fraction of W
+  fromOffsetY: number;  // fraction of H
+  fromRotate: number;   // deg
+  sweepIn?: boolean;
+  floatAmp?: number;    // px
+  spinSpeed?: number;   // deg/s continuous
+  driftAmp?: number;    // px continuous
+  stagger?: number;     // s per bullet/line
+}
+
+export interface MonoKitElementLayout {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  scale: number;
+  rotation?: number;
+}
+
+export interface MonoKitImageProps {
+  url: string;
+  slotTag?: string;     // "M-IMG" | "S-IMG" | "ICON" etc.
+  opacity: number;      // 0..100
+  grayscale: number;    // 0..100
+  contrast: number;     // 0.5..2.0
+  brightness: number;   // 0.5..1.5
+  shadowOpacity: number;// 0..100
+  feather: number;      // 0..100
+  blur: number;         // 0..24 px
+  blendMode: "normal" | "multiply" | "screen" | "soft-light" | "overlay";
+  cropZoom: number;
+  panX: number;
+  panY: number;
+  tintKey?: "iconTint" | "accent" | "none";
+  tintStrength?: number;// 0..100
+  cuttable?: boolean;
+}
+
+export interface MonoKitTextProps {
+  line1: string;
+  line2: string;
+  fontFamily: string;
+  line1Size: number;    // multiplier
+  line2Size: number;    // multiplier
+  line1Weight: number;
+  line2Weight: number;
+  letterSpacing: number;// em
+  lineGap: number;      // multiplier
+  opacity: number;      // 0..100 block opacity
+  line1Opacity: number; // 0..100
+  line2Opacity: number; // 0..100
+  align: "left" | "center" | "right";
+  colorKey: "text" | "accent" | "grid";
+  colorOverride?: string;
+}
+
+export interface MonoKitBulletsProps {
+  items: string;        // newline-separated
+  fontFamily: string;
+  fontSize: number;
+  fontWeight: number;
+  letterSpacing: number;
+  lineGap: number;
+  opacity: number;      // 0..100
+  align: "left" | "center";
+  markerStyle: "sparkle" | "dot" | "dash" | "diamond" | "arrow";
+  colorKey: "text" | "accent";
+  markerColorOverride?: string;
+}
+
+export interface MonoKitRibbonProps {
+  opacity: number;      // 0..100
+  thickness: number;    // px at 1080p
+  curve: number;        // -0.5..0.5
+  colorKey: "ribbon" | "accent" | "grid" | "text";
+}
+
+export interface MonoKitShapeProps {
+  shapeKind: "rect" | "circle" | "pill" | "line" | "ring";
+  fillKey: "ribbon" | "accent" | "grid" | "bg" | "text" | "none";
+  strokeKey: "grid" | "accent" | "text" | "none";
+  strokeWidth: number;
+  cornerRadius: number;
+  opacity: number;
+}
+
+export interface MonoKitElement {
+  id: string;
+  label: string;
+  kind: MonoKitElementKind;
+  visible: boolean;
+  selectable: boolean;
+  zIndex: number;
+  ignoreExit?: boolean;
+  layout: MonoKitElementLayout;
+  anim: MonoKitElementAnim;
+  image?: MonoKitImageProps;
+  text?: MonoKitTextProps;
+  bullets?: MonoKitBulletsProps;
+  ribbon?: MonoKitRibbonProps;
+  shape?: MonoKitShapeProps;
+}
+
+export type ScarletAspectKey = "9:16" | "16:9" | "1:1" | "4:5" | "21:9";
+
+export type ScarletElementKey = "bg" | "image" | "mainHeading" | "subHeading" | "mask";
+
+export interface ScarletConfig {
+  aspectKey: ScarletAspectKey;
+  lockAspect?: boolean;
+  visibility?: Partial<Record<ScarletElementKey, boolean>>;
+  colors: {
+    main: string;
+    sub: string;
+    bg: string;
+  };
+  background: {
+    glowOpacity: number;       // 0..80 (default 18)
+    gradAngle: number;         // 0..360 deg
+    gradPosX: number;          // 0..100 %
+    gradPosY: number;          // 0..100 %
+    gradSpread: number;        // 20..160 %
+    vertLinesOpacity: number;  // 0..100 %
+    grainOpacity: number;      // 0..100 %
+  };
+  image: {
+    url: string;
+    cropZoom: number;          // 1..2.5
+    panX: number;              // -0.5..0.5
+    panY: number;              // -0.5..0.5
+    shadow: number;            // 0..100 %
+    brightness: number;        // 0.3..1.8
+    contrast: number;          // 0.5..2.0
+    vignette: number;          // 0..100 %
+    driftOn: boolean;
+    zoomAmount: number;        // 0..25 %
+    driftAmount: number;       // 0..15 %
+  };
+  subHeading: {
+    text: string;
+    fontFamily: string;
+    fontSize: number;          // multiplier
+    fontWeight: number;        // 300..800
+    letterSpacing: number;     // em
+    lineHeight: number;        // multiplier
+    opacity: number;           // 0..100
+    glow: number;              // 0..60
+    align: "left" | "center" | "right";
+  };
+  mainHeading: {
+    text: string;
+    fontFamily: string;
+    fontSize: number;          // multiplier
+    fontWeight: number;        // 400..900
+    letterSpacing: number;     // em
+    lineHeight: number;        // multiplier
+    opacity: number;           // 0..100
+    glow: number;              // 0..60
+    align: "left" | "center" | "right";
+    behindSubject: boolean;    // default true
+  };
+  mask: {
+    on: boolean;
+    heightPct: number;         // 0..30 % per bar (top and bottom always equal)
+  };
+  animation: {
+    bgFadeDur: number;         // default 0.60
+    stageDelay: number;        // default 0.12
+    subWordDur: number;        // default 0.38
+    subStagger: number;        // default 0.15
+    mainLetterDur: number;     // default 0.32
+    mainStagger: number;       // default 0.045
+    maskInDur: number;         // default 0.40
+    holdDur: number;           // default 0.85
+    exitDur: number;           // default 0.60
+    slideDist: number;         // 0.5..1.6 (fraction of W)
+    exitReverse: boolean;      // false = slide left, true = slide right
+    easing: "easeOutCubic" | "easeInOut" | "easeOutExpo" | "spring";
+    loop: boolean;
+    manualDuration: number;    // 0 = auto
+  };
+  layout: {
+    image: PosterBox;
+    subHeading: { x: number; y: number; scale: number };
+    mainHeading: { x: number; y: number; scale: number };
+  };
+}
+
+export type PrismAspectKey = "9:16" | "16:9" | "1:1" | "4:5" | "21:9";
+
+export type PrismElementKey = "bg" | "bImg" | "lines" | "rects" | "reflection" | "mImg" | "sImg" | "heading" | "subHeading";
+
+export interface PrismRectConfig {
+  id: string;
+  x: number;          // 0..1 center X
+  w: number;          // 0.03..0.6 fraction of W
+  h: number;          // 0.15..1.0 fraction of H
+  opacity: number;    // 0..100
+  shade: "darker" | "same" | "lighter";
+}
+
+export interface PrismSlotImg {
+  url: string;        // "" = plain placeholder box with icon + label
+  cropZoom: number;
+  panX: number;
+  panY: number;
+  brightness: number;
+  contrast: number;
+  shadow: number;     // 0..100
+  vignette: number;   // 0..100
+}
+
+export interface PrismConfig {
+  aspectKey: PrismAspectKey;
+  lockAspect?: boolean;
+  visibility?: Partial<Record<PrismElementKey, boolean>>;
+  colors: {
+    main: string;     // default #DC1424
+    second: string;   // default #FFFFFF
+  };
+  background: {
+    angle: number;      // 0..360 deg
+    darkness: number;   // 0..100 (controls dark stop)
+    brightness: number; // 0..100 (controls bright stop)
+    spread: number;     // 20..160
+  };
+  bImg: PrismSlotImg & {
+    on: boolean;
+    opacity: number;    // 0..100
+    x: number;
+    y: number;
+    scale: number;
+    entrance: "fade" | "zoomOut" | "slideUp";
+  };
+  sImg: PrismSlotImg & {
+    on: boolean;        // hidden by default
+    opacity: number;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    scale: number;
+    entrance: "fade" | "rise" | "slideRight" | "zoomIn";
+  };
+  lines: {
+    on: boolean;
+    count: number;      // 0..24
+    angle: number;      // -85..85 deg
+    thickness: number;  // 0.5..6 px
+    opacity: number;    // 0..100
+    circleOn: boolean;
+    circleSize: number; // 0.15..1.2
+    circleX: number;    // 0..1
+    circleY: number;    // 0..1
+    driftOn: boolean;
+  };
+  rects: {
+    on: boolean;
+    items: PrismRectConfig[];
+    slideDir: "top" | "bottom" | "left" | "right";
+    slideDist: number;  // 0.3..1.4
+  };
+  mImg: PrismSlotImg & {
+    filterOn: boolean;
+    filterIntensity: number; // 0..100
+    filterMode: "duotone" | "hueShift";
+    driftOn: boolean;
+    zoomAmount: number; // 0..20 %
+    driftAmount: number;// 0..10 %
+  };
+  reflection: {
+    on: boolean;
+    opacity: number;    // 0..100
+    blur: number;       // 0..24 px
+    fadeLength: number; // 10..100 %
+    gap: number;        // -20..40 px
+    squash: number;     // 0.25..1.0
+  };
+  heading: {
+    text: string;       // 2-line default "RED\nCAR"
+    fontFamily: string;
+    fontSize: number;
+    fontWeight: number;
+    letterSpacing: number;
+    lineHeight: number;
+    opacity: number;
+    glow: number;
+    align: "left" | "center" | "right";
+    revealStyle: "fade" | "fadeRise" | "fadeBlur";
+  };
+  subHeading: {
+    on: boolean;        // hidden by default
+    text: string;
+    color: string;
+    fontFamily: string;
+    fontSize: number;
+    fontWeight: number;
+    letterSpacing: number;
+    lineHeight: number;
+    opacity: number;
+    glow: number;
+    align: "left" | "center" | "right";
+  };
+  animation: {
+    bgFadeDur: number;      // default 0.40
+    stageDelay: number;     // default 0.05
+    rectSlideDur: number;   // default 0.70
+    rectStagger: number;    // default 0.12
+    imgInDur: number;       // default 0.60
+    letterDur: number;      // default 0.20
+    letterStagger: number;  // default 0.08
+    lineDelay: number;      // default 0.12
+    holdDur: number;        // default 0.47
+    exitDur: number;        // default 0.60
+    exitStyle: "fade" | "slideLeft" | "slideLeftMask";
+    exitReverse: boolean;
+    easing: "easeOutCubic" | "easeInOut" | "easeOutExpo" | "spring";
+    loop: boolean;
+    manualDuration: number; // 0 = auto
+  };
+  layout: {
+    mImg: PosterBox;
+    heading: { x: number; y: number; scale: number };
+    subHeading: { x: number; y: number; scale: number };
+  };
+}
+
+export type NewsReportAspectKey = "16:9" | "9:16" | "1:1" | "4:5" | "21:9";
+
+export type NewsReportElementKey =
+  | "bg"
+  | "bImg"
+  | "blurryText"
+  | "sImg"
+  | "mImg"
+  | "heading"
+  | "subheading"
+  | "annotations";
+
+export type NewsReportStrokeStage = "bg" | "mImg" | "sImg" | "heading" | "annotations" | "blurry";
+
+export type NewsReportAnnotationKind = "circle" | "underline" | "arrow" | "bracket" | "star";
+
+export interface NewsReportAnnotation {
+  id: string;
+  on: boolean;
+  kind: NewsReportAnnotationKind;
+  targetWord: string; // empty = auto/heading fallback
+  colorKey: "accent" | "ink";
+  strokeWidth: number; // px at 1080p
+  dur: number;         // draw-on duration (s)
+}
+
+export interface NewsReportImgSlot {
+  url: string; // "" = plain icon+label placeholder
+  cropZoom: number;
+  panX: number;
+  panY: number;
+  brightness: number;
+  contrast: number;
+}
+
+export interface NewsReportExtras {
+  maskBarsOn: boolean;
+  maskHeightPct: number;
+  verticalRectsOn: boolean;
+  reflectionOn: boolean;
+  bgLinesOn: boolean;
+  scratchesOn: boolean;
+  glassBoxOn: boolean;
+  dashedRingOn: boolean;
+  imageZoomKfOn: boolean;
+  cameraStopsPathOn: boolean;
+}
+
+export interface NewsReportCollageProps {
+  cadenceFps: number;      // 6..24 (default 12)
+  posJitter: number;       // 0..16 px
+  rotJitter: number;       // 0..10 deg
+  shadowOffset: number;    // 0..28 px
+  shadowBlur: number;      // 0..36 px
+  shadowDarkness: number;  // 0..100 %
+  tapeOn: boolean;
+  tapeCount: number;       // 1..6
+  tapeColor: string;       // default #EDE3C6
+  tapeSize: number;        // 0.5..2.0
+  tapeRot: number;         // -45..45 deg
+  tapeOpacity: number;     // 10..100 %
+  cutEdge: number;         // 0..100 (0=straight, 100=scissor zigzag)
+  ransomOn: boolean;
+  wiggleAmount: number;    // 0..100 %
+  wiggleFps: number;       // 4..24 (default 8)
+  peelExit: boolean;       // true = peel off in reverse order
+}
+
+export interface NewsReportBreakingProps {
+  tickerOn: boolean;
+  tickerSpeed: number;        // px/s at 1080p (default 180)
+  tickerDir: "left" | "right";
+  tickerSeparator: string;    // e.g. "  •  "
+  tickerFontSize: number;     // multiplier (default 1.0)
+  tickerHeadlines: string;    // newline-separated
+  tickerPauseAtEnd: boolean;
+  liveOn: boolean;
+  liveText: string;           // default "LIVE"
+  livePos: "tl" | "tr" | "bl" | "br";
+  liveBlinkRate: number;      // Hz (default 1.6)
+  liveColorKey: "accent" | "ink";
+  timerOn: boolean;
+  timerFormat: "clock" | "countUp" | "countdown";
+  timerStartSec: number;      // start value in seconds
+  shakeIntensity: number;     // 0..24 px
+  shakeDecay: number;         // 0.08..0.6 s
+  shakeOnFlash: boolean;
+  shakeOnBars: boolean;
+  flashOpacity: number;       // 0..100 %
+  flashDur: number;           // 0.05..0.5 s
+  whipBlur: number;           // 0..32 px
+  whipDir: "left" | "right";
+  beatMarkers: number[];      // timeline marker timestamps in seconds
+}
+
+export interface NewsReportDollyProps {
+  parallaxStrength: number; // 0..100 %
+  startScale: number;       // 0.85..1.15 (default 0.94)
+  endScale: number;         // 1.0..1.55 (default 1.16)
+  swayAmp: number;          // 0..40 px
+  swaySpeed: number;        // 0.2..2.5
+  orbitOn: boolean;
+  focalPlane: number;       // 0..1 (manual focus plane when pull off)
+  dofBlur: number;          // 0..18 px
+  focusPullOn: boolean;     // auto pull m_img -> heading -> subheading
+  bokehOn: boolean;
+  sweepOn: boolean;
+  sweepAngle: number;       // -60..60 deg
+  sweepWidth: number;       // 10..60 %
+  sweepOpacity: number;     // 0..80 %
+  shadowLength: number;     // 0..40 px
+  shadowSoftness: number;   // 0..40 px
+  tiltAmount: number;       // -12..12 deg
+  depths: {
+    bg: number;             // 0..1
+    blurry: number;
+    sImg: number;
+    mImg: number;
+    heading: number;
+    subheading: number;
+  };
+}
+
+export interface NewsReportInvestigateProps {
+  cps: number;                  // typewriter chars/sec (default 22)
+  cursorStyle: "block" | "bar" | "underscore" | "none";
+  cursorBlink: number;          // Hz (default 2.2)
+  keyJitter: number;            // 0..8 px
+  redactOn: boolean;
+  redactColor: string;          // default #161616
+  redactStyle: "solid" | "scribble" | "pixelate";
+  redactDir: "right" | "left" | "up" | "down";
+  redactStagger: number;        // s
+  redactReturnExit: boolean;
+  lensOn: boolean;
+  lensSize: number;             // radius px at 1080p (default 118)
+  lensRimWidth: number;         // 2..18 px
+  lensRimColor: string;
+  lensZoom: number;             // 1.0..1.8
+  lensGlare: number;            // 0..100 %
+  lensStartX: number;           // 0..1
+  lensStartY: number;           // 0..1
+  lensEndX: number;             // 0..1
+  lensEndY: number;             // 0..1
+  lensSpeed: number;            // multiplier (default 1.0)
+  stampOn: boolean;
+  stampText: string;            // default "CLASSIFIED"
+  stampRot: number;             // -35..35 deg
+  stampColorKey: "accent" | "ink";
+  stampScale: number;           // 0.6..1.8
+  stampOpacity: number;         // 10..100 %
+  stampShake: number;           // 0..18 px
+  clipsOn: boolean;             // paperclip & tape accents on cards
+}
+
+export interface NewsReportHalftoneProps {
+  panelCount: number;         // 2..5 (default 3)
+  panelDir: "alternating" | "top" | "bottom" | "left" | "right";
+  panelStagger: number;       // 0..0.4 s
+  panelGap: number;           // 0..24 px
+  panelDividers: boolean;
+  dotGridSize: number;        // 10..44 px (default 18)
+  dotAngle: number;           // 0..90 deg (default 30)
+  dotShape: "round" | "square" | "line";
+  revealDir: "radial" | "diagonal" | "leftToRight";
+  softness: number;           // 0..100 %
+  misregOn: boolean;          // CMYK print misregistration settling to 0
+  misregOffset: number;       // 0..22 px
+  inkBleed: number;           // 0..100 %
+  peelOn: boolean;            // page-peel corner fold exit
+  peelCorner: "br" | "bl" | "tr" | "tl";
+  peelRadius: number;         // 0.1..0.8
+  peelBackShade: number;      // 0..100 %
+}
+
+export interface NewsReportConfig {
+  badge: string;
+  collection: string;
+  variant: "marker" | "collage" | "breaking" | "dolly" | "investigate" | "halftone" | string;
+  collage?: NewsReportCollageProps;
+  breaking?: NewsReportBreakingProps;
+  dolly?: NewsReportDollyProps;
+  investigate?: NewsReportInvestigateProps;
+  halftone?: NewsReportHalftoneProps;
+  aspectKey: NewsReportAspectKey;
+  lockAspect?: boolean;
+  visibility?: Partial<Record<NewsReportElementKey, boolean>>;
+  colors: {
+    paper: string;
+    accent: string;
+    ink: string;
+  };
+  bgFx: {
+    paperTexture: number;      // 0..100
+    dotSize: number;           // 0.5..8 px
+    dotSpacing: number;        // 10..44 px
+    dotOpacity: number;        // 0..100
+    tornCorners: boolean;
+    tornIntensity: number;     // 0..100
+    inkSplatter: boolean;
+    splatterIntensity: number; // 0..100
+  };
+  bImg: NewsReportImgSlot & {
+    on: boolean;
+    opacity: number; // 0..100
+  };
+  sImg: NewsReportImgSlot & {
+    on: boolean;
+    tintIntensity: number; // 0..100
+    outlineWidth: number;  // 0..12
+  };
+  mImg: NewsReportImgSlot & {
+    grayscale: number;     // 0..100
+    outlineWidth: number;  // 0..24
+    dropShadow: number;    // 0..80
+    slowZoom: boolean;
+  };
+  blurryFx: {
+    blurAmount: number;
+    showSocialCards: boolean;
+    showParagraph: boolean;
+    showMiniSub: boolean;
+    showBottomStrip: boolean;
+    card1Name: string;
+    card1Meta: string;
+    card1Text: string;
+    card2Name: string;
+    card2Meta: string;
+    card2Text: string;
+    miniSub: string;
+    miniSubHighlight: string;
+    paragraph: string;
+    bottomStrip: string;
+  };
+  heading: {
+    text: string;
+    fontFamily: string;
+    fontSize: number;
+    fontWeight: number;
+    letterSpacing: number;
+    lineHeight: number;
+    opacity: number;
+    glow: number;
+    align: "left" | "center" | "right";
+    barPadX: number;
+    barPadY: number;
+    barOffsetRand: number;
+    barRotRand: number;
+  };
+  subheading: {
+    on: boolean;
+    text: string;
+    highlightWords: string; // comma-separated
+    fontFamily: string;
+    bodyFont: string;
+    fontSize: number;
+    fontWeight: number;
+    letterSpacing: number;
+    lineHeight: number;
+    opacity: number;
+    glow: number;
+    align: "left" | "center" | "right";
+  };
+  marker: {
+    roughness: number;     // 0..100
+    wobble: number;        // 0..100
+    feather: number;       // 0..100
+    inkTexture: number;    // 0..100
+    opacity: number;       // 20..100
+    overlapDarken: number; // 0..100
+    penCursorOn: boolean;
+  };
+  annotations: NewsReportAnnotation[];
+  boil: {
+    on: boolean;
+    fps: number;    // 4..24 (default 12)
+    amount: number; // 0..100
+  };
+  strokeOrder: NewsReportStrokeStage[];
+  animation: {
+    fadeDur: number;
+    slideDur: number;
+    slideDist: number;
+    stagger: number;
+    stageDelay: number;
+    totalDuration: number;
+    holdAtEnd: number;
+    easing: "easeOutCubic" | "easeInOut" | "easeOutExpo" | "spring";
+    loop: boolean;
+    exitStyle: "fade" | "slideLeft" | "slideLeftMask";
+    exitReverse: boolean;
+    exitDur: number;
+  };
+  extras: NewsReportExtras;
+  layout: {
+    mImg: PosterBox;
+    sImg: PosterBox;
+    heading: { x: number; y: number; scale: number };
+    subheading: { x: number; y: number; scale: number };
+  };
+}
+
+export interface MonoKitPresetOverride {
+  gridWidth?: number;
+  gridHeight?: number;
+  elements: Record<string, Partial<MonoKitElementLayout>>;
+}
+
+export interface MonoKitConfig {
+  badge: string;
+  aspectKey: MonoKitAspectKey;
+  singleColorMode?: boolean;
+  colors: {
+    bg: string;
+    grid: string;
+    text: string;
+    ribbon: string;
+    iconTint: string;
+    accent: string;
+  };
+  background: {
+    vignetteOpacity: number;
+    gradOn?: boolean;
+    gradOpacity?: number;
+    gradStyle?: "radial" | "bottom" | "topLeft" | "diagonal";
+    gradColorKey?: "accent" | "ribbon" | "grid";
+    gridOn: boolean;
+    gridOpacity: number;
+    gridLineWidth: number;
+    gridCols: number;
+    gridRows: number;
+    gridWidth: number;
+    gridHeight: number;
+    gridFadeOnExit: boolean;
+    bgImgUrl: string;
+    bgImgOn: boolean;
+    bgImgOpacity: number;
+    bgImgGrayscale: number;
+    bgImgBlur: number;
+  };
+  timing: {
+    holdDur: number;
+    easing: "easeOutCubic" | "easeInOut" | "easeOutExpo" | "spring";
+    loop: boolean;
+    manualDuration: number;
+    exit: {
+      on: boolean;
+      dur: number;
+      mode: "fade" | "blurOut" | "rotateFade" | "slideDown" | "slideLeft" | "zoomInFade" | "glitchFade";
+      rotateDeg: number;
+      blur: number;
+      affectsGrid: boolean;
+      affectsIcons: boolean;
+    };
+  };
+  presets: Partial<Record<MonoKitAspectKey, MonoKitPresetOverride>>;
+  elements: MonoKitElement[];
+}
+
 export interface TemplateDef {
   id: string;
   name: string;
   description?: string;
   category?: string;
+  collection?: string;
   isCustom?: boolean;
   isPremium?: boolean;
   reference?: TemplateReference;
   posterConfig?: PosterConfig | null;
+  newsConfig?: NewsConfig | null;
+  cinemaConfig?: CinemaConfig | null;
+  scarletConfig?: ScarletConfig | null;
+  prismConfig?: PrismConfig | null;
+  newsReportConfig?: NewsReportConfig | null;
+  monoKitConfig?: MonoKitConfig | null;
   layers: Layer[];
   _file?: string;
 }

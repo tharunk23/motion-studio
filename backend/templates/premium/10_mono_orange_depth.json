@@ -1,0 +1,118 @@
+{
+  "id": "premium_mono_orange_depth",
+  "name": "Orange Depth Glitch",
+  "category": "Premium",
+  "isPremium": true,
+  "description": "Dark cinema editorial layout with warm orange radial gradient wash, two rotatable curved backdrop lines, M-IMG hero cutout with color-synced filter, top heading + bottom subheadings, zoom-out/zoom-in entrance, and deterministic glitch-fade exit.",
+  "monoKitConfig": {
+    "badge": "Glitch",
+    "aspectKey": "16:9",
+    "singleColorMode": true,
+    "colors": { "bg": "#0B0906", "grid": "#FF9A3C", "text": "#FF9A3C", "ribbon": "#FF9A3C", "iconTint": "#FF9A3C", "accent": "#FF9A3C" },
+    "background": {
+      "vignetteOpacity": 22,
+      "gradOn": true, "gradOpacity": 38, "gradStyle": "radial", "gradColorKey": "accent",
+      "gridOn": false, "gridOpacity": 22, "gridLineWidth": 1.0,
+      "gridCols": 4, "gridRows": 4, "gridWidth": 0.44, "gridHeight": 0.56, "gridFadeOnExit": true,
+      "bgImgUrl": "", "bgImgOn": false, "bgImgOpacity": 0, "bgImgGrayscale": 100, "bgImgBlur": 0
+    },
+    "timing": {
+      "holdDur": 0.82, "easing": "easeOutCubic", "loop": false, "manualDuration": 0,
+      "exit": { "on": true, "dur": 0.45, "mode": "glitchFade", "rotateDeg": 0, "blur": 10, "affectsGrid": true, "affectsIcons": true }
+    },
+    "presets": {
+      "16:9": {
+        "gridWidth": 0.44, "gridHeight": 0.56,
+        "elements": {
+          "line1": { "x": 0.42, "y": 0.56, "w": 1.35, "h": 0.25, "scale": 1, "rotation": 48 },
+          "line2": { "x": 0.58, "y": 0.56, "w": 1.35, "h": 0.25, "scale": 1, "rotation": -48 },
+          "mImg": { "x": 0.50, "y": 0.535, "w": 0.40, "h": 0.50, "scale": 1 },
+          "headTop": { "x": 0.50, "y": 0.13, "w": 0.72, "h": 0.08, "scale": 0.84 },
+          "headBot": { "x": 0.50, "y": 0.215, "w": 0.72, "h": 0.08, "scale": 0.84 },
+          "subCopy": { "x": 0.50, "y": 0.875, "w": 0.68, "h": 0.10, "scale": 0.78 }
+        }
+      },
+      "9:16": {
+        "gridWidth": 0.64, "gridHeight": 0.40,
+        "elements": {
+          "line1": { "x": 0.36, "y": 0.54, "w": 1.65, "h": 0.22, "scale": 1, "rotation": 62 },
+          "line2": { "x": 0.64, "y": 0.54, "w": 1.65, "h": 0.22, "scale": 1, "rotation": -62 },
+          "mImg": { "x": 0.50, "y": 0.51, "w": 0.72, "h": 0.44, "scale": 1 },
+          "headTop": { "x": 0.50, "y": 0.16, "w": 0.86, "h": 0.06, "scale": 0.88 },
+          "headBot": { "x": 0.50, "y": 0.215, "w": 0.86, "h": 0.06, "scale": 0.88 },
+          "subCopy": { "x": 0.50, "y": 0.825, "w": 0.84, "h": 0.08, "scale": 0.62 }
+        }
+      },
+      "4:5": {
+        "gridWidth": 0.58, "gridHeight": 0.46,
+        "elements": {
+          "line1": { "x": 0.38, "y": 0.55, "w": 1.50, "h": 0.24, "scale": 1, "rotation": 55 },
+          "line2": { "x": 0.62, "y": 0.55, "w": 1.50, "h": 0.24, "scale": 1, "rotation": -55 },
+          "mImg": { "x": 0.50, "y": 0.525, "w": 0.62, "h": 0.48, "scale": 1 },
+          "headTop": { "x": 0.50, "y": 0.14, "w": 0.82, "h": 0.07, "scale": 0.82 },
+          "headBot": { "x": 0.50, "y": 0.215, "w": 0.82, "h": 0.07, "scale": 0.82 },
+          "subCopy": { "x": 0.50, "y": 0.855, "w": 0.80, "h": 0.09, "scale": 0.62 }
+        }
+      },
+      "1:1": {
+        "gridWidth": 0.56, "gridHeight": 0.50,
+        "elements": {
+          "line1": { "x": 0.40, "y": 0.55, "w": 1.42, "h": 0.24, "scale": 1, "rotation": 50 },
+          "line2": { "x": 0.60, "y": 0.55, "w": 1.42, "h": 0.24, "scale": 1, "rotation": -50 },
+          "mImg": { "x": 0.50, "y": 0.535, "w": 0.52, "h": 0.50, "scale": 1 },
+          "headTop": { "x": 0.50, "y": 0.13, "w": 0.80, "h": 0.08, "scale": 0.78 },
+          "headBot": { "x": 0.50, "y": 0.215, "w": 0.80, "h": 0.08, "scale": 0.78 },
+          "subCopy": { "x": 0.50, "y": 0.875, "w": 0.78, "h": 0.10, "scale": 0.60 }
+        }
+      }
+    },
+    "elements": [
+      {
+        "id": "line1", "label": "Back Line 1 (Diagonal)", "kind": "ribbon", "visible": true, "selectable": false, "zIndex": 1,
+        "layout": { "x": 0.42, "y": 0.56, "w": 1.35, "h": 0.25, "scale": 1, "rotation": 48 },
+        "anim": { "delay": 0.0, "dur": 0.50, "fromOpacity": 0, "fromBlur": 0, "fromScale": 1, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "sweepIn": true },
+        "ribbon": { "opacity": 52, "thickness": 2, "curve": 0.26, "colorKey": "accent" }
+      },
+      {
+        "id": "line2", "label": "Back Line 2 (Diagonal)", "kind": "ribbon", "visible": true, "selectable": false, "zIndex": 2,
+        "layout": { "x": 0.58, "y": 0.56, "w": 1.35, "h": 0.25, "scale": 1, "rotation": -48 },
+        "anim": { "delay": 0.08, "dur": 0.50, "fromOpacity": 0, "fromBlur": 0, "fromScale": 1, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "sweepIn": true },
+        "ribbon": { "opacity": 46, "thickness": 2, "curve": -0.26, "colorKey": "accent" }
+      },
+      {
+        "id": "mImg", "label": "M-IMG · Hero Cutout", "kind": "image", "visible": true, "selectable": true, "zIndex": 3,
+        "layout": { "x": 0.50, "y": 0.535, "w": 0.40, "h": 0.50, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.55, "fromOpacity": 0, "fromBlur": 12, "fromScale": 1.24, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "floatAmp": 7 },
+        "image": { "url": "/media/uploads/mz_ph_m_img.png", "slotTag": "M-IMG", "opacity": 100, "grayscale": 88, "contrast": 1.12, "brightness": 1.0, "shadowOpacity": 40, "feather": 0, "blur": 0, "blendMode": "normal", "cropZoom": 1, "panX": 0, "panY": 0, "tintKey": "accent", "tintStrength": 34, "cuttable": true }
+      },
+      {
+        "id": "headTop", "label": "Heading Line 1", "kind": "text", "visible": true, "selectable": true, "zIndex": 4,
+        "layout": { "x": 0.50, "y": 0.13, "w": 0.72, "h": 0.08, "scale": 0.84 },
+        "anim": { "delay": 0.08, "dur": 0.42, "fromOpacity": 0, "fromBlur": 10, "fromScale": 0.78, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0 },
+        "text": { "line1": "", "line2": "The moment you", "fontFamily": "Montserrat", "line1Size": 1.0, "line2Size": 0.92, "line1Weight": 500, "line2Weight": 800, "letterSpacing": -0.025, "lineGap": 0.14, "opacity": 100, "line1Opacity": 100, "line2Opacity": 100, "align": "center", "colorKey": "accent" }
+      },
+      {
+        "id": "headBot", "label": "Heading Line 2", "kind": "text", "visible": true, "selectable": true, "zIndex": 5,
+        "layout": { "x": 0.50, "y": 0.215, "w": 0.72, "h": 0.08, "scale": 0.84 },
+        "anim": { "delay": 0.22, "dur": 0.42, "fromOpacity": 0, "fromBlur": 10, "fromScale": 1.22, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0 },
+        "text": { "line1": "", "line2": "learn a new word", "fontFamily": "Montserrat", "line1Size": 1.0, "line2Size": 0.92, "line1Weight": 500, "line2Weight": 800, "letterSpacing": -0.025, "lineGap": 0.14, "opacity": 100, "line1Opacity": 100, "line2Opacity": 84, "align": "center", "colorKey": "accent" }
+      },
+      {
+        "id": "subCopy", "label": "Subheadings (Bottom)", "kind": "text", "visible": true, "selectable": true, "zIndex": 6,
+        "layout": { "x": 0.50, "y": 0.875, "w": 0.68, "h": 0.10, "scale": 0.78 },
+        "anim": { "delay": 0.40, "dur": 0.42, "fromOpacity": 0, "fromBlur": 8, "fromScale": 0.96, "fromOffsetX": 0, "fromOffsetY": 0.03, "fromRotate": 0, "stagger": 0.14 },
+        "text": { "line1": "A cognitive shift moves your focus", "line2": "from ignoring it to seeing it everywhere.", "fontFamily": "Montserrat", "line1Size": 1.65, "line2Size": 0.52, "line1Weight": 400, "line2Weight": 500, "letterSpacing": 0.005, "lineGap": 0.28, "opacity": 100, "line1Opacity": 62, "line2Opacity": 50, "align": "center", "colorKey": "accent" }
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "mod_bg", "name": "Dark Orange Backdrop", "type": "shape", "start": 0, "end": 1,
+      "visible": true, "locked": true, "blur": 0, "zIndex": 0,
+      "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1, "anchorX": 0.5, "anchorY": 0.5 },
+      "shadow": { "enabled": false, "color": "rgba(0,0,0,0)", "blur": 0, "offsetX": 0, "offsetY": 0 },
+      "shape": { "kind": "rect", "width": 1.0, "height": 1.0, "fill": "#0B0906", "stroke": "none", "strokeWidth": 0, "cornerRadius": 0, "blendMode": "normal" },
+      "keyframes": {}, "children": []
+    }
+  ]
+}

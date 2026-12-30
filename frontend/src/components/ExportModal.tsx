@@ -9,8 +9,24 @@ import {
   type NormalizedFilter,
   type TransitionFrameState,
 } from "../engine/effects";
+import { createCinemaCaches, renderCinemaKeyArtFrame, type CinemaCaches } from "../engine/cinemaRenderer";
+import { createScarletCaches, renderScarletLetterboxFrame, type ScarletCaches } from "../engine/scarletRenderer";
+import { createPrismCaches, renderPrismColumnsFrame, type PrismCaches } from "../engine/prismRenderer";
+import { createNewsReportCaches, renderNewsReportFrame, type NewsReportCaches } from "../engine/newsReportRenderer";
+import { collectMonoKitUrls } from "../engine/monoKitDefaults";
+import { createMonoKitCaches, renderMonoKitFrame, type MonoKitCaches } from "../engine/monoKitRenderer";
 import { evaluateLayerAtTime } from "../engine/evaluator";
+import { createNewsCaches, renderNewsExplainerFrame, type NewsCaches } from "../engine/newsRenderer";
 import { createPosterCaches, renderLegacyPosterFrame, type PosterCaches } from "../engine/posterRenderer";
+import {
+  remapCinemaTime,
+  remapMonoKitTime,
+  remapNewsReportTime,
+  remapNewsTime,
+  remapPosterTime,
+  remapPrismTime,
+  remapScarletTime,
+} from "../engine/premiumTiming";
 import {
   computeImageSizePx,
   computeShapeSizePx,
@@ -56,6 +72,22 @@ async function preloadImages(
     if (s.posterConfig) {
       const pi = s.posterConfig.images;
       [pi.main, pi.rectLeft, pi.rectRightTop, pi.rectRightBottom].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.newsConfig) {
+      [s.newsConfig.images.main, s.newsConfig.images.secondary].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.cinemaConfig) {
+      [s.cinemaConfig.background.url, s.cinemaConfig.subjects.urlA, s.cinemaConfig.subjects.urlB].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.scarletConfig?.image.url) urls.add(s.scarletConfig.image.url);
+    if (s.prismConfig) {
+      [s.prismConfig.mImg.url, s.prismConfig.bImg.url, s.prismConfig.sImg.url].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.newsReportConfig) {
+      [s.newsReportConfig.mImg.url, s.newsReportConfig.sImg.url, s.newsReportConfig.bImg.url].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.monoKitConfig) {
+      collectMonoKitUrls(s.monoKitConfig).forEach((u) => { if (u) urls.add(u); });
     }
   });
   const maxDim = Math.max(targetW, targetH);
@@ -165,6 +197,22 @@ async function preloadVideos(project: Project): Promise<Map<string, HTMLVideoEle
       const pi = s.posterConfig.images;
       [pi.main, pi.rectLeft, pi.rectRightTop, pi.rectRightBottom].forEach((u) => { if (u) urls.add(u); });
     }
+    if (s.newsConfig) {
+      [s.newsConfig.images.main, s.newsConfig.images.secondary].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.cinemaConfig) {
+      [s.cinemaConfig.background.url, s.cinemaConfig.subjects.urlA, s.cinemaConfig.subjects.urlB].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.scarletConfig?.image.url) urls.add(s.scarletConfig.image.url);
+    if (s.prismConfig) {
+      [s.prismConfig.mImg.url, s.prismConfig.bImg.url, s.prismConfig.sImg.url].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.newsReportConfig) {
+      [s.newsReportConfig.mImg.url, s.newsReportConfig.sImg.url, s.newsReportConfig.bImg.url].forEach((u) => { if (u) urls.add(u); });
+    }
+    if (s.monoKitConfig) {
+      collectMonoKitUrls(s.monoKitConfig).forEach((u) => { if (u) urls.add(u); });
+    }
   });
   const map = new Map<string, HTMLVideoElement>();
   await Promise.all(
@@ -255,13 +303,44 @@ function drawSingleSegment(
   videos: Map<string, HTMLVideoElement>,
   blurCache: BlurCache,
   posterImages: Map<string, HTMLImageElement | HTMLCanvasElement>,
-  posterCaches: PosterCaches
+  posterCaches: PosterCaches,
+  newsCaches: NewsCaches,
+  cinemaCaches: CinemaCaches,
+  scarletCaches: ScarletCaches,
+  prismCaches: PrismCaches,
+  newsReportCaches: NewsReportCaches,
+  monoKitCaches: MonoKitCaches
 ) {
   const W = project.aspect.width;
   const H = project.aspect.height;
+  const segDur = Math.max(0.05, seg.end - seg.start);
+  const rawSec = localT * segDur;
   if (seg.posterConfig) {
-    const localSec = localT * Math.max(0.05, seg.end - seg.start);
-    renderLegacyPosterFrame(ctx, W, H, seg.posterConfig, localSec, posterImages, posterCaches);
+    renderLegacyPosterFrame(ctx, W, H, seg.posterConfig, remapPosterTime(rawSec, segDur, seg.posterConfig), posterImages, posterCaches);
+    return;
+  }
+  if (seg.newsConfig) {
+    renderNewsExplainerFrame(ctx, W, H, seg.newsConfig, remapNewsTime(rawSec, segDur, seg.newsConfig), posterImages, newsCaches);
+    return;
+  }
+  if (seg.cinemaConfig) {
+    renderCinemaKeyArtFrame(ctx, W, H, seg.cinemaConfig, remapCinemaTime(rawSec, segDur, seg.cinemaConfig), posterImages, cinemaCaches);
+    return;
+  }
+  if (seg.scarletConfig) {
+    renderScarletLetterboxFrame(ctx, W, H, seg.scarletConfig, remapScarletTime(rawSec, segDur, seg.scarletConfig), posterImages, scarletCaches);
+    return;
+  }
+  if (seg.prismConfig) {
+    renderPrismColumnsFrame(ctx, W, H, seg.prismConfig, remapPrismTime(rawSec, segDur, seg.prismConfig), posterImages, prismCaches);
+    return;
+  }
+  if (seg.newsReportConfig) {
+    renderNewsReportFrame(ctx, W, H, seg.newsReportConfig, remapNewsReportTime(rawSec, segDur, seg.newsReportConfig), posterImages, newsReportCaches);
+    return;
+  }
+  if (seg.monoKitConfig) {
+    renderMonoKitFrame(ctx, W, H, seg.monoKitConfig, remapMonoKitTime(rawSec, segDur, seg.monoKitConfig), posterImages, monoKitCaches);
     return;
   }
   const metrics = getResponsiveMetrics(W, H);
@@ -483,8 +562,8 @@ function drawSingleSegment(
       ctx.textBaseline = "middle";
       const str =
         t.textTransform === "uppercase" ? t.content.toUpperCase()
-        : t.textTransform === "lowercase" ? t.content.toLowerCase()
-        : t.content;
+          : t.textTransform === "lowercase" ? t.content.toLowerCase()
+            : t.content;
       const lines = wrapCanvasTextLines(ctx, str, tm.maxWidthPx);
       const lh = fontPx * t.lineHeight;
       const startY = -((lines.length - 1) * lh) / 2;
@@ -524,6 +603,12 @@ function drawWithTransition(
   blurCache: BlurCache,
   posterImages: Map<string, HTMLImageElement | HTMLCanvasElement>,
   posterCaches: PosterCaches,
+  newsCaches: NewsCaches,
+  cinemaCaches: CinemaCaches,
+  scarletCaches: ScarletCaches,
+  prismCaches: PrismCaches,
+  newsReportCaches: NewsReportCaches,
+  monoKitCaches: MonoKitCaches,
   trans: TransitionFrameState | null,
   scratch: HTMLCanvasElement
 ) {
@@ -539,7 +624,7 @@ function drawWithTransition(
     trans.blurPx <= 0.25 &&
     !trans.clipInset
   )) {
-    drawSingleSegment(ctx, project, seg, localT, images, videos, blurCache, posterImages, posterCaches);
+    drawSingleSegment(ctx, project, seg, localT, images, videos, blurCache, posterImages, posterCaches, newsCaches, cinemaCaches, scarletCaches, prismCaches, newsReportCaches, monoKitCaches);
     return;
   }
 
@@ -549,7 +634,7 @@ function drawWithTransition(
   }
   const sctx = scratch.getContext("2d")!;
   sctx.clearRect(0, 0, W, H);
-  drawSingleSegment(sctx, project, seg, localT, images, videos, blurCache, posterImages, posterCaches);
+  drawSingleSegment(sctx, project, seg, localT, images, videos, blurCache, posterImages, posterCaches, newsCaches, cinemaCaches, scarletCaches, prismCaches, newsReportCaches, monoKitCaches);
 
   ctx.save();
   if (trans.clipInset) {
@@ -578,6 +663,12 @@ function drawSceneFrame(
   blurCache: BlurCache,
   posterImages: Map<string, HTMLImageElement | HTMLCanvasElement>,
   posterCaches: PosterCaches,
+  newsCaches: NewsCaches,
+  cinemaCaches: CinemaCaches,
+  scarletCaches: ScarletCaches,
+  prismCaches: PrismCaches,
+  newsReportCaches: NewsReportCaches,
+  monoKitCaches: MonoKitCaches,
   scratch: HTMLCanvasElement
 ) {
   const W = project.aspect.width;
@@ -610,9 +701,9 @@ function drawSceneFrame(
   if (inActive && segIdx > 0) {
     const prev = project.segments[segIdx - 1];
     const under = tIn!.type.startsWith("slide") ? evaluateTransition(tIn!.type, inProg, "out", tIn!.easing) : null;
-    drawWithTransition(ctx, project, prev, 1, images, videos, blurCache, posterImages, posterCaches, under, scratch);
+    drawWithTransition(ctx, project, prev, 1, images, videos, blurCache, posterImages, posterCaches, newsCaches, cinemaCaches, scarletCaches, prismCaches, newsReportCaches, monoKitCaches, under, scratch);
   } else if (outActive && segIdx < project.segments.length - 1) {
-    drawSingleSegment(ctx, project, project.segments[segIdx + 1], 0, images, videos, blurCache, posterImages, posterCaches);
+    drawSingleSegment(ctx, project, project.segments[segIdx + 1], 0, images, videos, blurCache, posterImages, posterCaches, newsCaches, cinemaCaches, scarletCaches, prismCaches, newsReportCaches, monoKitCaches);
   }
 
   const trans = inActive
@@ -620,7 +711,7 @@ function drawSceneFrame(
     : outActive
       ? evaluateTransition(tOut!.type, outProg, "out", tOut!.easing)
       : null;
-  drawWithTransition(ctx, project, seg, localT, images, videos, blurCache, posterImages, posterCaches, trans, scratch);
+  drawWithTransition(ctx, project, seg, localT, images, videos, blurCache, posterImages, posterCaches, newsCaches, cinemaCaches, scarletCaches, prismCaches, newsReportCaches, monoKitCaches, trans, scratch);
 
   if (trans?.overlayColor && (trans.overlayAlpha || 0) > 0.005) {
     ctx.save();
@@ -715,6 +806,12 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
       ]);
       const blurCache: BlurCache = { map: new Map(), maxEntries: 64 };
       const posterCaches = createPosterCaches();
+      const newsCaches = createNewsCaches();
+      const cinemaCaches = createCinemaCaches();
+      const scarletCaches = createScarletCaches();
+      const prismCaches = createPrismCaches();
+      const newsReportCaches = createNewsReportCaches();
+      const monoKitCaches = createMonoKitCaches();
       const posterImages = new Map<string, HTMLImageElement | HTMLCanvasElement>();
       imgs.forEach((v, k) => posterImages.set(k, v.source));
 
@@ -756,7 +853,7 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
         }
         const td = performance.now();
         if (vids.size > 0) await syncVideosForFrame(scaledProject, i / fps, vids);
-        drawSceneFrame(ctx, scaledProject, i / fps, imgs, vids, blurCache, posterImages, posterCaches, scratch);
+        drawSceneFrame(ctx, scaledProject, i / fps, imgs, vids, blurCache, posterImages, posterCaches, newsCaches, cinemaCaches, scarletCaches, prismCaches, newsReportCaches, monoKitCaches, scratch);
         const tj = performance.now();
         drawMsSum += tj - td;
         const blob = await new Promise<Blob>((resolve, reject) =>

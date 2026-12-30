@@ -177,6 +177,12 @@ class Segment(BaseModel):
     transitionIn: Optional[TransitionConfig] = None
     transitionOut: Optional[TransitionConfig] = None
     posterConfig: Optional[Dict[str, Any]] = None
+    newsConfig: Optional[Dict[str, Any]] = None
+    cinemaConfig: Optional[Dict[str, Any]] = None
+    scarletConfig: Optional[Dict[str, Any]] = None
+    prismConfig: Optional[Dict[str, Any]] = None
+    newsReportConfig: Optional[Dict[str, Any]] = None
+    monoKitConfig: Optional[Dict[str, Any]] = None
 
 class Project(BaseModel):
     id: str

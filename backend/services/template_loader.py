@@ -6,11 +6,11 @@ from config import CUSTOM_TEMPLATES_DIR, PREMIUM_TEMPLATES_DIR, TEMPLATES_DIR
 
 def list_templates() -> List[Dict]:
     items: List[Dict] = []
-    for path in sorted(PREMIUM_TEMPLATES_DIR.glob("*.json")):
+    for path in sorted(PREMIUM_TEMPLATES_DIR.rglob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             if "id" in data and "layers" in data:
-                data["_file"] = f"premium/{path.name}"
+                data["_file"] = f"premium/{path.relative_to(PREMIUM_TEMPLATES_DIR).as_posix()}"
                 data["isPremium"] = True
                 if not data.get("category"):
                     data["category"] = "Premium"

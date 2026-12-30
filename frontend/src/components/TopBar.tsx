@@ -7,9 +7,11 @@ import type { AspectConfig } from "../types/scene";
 
 interface Props {
   onOpenExport: () => void;
+  onOpenShortcuts: () => void;
+  onOpenMemeLab?: () => void;
 }
 
-export const TopBar: React.FC<Props> = ({ onOpenExport }) => {
+export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenMemeLab }) => {
   const {
     project, history, future, backendOnline, geminiConfigured, statusMessage,
     autoSave, lastSavedLabel,
@@ -168,6 +170,23 @@ export const TopBar: React.FC<Props> = ({ onOpenExport }) => {
         </button>
         <button onClick={handleSave}>
           <Save size={14} /> Save
+        </button>
+        {onOpenMemeLab && (
+          <button
+            onClick={onOpenMemeLab}
+            title="Open MemeLab Social Media Downloader (/memelab)"
+            style={{
+              borderColor: "rgba(56, 189, 248, 0.55)",
+              background: "linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(45, 212, 191, 0.12))",
+              color: "#bae6fd",
+              fontWeight: 600,
+            }}
+          >
+            <Download size={13} /> MemeLab
+          </button>
+        )}
+        <button className="icon-btn" onClick={onOpenShortcuts} title="Keyboard shortcuts (?)">
+          <span style={{ fontWeight: 800, fontSize: 12, padding: "0 3px" }}>?</span>
         </button>
         <button className="primary" onClick={onOpenExport}>
           <Download size={14} /> Export MP4

@@ -6,6 +6,11 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      "/memelab-api": {
+        target: "http://127.0.0.1:5050",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/memelab-api/, "/api"),
+      },
       "/api": "http://127.0.0.1:8000",
       "/media": "http://127.0.0.1:8000",
     },

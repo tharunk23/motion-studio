@@ -1,0 +1,95 @@
+{
+  "id": "premium_mono_tilt_statement",
+  "name": "Minimalist Tilt Messages",
+  "category": "Premium",
+  "isPremium": true,
+  "description": "Minimalist editorial layout with dashed grid, subtle BG-IMG and M-IMG hero slots, staggered left-aligned message stack, 45° rotate-in focus entrance, and unified blur-out exit.",
+  "monoKitConfig": {
+    "badge": "Tilt",
+    "aspectKey": "16:9",
+    "colors": { "bg": "#F2F2F0", "grid": "#C8C8C6", "text": "#1A1A1A", "ribbon": "#C4C4C2", "iconTint": "#B5B5B5", "accent": "#3A3A38" },
+    "background": {
+      "vignetteOpacity": 36, "gridOn": true, "gridOpacity": 62, "gridLineWidth": 1.2,
+      "gridCols": 4, "gridRows": 4, "gridWidth": 0.44, "gridHeight": 0.56, "gridFadeOnExit": true,
+      "bgImgUrl": "/media/uploads/mz_ph_bg_img.png", "bgImgOn": true, "bgImgOpacity": 16, "bgImgGrayscale": 100, "bgImgBlur": 0
+    },
+    "timing": {
+      "holdDur": 1.42, "easing": "easeOutCubic", "loop": false, "manualDuration": 0,
+      "exit": { "on": true, "dur": 0.45, "mode": "blurOut", "rotateDeg": 0, "blur": 22, "affectsGrid": true, "affectsIcons": true }
+    },
+    "presets": {
+      "16:9": {
+        "gridWidth": 0.44, "gridHeight": 0.56,
+        "elements": {
+          "mImg": { "x": 0.68, "y": 0.55, "w": 0.34, "h": 0.68, "scale": 1 },
+          "msgTop": { "x": 0.10, "y": 0.34, "w": 0.38, "h": 0.14, "scale": 1 },
+          "msgMid": { "x": 0.10, "y": 0.465, "w": 0.38, "h": 0.09, "scale": 1 },
+          "msgSub": { "x": 0.10, "y": 0.545, "w": 0.38, "h": 0.06, "scale": 1 }
+        }
+      },
+      "9:16": {
+        "gridWidth": 0.62, "gridHeight": 0.38,
+        "elements": {
+          "mImg": { "x": 0.69, "y": 0.62, "w": 0.50, "h": 0.52, "scale": 1 },
+          "msgTop": { "x": 0.08, "y": 0.31, "w": 0.40, "h": 0.09, "scale": 1 },
+          "msgMid": { "x": 0.08, "y": 0.38, "w": 0.40, "h": 0.06, "scale": 1 },
+          "msgSub": { "x": 0.08, "y": 0.43, "w": 0.40, "h": 0.04, "scale": 1 }
+        }
+      },
+      "4:5": {
+        "gridWidth": 0.56, "gridHeight": 0.46,
+        "elements": {
+          "mImg": { "x": 0.70, "y": 0.59, "w": 0.44, "h": 0.56, "scale": 1 },
+          "msgTop": { "x": 0.08, "y": 0.31, "w": 0.40, "h": 0.11, "scale": 0.92 },
+          "msgMid": { "x": 0.08, "y": 0.40, "w": 0.40, "h": 0.07, "scale": 0.92 },
+          "msgSub": { "x": 0.08, "y": 0.465, "w": 0.40, "h": 0.05, "scale": 0.92 }
+        }
+      },
+      "1:1": {
+        "gridWidth": 0.54, "gridHeight": 0.50,
+        "elements": {
+          "mImg": { "x": 0.72, "y": 0.56, "w": 0.42, "h": 0.58, "scale": 1 },
+          "msgTop": { "x": 0.08, "y": 0.33, "w": 0.40, "h": 0.12, "scale": 0.88 },
+          "msgMid": { "x": 0.08, "y": 0.44, "w": 0.40, "h": 0.08, "scale": 0.88 },
+          "msgSub": { "x": 0.08, "y": 0.515, "w": 0.40, "h": 0.05, "scale": 0.88 }
+        }
+      }
+    },
+    "elements": [
+      {
+        "id": "mImg", "label": "M-IMG · Main Hero", "kind": "image", "visible": true, "selectable": true, "zIndex": 1,
+        "layout": { "x": 0.68, "y": 0.55, "w": 0.34, "h": 0.68, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.45, "fromOpacity": 0, "fromBlur": 16, "fromScale": 1.08, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 45, "floatAmp": 5 },
+        "image": { "url": "/media/uploads/mz_ph_m_img.png", "slotTag": "M-IMG", "opacity": 100, "grayscale": 100, "contrast": 1.06, "brightness": 1.02, "shadowOpacity": 22, "feather": 0, "blur": 0, "blendMode": "normal", "cropZoom": 1, "panX": 0, "panY": 0, "cuttable": true }
+      },
+      {
+        "id": "msgTop", "label": "Message 1 (Top)", "kind": "text", "visible": true, "selectable": true, "zIndex": 2,
+        "layout": { "x": 0.10, "y": 0.34, "w": 0.38, "h": 0.14, "scale": 1 },
+        "anim": { "delay": 0.12, "dur": 0.38, "fromOpacity": 0, "fromBlur": 14, "fromScale": 0.96, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 45, "stagger": 0.16 },
+        "text": { "line1": "But most", "line2": "Growth", "fontFamily": "Montserrat", "line1Size": 1.0, "line2Size": 1.0, "line1Weight": 500, "line2Weight": 800, "letterSpacing": -0.025, "lineGap": 0.14, "opacity": 100, "line1Opacity": 100, "line2Opacity": 55, "align": "left", "colorKey": "text" }
+      },
+      {
+        "id": "msgMid", "label": "Message 2 (Middle)", "kind": "text", "visible": true, "selectable": true, "zIndex": 3,
+        "layout": { "x": 0.10, "y": 0.465, "w": 0.38, "h": 0.09, "scale": 1 },
+        "anim": { "delay": 0.52, "dur": 0.38, "fromOpacity": 0, "fromBlur": 14, "fromScale": 0.96, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 45 },
+        "text": { "line1": "", "line2": "Problems", "fontFamily": "Montserrat", "line1Size": 1.0, "line2Size": 0.96, "line1Weight": 500, "line2Weight": 800, "letterSpacing": -0.025, "lineGap": 0.14, "opacity": 100, "line1Opacity": 100, "line2Opacity": 100, "align": "left", "colorKey": "text" }
+      },
+      {
+        "id": "msgSub", "label": "Message 3 (Bottom)", "kind": "text", "visible": true, "selectable": true, "zIndex": 4,
+        "layout": { "x": 0.10, "y": 0.545, "w": 0.38, "h": 0.06, "scale": 1 },
+        "anim": { "delay": 0.78, "dur": 0.38, "fromOpacity": 0, "fromBlur": 12, "fromScale": 0.96, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 45 },
+        "text": { "line1": "Don't live there.", "line2": "", "fontFamily": "Montserrat", "line1Size": 1.05, "line2Size": 0.92, "line1Weight": 500, "line2Weight": 700, "letterSpacing": -0.015, "lineGap": 0.14, "opacity": 100, "line1Opacity": 82, "line2Opacity": 100, "align": "left", "colorKey": "text" }
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "mt_bg", "name": "Light Studio Backdrop", "type": "shape", "start": 0, "end": 1,
+      "visible": true, "locked": true, "blur": 0, "zIndex": 0,
+      "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1, "anchorX": 0.5, "anchorY": 0.5 },
+      "shadow": { "enabled": false, "color": "rgba(0,0,0,0)", "blur": 0, "offsetX": 0, "offsetY": 0 },
+      "shape": { "kind": "rect", "width": 1.0, "height": 1.0, "fill": "#F2F2F0", "stroke": "none", "strokeWidth": 0, "cornerRadius": 0, "blendMode": "normal" },
+      "keyframes": {}, "children": []
+    }
+  ]
+}

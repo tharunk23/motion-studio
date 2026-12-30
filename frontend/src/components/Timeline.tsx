@@ -43,7 +43,7 @@ export const Timeline: React.FC = () => {
     selectedLayerIds, selectedAudioClipId, backendOnline,
     setCurrentTime, seekTo, setIsPlaying, selectSegment, selectLayer, selectAudioClip,
     swapSegmentTemplate, resizeSegment, splitSegmentAt, duplicateSegment, deleteSegment,
-    splitVideoLayerAt,
+    splitVideoLayerAt, addImageLayerFromAsset, addVideoLayer,
     addAudioClip, updateAudioClip, removeAudioClip, splitAudioClipAt,
     toggleKeyframeAtCurrent, addAllTransformKeyframesAtCurrent, moveKeyframe,
     updateKeyframeValue, updateKeyframeEasing, deleteKeyframe, removeAllKeyframesForProp,
@@ -648,6 +648,28 @@ export const Timeline: React.FC = () => {
             <div
               className="tl-lanes-scroll"
               ref={lanesScrollRef}
+              onDragOver={(e) => {
+                if (e.dataTransfer.types.includes("application/x-motion-media")) e.preventDefault();
+              }}
+              onDrop={(e) => {
+                const raw = e.dataTransfer.getData("application/x-motion-media");
+                if (!raw || !activeSeg) return;
+                e.preventDefault();
+                try {
+                  const item = JSON.parse(raw) as { kind: "image" | "video"; url: string; name: string; isCutout?: boolean; duration?: number };
+                  if (item.kind === "video") {
+                    addVideoLayer(activeSeg.id, { url: item.url, name: item.name, duration: item.duration, isBackground: false });
+                  } else {
+                    addImageLayerFromAsset(activeSeg.id, {
+                      assetId: `tldrop_${Date.now()}`, name: item.name, url: item.url,
+                      cutoutUrl: item.isCutout ? item.url : null, useAt: null, endAt: null, useCutout: Boolean(item.isCutout),
+                    });
+                  }
+                  setStatus(`Added "${item.name}" to active segment`);
+                } catch {
+                  /* ignore */
+                }
+              }}
               onWheel={(e) => {
                 if (e.ctrlKey || e.metaKey) {
                   e.preventDefault();
