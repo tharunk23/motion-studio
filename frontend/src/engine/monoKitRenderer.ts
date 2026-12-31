@@ -12,6 +12,7 @@ function easeVal(t: number, mode: MonoKitConfig["timing"]["easing"]): number {
   const x = Math.max(0, Math.min(1, t));
   switch (mode) {
     case "easeInOut":
+    case "easeInOutCubic":
       return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     case "easeOutExpo":
       return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
@@ -28,6 +29,88 @@ function easeVal(t: number, mode: MonoKitConfig["timing"]["easing"]): number {
 export interface MonoKitCaches {
   processed: Map<string, HTMLCanvasElement>;
   scratch?: HTMLCanvasElement;
+  texTile?: HTMLCanvasElement;
+}
+
+function getPaperTexTile(caches: MonoKitCaches): HTMLCanvasElement {
+  if (caches.texTile) return caches.texTile;
+  const sz = 160;
+  const c = document.createElement("canvas");
+  c.width = sz; c.height = sz;
+  const ctx = c.getContext("2d")!;
+  const id = ctx.createImageData(sz, sz);
+  const d = id.data;
+  let s = 8191;
+  for (let i = 0; i < d.length; i += 4) {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    const v = 160 + ((s >>> 25) & 79);
+    d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+  }
+  ctx.putImageData(id, 0, 0);
+  caches.texTile = c;
+  return c;
+}
+
+function wrapTextLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (cur && ctx.measureText(test).width > maxW) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function resolveCameraAtTime(
+  cfg: MonoKitConfig,
+  t: number
+): { cx: number; cy: number; zoom: number } {
+  const cam = cfg.camera;
+  if (!cam?.followPath || !cam.keyframes?.length) return { cx: 0.5, cy: 0.5, zoom: 1.0 };
+
+  const resolveFocus = (focus: string): [number, number] => {
+    if (focus === "center") return [0.5, 0.5];
+    const m = /^stop(\d+)$/.exec(focus);
+    if (m) {
+      const idx = Number(m[1]);
+      const dot = cfg.elements.find((e) => e.kind === "dot" && e.stopIndex === idx);
+      if (dot) return [dot.layout.x, dot.layout.y];
+    }
+    return [0.5, 0.5];
+  };
+
+  const kfs = [...cam.keyframes].sort((a, b) => a.t - b.t);
+  if (t <= kfs[0].t) {
+    const [fx, fy] = resolveFocus(kfs[0].focus);
+    return { cx: fx, cy: fy, zoom: kfs[0].zoom || cam.closeupZoom || 1.0 };
+  }
+  const last = kfs[kfs.length - 1];
+  if (t >= last.t) {
+    const [fx, fy] = resolveFocus(last.focus);
+    return { cx: fx, cy: fy, zoom: last.zoom || cam.overviewZoom || 1.0 };
+  }
+  for (let i = 0; i < kfs.length - 1; i++) {
+    const k0 = kfs[i], k1 = kfs[i + 1];
+    if (t >= k0.t && t <= k1.t) {
+      const p = easeVal((t - k0.t) / Math.max(0.01, k1.t - k0.t), cam.easing || cfg.timing.easing);
+      const [x0, y0] = resolveFocus(k0.focus);
+      const [x1, y1] = resolveFocus(k1.focus);
+      return {
+        cx: x0 + (x1 - x0) * p,
+        cy: y0 + (y1 - y0) * p,
+        zoom: k0.zoom + (k1.zoom - k0.zoom) * p,
+      };
+    }
+  }
+  return { cx: 0.5, cy: 0.5, zoom: 1.0 };
 }
 
 export function createMonoKitCaches(): MonoKitCaches {
@@ -170,8 +253,8 @@ export function getMonoKitHitBoxes(W: number, H: number, cfg: MonoKitConfig): Mo
       const sc = el.layout.scale || 1;
       let w = el.layout.w * sc * W;
       let h = el.layout.h * sc * H;
-      if (el.kind === "icon") {
-        const sz = minSide * el.layout.w * sc;
+      if (el.kind === "icon" || el.kind === "dot") {
+        const sz = Math.max(24, minSide * Math.min(el.layout.w, el.layout.h) * sc * (el.kind === "dot" ? 0.62 : 1));
         w = sz; h = sz;
       } else if (el.kind === "text") {
         w = Math.min(W * 0.88, Math.max(el.layout.w * W, minSide * 0.42) * sc);
@@ -392,6 +475,192 @@ function drawElement(
     return;
   }
 
+  if (el.kind === "path" && el.path) {
+    const pp = el.path;
+    const pts = (pp.points || []).map(([px, py]) => [px * W, py * H] as [number, number]);
+    if (pts.length < 2 || effExitAlpha <= 0.004) return;
+    const lw = Math.max(1.5, pp.strokeWidth * W);
+    const col = resolveKitColor(cfg.colors, pp.colorKey);
+    const segTiming = pp.segments || [];
+    const buildCurve = (x0: number, y0: number, x1: number, y1: number, frac: number) => {
+      const bend = Math.max(0.05, Math.min(1, pp.cornerRadius));
+      const mx = (x0 + x1) * 0.5;
+      const cx1 = x0 + (mx - x0) * (1 - bend * 0.25);
+      const cx2 = x1 - (x1 - mx) * (1 - bend * 0.25);
+      const steps = 28;
+      const endStep = Math.max(1, Math.round(steps * Math.max(0, Math.min(1, frac))));
+      ctx.beginPath();
+      for (let s = 0; s <= endStep; s++) {
+        const u = s / steps;
+        const omt = 1 - u;
+        const bx = omt * omt * omt * x0 + 3 * omt * omt * u * cx1 + 3 * omt * u * u * cx2 + u * u * u * x1;
+        const by = omt * omt * omt * y0 + 3 * omt * omt * u * y0 + 3 * omt * u * u * y1 + u * u * u * y1;
+        if (s === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+    };
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, (pp.opacity / 100) * (inExitGroup ? 1 : effExitAlpha)));
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (pp.shadowOpacity && pp.shadowOpacity > 0) {
+      ctx.shadowColor = `rgba(0,0,0,${Math.min(0.6, pp.shadowOpacity / 100).toFixed(3)})`;
+      ctx.shadowBlur = (pp.shadowBlur || 0.01) * W;
+      ctx.shadowOffsetX = (pp.shadowOffsetX || 0) * W;
+      ctx.shadowOffsetY = (pp.shadowOffsetY || 0) * H;
+    }
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const segCfg = segTiming.find((s) => s.from === i + 1 && s.to === i + 2);
+      let frac = 1;
+      if (pp.drawOn && segCfg) {
+        frac = easeVal((t - segCfg.start) / Math.max(0.05, segCfg.dur), easing);
+      } else if (pp.drawOn) {
+        frac = easeVal((t - Math.max(0, a.delay + i * 0.45)) / Math.max(0.05, a.dur), easing);
+      }
+      if (frac > 0.01) buildCurve(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], frac);
+    }
+    ctx.restore();
+    return;
+  }
+
+  if (el.kind === "dot" && el.dot) {
+    const dp = el.dot;
+    if (t < a.delay || effExitAlpha <= 0.004) return;
+    const rawP = Math.max(0, Math.min(1, (t - Math.max(0, a.delay)) / Math.max(0.05, a.dur)));
+    let pop = easeVal(rawP, easing);
+    if (a.overshoot && a.overshoot > 1 && rawP < 1) {
+      pop = rawP < 0.72
+        ? (rawP / 0.72) * a.overshoot
+        : a.overshoot + (1 - a.overshoot) * ((rawP - 0.72) / 0.28);
+    }
+    const r = Math.max(10, (Math.min(el.layout.w * W, el.layout.h * H) * 0.28) * (el.layout.scale || 1));
+    const col = resolveKitColor(cfg.colors, dp.colorKey);
+    const style = dp.style || "solid";
+    ctx.save();
+    ctx.translate(el.layout.x * W, el.layout.y * H);
+    ctx.scale(Math.max(0.01, pop), Math.max(0.01, pop));
+    ctx.globalAlpha = Math.max(0, Math.min(1, (dp.opacity / 100) * Math.min(1, rawP * 2.2) * (inExitGroup ? 1 : effExitAlpha)));
+    if (dp.shadowOpacity && dp.shadowOpacity > 0) {
+      ctx.shadowColor = `rgba(0,0,0,${Math.min(0.65, dp.shadowOpacity / 100).toFixed(3)})`;
+      ctx.shadowBlur = (dp.shadowBlur || 0.025) * minSide;
+      ctx.shadowOffsetX = (dp.shadowOffsetX || 0) * W;
+      ctx.shadowOffsetY = (dp.shadowOffsetY || 0) * H;
+    }
+
+    if (style === "glow") {
+      const g = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.9);
+      g.addColorStop(0, col);
+      g.addColorStop(0.55, col);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.save(); ctx.shadowBlur = 0; ctx.globalAlpha *= 0.45; ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2); ctx.fill();
+    } else if (style === "ring") {
+      ctx.fillStyle = cfg.colors.bg;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = Math.max(4, r * 0.34);
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (style === "diamond") {
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = col;
+      ctx.fillRect(-r * 0.78, -r * 0.78, r * 1.56, r * 1.56);
+      ctx.rotate(-Math.PI / 4);
+    } else {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    const txt = dp.label?.trim() || (style === "numbered" && el.stopIndex ? String(el.stopIndex) : "");
+    if (txt) {
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = style === "ring" ? col : cfg.colors.bg;
+      ctx.font = `800 ${(r * 0.92).toFixed(1)}px "Montserrat", "Inter", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(txt.slice(0, 3), 0, 1);
+    }
+    ctx.restore();
+    return;
+  }
+
+  if (el.kind === "text" && el.text && a.reveal === "word") {
+    const tx = el.text;
+    const l1 = (tx.line1 || "").trim();
+    const l2 = (tx.line2 || "").trim();
+    if (!l1 && !l2) return;
+    const sc = el.layout.scale || 1;
+    const boxW = Math.max(120, el.layout.w * W * sc);
+    const mainPx = Math.max(14, (cfg.aspectKey === "9:16" ? H * 0.022 : H * 0.030) * sc * tx.line1Size);
+    const subPx = Math.max(11, mainPx * tx.line2Size);
+    const col = resolveKitColor(cfg.colors, tx.colorKey, tx.colorOverride);
+    const lsCtx = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
+    const startX = tx.align === "center" ? el.layout.x * W - boxW / 2 : el.layout.x * W;
+    const startOp = (a.wordStartOpacity ?? 30) / 100;
+    const stag = Math.max(0.02, a.stagger || 0.08);
+
+    ctx.save();
+    ctx.font = `${tx.line1Weight} ${mainPx.toFixed(1)}px "${tx.fontFamily || "Inter"}", sans-serif`;
+    if ("letterSpacing" in lsCtx) lsCtx.letterSpacing = `${tx.letterSpacing.toFixed(3)}em`;
+    const mainLines = wrapTextLines(ctx, l1, boxW);
+    const mainStep = mainPx * 1.18;
+
+    ctx.font = `${tx.line2Weight} ${subPx.toFixed(1)}px "${tx.fontFamily || "Inter"}", sans-serif`;
+    const subLines = l2 ? wrapTextLines(ctx, l2, boxW) : [];
+    const subStep = subPx * 1.32;
+    const gapPx = mainPx * Math.max(0.2, tx.lineGap);
+    const totalH = mainLines.length * mainStep + (subLines.length ? gapPx + subLines.length * subStep : 0);
+    let curY = el.layout.y * H - totalH / 2 + mainStep * 0.5;
+
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.font = `${tx.line1Weight} ${mainPx.toFixed(1)}px "${tx.fontFamily || "Inter"}", sans-serif`;
+    let wordIdx = 0;
+    mainLines.forEach((ln) => {
+      let wx = startX;
+      const lineWords = ln.split(" ");
+      lineWords.forEach((w) => {
+        const wP = easeVal((t - (a.delay + wordIdx * stag)) / Math.max(0.05, a.dur), easing);
+        wordIdx += 1;
+        const finalA = Math.max(0, Math.min(1, (tx.opacity / 100) * (tx.line1Opacity / 100) * (startOp + (1 - startOp) * wP) * (inExitGroup ? 1 : effExitAlpha)));
+        if (t >= a.delay - 0.05 && finalA > 0.004) {
+          const wBlur = (1 - wP) * Math.max(0, a.fromBlur) * unitScale + effExitBlur;
+          ctx.save();
+          ctx.globalAlpha = finalA;
+          if (wBlur > 0.25) ctx.filter = `blur(${wBlur.toFixed(1)}px)`;
+          ctx.fillStyle = col;
+          ctx.fillText(w, wx, curY + (1 - wP) * (a.fromOffsetY || 0.02) * H);
+          ctx.restore();
+        }
+        wx += ctx.measureText(w + " ").width;
+      });
+      curY += mainStep;
+    });
+
+    if (subLines.length) {
+      curY += gapPx;
+      const subP = easeVal((t - (a.delay + (a.subDelay ?? 0.5))) / Math.max(0.05, a.subDur ?? 0.7), easing);
+      if (subP > 0.005) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, (tx.opacity / 100) * (tx.line2Opacity / 100) * subP * (inExitGroup ? 1 : effExitAlpha)));
+        const sBlur = (1 - subP) * Math.max(0, a.fromBlur * 0.6) * unitScale + effExitBlur;
+        if (sBlur > 0.25) ctx.filter = `blur(${sBlur.toFixed(1)}px)`;
+        ctx.fillStyle = col;
+        ctx.font = `${tx.line2Weight} ${subPx.toFixed(1)}px "${tx.fontFamily || "Inter"}", sans-serif`;
+        subLines.forEach((ln) => {
+          ctx.fillText(ln, startX, curY + (1 - subP) * 10 * unitScale);
+          curY += subStep;
+        });
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+    return;
+  }
+
   if (el.kind === "text" && el.text) {
     const tx = el.text;
     const l1 = (tx.line1 || "").trim();
@@ -502,13 +771,21 @@ export function renderMonoKitFrame(
   caches: MonoKitCaches
 ) {
   const tl = computeMonoKitTimeline(cfg);
-  const t = cfg.timing.loop ? rawTimeSec % tl.total : Math.max(0, Math.min(tl.total, rawTimeSec));
+  const clampedRaw = cfg.timing.loop ? rawTimeSec % tl.total : Math.max(0, Math.min(tl.total, rawTimeSec));
+  // Auto-scale internal animation timeline whenever manualDuration differs from natural camera/stop length
+  const camNaturalEnd = cfg.camera?.keyframes?.length
+    ? Math.max(...cfg.camera.keyframes.map((k) => k.t)) + Math.max(0.2, cfg.timing.holdDur) + (cfg.timing.exit.on ? cfg.timing.exit.dur : 0)
+    : tl.total;
+  const timeScale = cfg.camera?.keyframes?.length && tl.total > 0.2 ? camNaturalEnd / tl.total : 1;
+  const t = clampedRaw * timeScale;
+  const effTotal = camNaturalEnd;
+  const effExitStart = cfg.timing.exit.on ? Math.max(0.1, effTotal - Math.max(0.05, cfg.timing.exit.dur)) : effTotal;
   const minSide = Math.min(W, H);
   const unitScale = minSide / 1080;
 
   const ex = cfg.timing.exit;
-  const pExit = ex.on && t > tl.exitStart
-    ? easeVal((t - tl.exitStart) / Math.max(0.05, tl.total - tl.exitStart), cfg.timing.easing)
+  const pExit = ex.on && t > effExitStart
+    ? easeVal((t - effExitStart) / Math.max(0.05, effTotal - effExitStart), cfg.timing.easing)
     : 0;
   const exitAlpha = ex.mode === "blurOut" ? Math.max(0, 1 - pExit * 0.94) : Math.max(0, 1 - pExit);
   const exitBlur = pExit * Math.max(0, ex.blur) * unitScale;
@@ -559,6 +836,19 @@ export function renderMonoKitFrame(
     ctx.restore();
   }
 
+  // --- 1A.5. OPTIONAL PAPER / GRAIN TEXTURE ---
+  if (cfg.background.textureOn && (cfg.background.textureOpacity ?? 0) > 0) {
+    const pat = ctx.createPattern(getPaperTexTile(caches), "repeat");
+    if (pat) {
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.globalAlpha = Math.max(0, Math.min(0.45, ((cfg.background.textureOpacity || 0) / 100) * 0.65));
+      ctx.fillStyle = pat;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+  }
+
   // --- 1B. OPTIONAL BG-IMG SLOT ---
   const bgImg = images.get(cfg.background.bgImgUrl);
   if (cfg.background.bgImgOn && bgImg && getDim(bgImg)[0] > 0 && cfg.background.bgImgOpacity > 0) {
@@ -591,6 +881,16 @@ export function renderMonoKitFrame(
   const sorted = [...cfg.elements].sort((a, b) => a.zIndex - b.zIndex);
   const exitGroup = sorted.filter((el) => !el.ignoreExit && (el.kind !== "icon" || ex.affectsIcons));
   const staticGroup = sorted.filter((el) => el.ignoreExit || (el.kind === "icon" && !ex.affectsIcons));
+
+  // Optional follow-path camera transform (e.g. Path Stops)
+  const camState = resolveCameraAtTime(cfg, t);
+  const hasCam = Boolean(cfg.camera?.followPath && cfg.camera.keyframes?.length);
+  if (hasCam) {
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.scale(camState.zoom, camState.zoom);
+    ctx.translate(-camState.cx * W, -camState.cy * H);
+  }
 
   // --- 2. FOREGROUND EXIT GROUP ---
   if (pExit > 0.001 && ex.mode === "glitchFade") {
@@ -674,5 +974,26 @@ export function renderMonoKitFrame(
 
   // --- 3. ELEMENTS EXEMPT FROM EXIT (e.g. rotating corner icons) ---
   staticGroup.forEach((el) => drawElement(ctx, W, H, cfg, el, t, unitScale, minSide, images, caches, 1, 0, false));
+  if (hasCam) ctx.restore();
+
+  // --- 4. OPTIONAL OPENING / CLOSING MASK BARS ---
+  if (cfg.maskBars?.on && cfg.maskBars.startHeight > 0) {
+    const m = cfg.maskBars;
+    let frac = 0;
+    if (m.mode === "open") {
+      const p = easeVal(t / Math.max(0.05, m.dur), cfg.timing.easing);
+      frac = m.startHeight * (1 - p);
+    } else {
+      const pClose = t > effExitStart ? easeVal((t - effExitStart) / Math.max(0.05, m.dur), cfg.timing.easing) : 0;
+      const pOpen = easeVal(t / Math.max(0.05, m.dur), cfg.timing.easing);
+      frac = Math.max(m.startHeight * (1 - pOpen), m.startHeight * pClose);
+    }
+    if (frac > 0.001) {
+      const barH = Math.round(H * frac);
+      ctx.fillStyle = cfg.colors.text;
+      ctx.fillRect(0, 0, W, barH);
+      ctx.fillRect(0, H - barH, W, barH);
+    }
+  }
   ctx.restore();
 }

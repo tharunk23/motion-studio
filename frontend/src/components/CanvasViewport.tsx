@@ -1,5 +1,25 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { computeArrowGeometry } from "../engine/arrows";
+import { cameraTransformForLayer, evaluateCameraAtTime } from "../engine/camera";
+import { drawCaptionOverlay } from "../engine/captions";
+import { applyCvTrackerToCanvas } from "../engine/cvTracker";
+import { applyDatamoshToCanvas } from "../engine/datamosh";
+import { applyFlashBurnToCanvas } from "../engine/flashBurn";
+import { applyThermalReceiptToCanvas } from "../engine/thermalReceipt";
+import { applyCyanCrtToCanvas } from "../engine/cyanCrt";
+import { applyOneBitDitherToCanvas, type OneBitPattern } from "../engine/oneBitDither";
+import { applyMagentaPhosphorToCanvas } from "../engine/magentaPhosphor";
+import {
+  applyCinemaOverrides,
+  applyMonoKitOverrides,
+  applyNewsOverrides,
+  applyNewsReportOverrides,
+  applyPosterOverrides,
+  applyPrismOverrides,
+  applyScarletOverrides,
+} from "../engine/premiumElementOverrides";
+import { buildMaskCssClipPath } from "../engine/masks";
+import { evaluateEffectStackStyle } from "../engine/presets";
 import {
   buildMediaFilterCss,
   evaluateTransition,
@@ -144,8 +164,11 @@ export const CanvasViewport: React.FC = () => {
   const {
     project, currentTime, isPlaying, activeSegmentId, selectedLayerIds, selectedPosterEl, selectedNewsEl, selectedCinemaEl, selectedScarletEl, selectedPrismEl, selectedNewsReportEl, selectedMonoKitElId,
     selectLayer, selectPosterEl, selectNewsEl, selectCinemaEl, selectScarletEl, selectPrismEl, selectNewsReportEl, selectMonoKitEl, updateLayer, updatePosterConfig, updateNewsConfig, updateCinemaConfig, updateScarletConfig, updatePrismConfig, updateNewsReportConfig, updateMonoKitConfig,
-    addImageLayerFromAsset, addVideoLayer, setStatus,
+    addImageLayerFromAsset, addVideoLayer, toggleCameraView, updateSegmentCamera, moveKeyframe, setStatus,
   } = useProjectStore();
+  const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  const [activeLayerDragId, setActiveLayerDragId] = useState<string | null>(null);
+  const [snapGuide, setSnapGuide] = useState<{ x?: boolean; y?: boolean }>({});
   const posterCanvasRef = useRef<HTMLCanvasElement>(null);
   const posterImgsRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const posterCachesRef = useRef(createPosterCaches());
@@ -165,6 +188,14 @@ export const CanvasViewport: React.FC = () => {
   const nrImgsRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const nrCachesRef = useRef(createNewsReportCaches());
   const monoKitCanvasRef = useRef<HTMLCanvasElement>(null);
+  const captionCanvasRef = useRef<HTMLCanvasElement>(null);
+  const datamoshCanvasRef = useRef<HTMLCanvasElement>(null);
+  const cvCanvasRef = useRef<HTMLCanvasElement>(null);
+  const flashBurnCanvasRef = useRef<HTMLCanvasElement>(null);
+  const receiptCanvasRef = useRef<HTMLCanvasElement>(null);
+  const cyanCrtCanvasRef = useRef<HTMLCanvasElement>(null);
+  const oneBitCanvasRef = useRef<HTMLCanvasElement>(null);
+  const magentaCanvasRef = useRef<HTMLCanvasElement>(null);
   const monoKitImgsRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const monoKitCachesRef = useRef(createMonoKitCaches());
   const [posterImgTick, setPosterImgTick] = useState(0);
@@ -344,6 +375,382 @@ export const CanvasViewport: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [posterUrlsKey]);
 
+  // Live pixel-accurate Vision Tracker (CV) overlay
+  const activeCvFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "cvTracker" && e.intensity > 2) || null;
+  const activeCvIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "cvTracker");
+  const activeCvOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "cvTracker");
+  const cvActive = Boolean(activeCvFx || activeCvIn || activeCvOut);
+
+  useEffect(() => {
+    const outCvs = cvCanvasRef.current;
+    if (!outCvs || !cvActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const tInStr = activeCvIn ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur)) : 0;
+    const tOutStr = activeCvOut ? Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur)) : 0;
+    const strength = Math.max(activeCvFx ? activeCvFx.intensity / 100 : 0, tInStr, tOutStr);
+    const seed = activeCvIn || activeCvOut ? Math.floor(currentTime * 4) + 19 : 91 + Math.floor(segDur * 10);
+    applyCvTrackerToCanvas(octx, stageW, stageH, {
+      intensity: strength,
+      accent: (activeCvFx?.params?.accent as "red" | "orange") || "red",
+      seed,
+    });
+  }, [cvActive, activeCvFx, activeCvIn, activeCvOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
+
+  // Live pixel-accurate direct on-camera Flash Burn overlay (pure-white silhouette + soft bloom + shadow drift)
+  const activeBurnFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "flashBurn" && e.intensity > 2) || null;
+  const activeBurnIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "flashBurn");
+  const activeBurnOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "flashBurn");
+  const flashBurnActive = Boolean(activeBurnFx || activeBurnIn || activeBurnOut);
+
+  useEffect(() => {
+    const outCvs = flashBurnCanvasRef.current;
+    if (!outCvs || !flashBurnActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const tInStr = activeBurnIn ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur)) : 0;
+    const tOutStr = activeBurnOut ? Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur)) : 0;
+    const strength = Math.max(activeBurnFx ? activeBurnFx.intensity / 100 : 0, tInStr, tOutStr);
+    const seed = activeBurnIn || activeBurnOut ? Math.floor(currentTime * 5) + 29 : 131 + Math.floor(segDur * 10);
+    applyFlashBurnToCanvas(octx, stageW, stageH, {
+      intensity: strength,
+      shadowCast: (activeBurnFx?.params?.shadowCast as "teal" | "green" | "magenta") || "teal",
+      seed,
+    });
+  }, [flashBurnActive, activeBurnFx, activeBurnIn, activeBurnOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
+
+  // Live pixel-accurate Thermal Till Receipt overlay (binary dots only, zero colour, edge-to-edge paper)
+  const activeRcptFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "thermalReceipt" && e.intensity > 2) || null;
+  const activeRcptIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "thermalReceipt");
+  const activeRcptOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "thermalReceipt");
+  const receiptActive = Boolean(activeRcptFx || activeRcptIn || activeRcptOut);
+
+  useEffect(() => {
+    const outCvs = receiptCanvasRef.current;
+    if (!outCvs || !receiptActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const tInStr = activeRcptIn ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur)) : 0;
+    const tOutStr = activeRcptOut ? Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur)) : 0;
+    const strength = Math.max(activeRcptFx ? activeRcptFx.intensity / 100 : 0, tInStr, tOutStr);
+    const rawPitch = Number(activeRcptFx?.params?.dotPitch);
+    const dotPitch: 3 | 4 | 5 = rawPitch === 3 || rawPitch === 5 ? rawPitch : 4;
+    const subjectMode = (activeRcptFx?.params?.subjectMode as "auto" | "cutout" | "block") || "auto";
+    applyThermalReceiptToCanvas(octx, stageW, stageH, {
+      intensity: strength,
+      dotPitch,
+      subjectMode,
+      seed: 193 + Math.floor(segDur * 10),
+    });
+  }, [receiptActive, activeRcptFx, activeRcptIn, activeRcptOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
+
+  // Live pixel-accurate electric-cyan CRT monitor line redraw (pure black background + bending dot-chain lines)
+  const activeCrtFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "cyanCrt" && e.intensity > 2) || null;
+  const activeCrtIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "cyanCrt");
+  const activeCrtOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "cyanCrt");
+  const cyanCrtActive = Boolean(activeCrtFx || activeCrtIn || activeCrtOut);
+
+  useEffect(() => {
+    const outCvs = cyanCrtCanvasRef.current;
+    if (!outCvs || !cyanCrtActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const tInStr = activeCrtIn ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur)) : 0;
+    const tOutStr = activeCrtOut ? Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur)) : 0;
+    const strength = Math.max(activeCrtFx ? activeCrtFx.intensity / 100 : 0, tInStr, tOutStr);
+    const rawPitch = Number(activeCrtFx?.params?.linePitch);
+    const linePitch: 3 | 4 | 5 | 6 =
+      rawPitch === 3 || rawPitch === 5 || rawPitch === 6 ? rawPitch : 4;
+    const seed = activeCrtIn || activeCrtOut ? Math.floor(currentTime * 5) + 41 : 257 + Math.floor(segDur * 10);
+    applyCyanCrtToCanvas(octx, stageW, stageH, { intensity: strength, linePitch, seed });
+  }, [cyanCrtActive, activeCrtFx, activeCrtIn, activeCrtOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
+
+  // Live pixel-accurate 1-Bit ordered dither overlay (pure #000000 & #FFFFFF pixels only, zero grey)
+  const activeObFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "oneBitDither" && e.intensity > 2) || null;
+  const activeObIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "oneBitDither");
+  const activeObOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "oneBitDither");
+  const oneBitActive = Boolean(activeObFx || activeObIn || activeObOut);
+
+  useEffect(() => {
+    const outCvs = oneBitCanvasRef.current;
+    if (!outCvs || !oneBitActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const reveal = activeObFx
+      ? 1
+      : activeObIn
+      ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur))
+      : Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur));
+    const rawCell = Number(activeObFx?.params?.cellSize);
+    const cellSize: 2 | 3 | 4 = rawCell === 2 || rawCell === 4 ? rawCell : 3;
+    const pattern = (activeObFx?.params?.pattern as OneBitPattern) || "bayer4";
+    applyOneBitDitherToCanvas(octx, stageW, stageH, {
+      intensity: activeObFx ? activeObFx.intensity / 100 : 1,
+      cellSize,
+      pattern,
+      reveal,
+    });
+  }, [oneBitActive, activeObFx, activeObIn, activeObOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
+
+  // Live pixel-accurate single-channel Magenta Phosphor dot-matrix overlay (pure black + hot magenta dots)
+  const activeMagFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "magentaPhosphor" && e.intensity > 2) || null;
+  const activeMagIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "magentaPhosphor");
+  const activeMagOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "magentaPhosphor");
+  const magentaActive = Boolean(activeMagFx || activeMagIn || activeMagOut);
+
+  useEffect(() => {
+    const outCvs = magentaCanvasRef.current;
+    if (!outCvs || !magentaActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const tInStr = activeMagIn ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur)) : 0;
+    const tOutStr = activeMagOut ? Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur)) : 0;
+    const strength = Math.max(activeMagFx ? activeMagFx.intensity / 100 : 0, tInStr, tOutStr);
+    const rawPitch = Number(activeMagFx?.params?.dotPitch);
+    const dotPitch: 2 | 3 | 4 = rawPitch === 2 || rawPitch === 4 ? rawPitch : 3;
+    const seed = activeMagIn || activeMagOut ? Math.floor(currentTime * 6) + 47 : 311 + Math.floor(segDur * 10);
+    applyMagentaPhosphorToCanvas(octx, stageW, stageH, { intensity: strength, dotPitch, seed });
+  }, [magentaActive, activeMagFx, activeMagIn, activeMagOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
+
   // Draw live Legacy Movie Poster canvas frame (respects previewQual Full / 1/2)
   useEffect(() => {
     if (!pCfg || !activeSeg || !posterCanvasRef.current) return;
@@ -359,11 +766,12 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapPosterTime(rawSec, segDur, pCfg);
+    const effCfg = applyPosterOverrides(pCfg, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderLegacyPosterFrame(ctx, rw, rh, pCfg, localSec, posterImgsRef.current, posterCachesRef.current);
+      renderLegacyPosterFrame(ctx, rw, rh, effCfg, localSec, posterImgsRef.current, posterCachesRef.current);
     });
-    renderLegacyPosterFrame(ctx, rw, rh, pCfg, localSec, posterImgsRef.current, posterCachesRef.current);
-  }, [pCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderLegacyPosterFrame(ctx, rw, rh, effCfg, localSec, posterImgsRef.current, posterCachesRef.current);
+  }, [pCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
 
   const startPosterDrag = (e: React.PointerEvent, box: PosterHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !pCfg) return;
@@ -503,11 +911,12 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapNewsTime(rawSec, segDur, nCfg);
+    const effCfg = applyNewsOverrides(nCfg, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderNewsExplainerFrame(ctx, rw, rh, nCfg, localSec, newsImgsRef.current, newsCachesRef.current);
+      renderNewsExplainerFrame(ctx, rw, rh, effCfg, localSec, newsImgsRef.current, newsCachesRef.current);
     });
-    renderNewsExplainerFrame(ctx, rw, rh, nCfg, localSec, newsImgsRef.current, newsCachesRef.current);
-  }, [nCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderNewsExplainerFrame(ctx, rw, rh, effCfg, localSec, newsImgsRef.current, newsCachesRef.current);
+  }, [nCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
 
   const startNewsDrag = (e: React.PointerEvent, box: NewsHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !nCfg) return;
@@ -588,11 +997,12 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapCinemaTime(rawSec, segDur, cCfg);
+    const effCfg = applyCinemaOverrides(cCfg, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderCinemaKeyArtFrame(ctx, rw, rh, cCfg, localSec, cinemaImgsRef.current, cinemaCachesRef.current);
+      renderCinemaKeyArtFrame(ctx, rw, rh, effCfg, localSec, cinemaImgsRef.current, cinemaCachesRef.current);
     });
-    renderCinemaKeyArtFrame(ctx, rw, rh, cCfg, localSec, cinemaImgsRef.current, cinemaCachesRef.current);
-  }, [cCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderCinemaKeyArtFrame(ctx, rw, rh, effCfg, localSec, cinemaImgsRef.current, cinemaCachesRef.current);
+  }, [cCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
 
   const startCinemaDrag = (e: React.PointerEvent, box: CinemaHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !cCfg) return;
@@ -695,11 +1105,93 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapMonoKitTime(rawSec, segDur, mkCfg);
+    const effCfg = applyMonoKitOverrides(mkCfg, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderMonoKitFrame(ctx, rw, rh, mkCfg, localSec, monoKitImgsRef.current, monoKitCachesRef.current);
+      renderMonoKitFrame(ctx, rw, rh, effCfg, localSec, monoKitImgsRef.current, monoKitCachesRef.current);
     });
-    renderMonoKitFrame(ctx, rw, rh, mkCfg, localSec, monoKitImgsRef.current, monoKitCachesRef.current);
-  }, [mkCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderMonoKitFrame(ctx, rw, rh, effCfg, localSec, monoKitImgsRef.current, monoKitCachesRef.current);
+  }, [mkCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
+
+  // Draw live dynamic captions overlay (exact parity with MP4 export)
+  useEffect(() => {
+    const cvs = captionCanvasRef.current;
+    if (!cvs) return;
+    if (cvs.width !== stageW || cvs.height !== stageH) {
+      cvs.width = stageW;
+      cvs.height = stageH;
+    }
+    const ctx = cvs.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, stageW, stageH);
+    if (project.captions?.enabled) {
+      drawCaptionOverlay(ctx, project, currentTime, stageW, stageH);
+    }
+  }, [project, currentTime, stageW, stageH]);
+
+  // Live pixel-accurate Datamosh overlay (captures active stage canvas/image/video & runs real macroblock cloning)
+  const activeMoshFx = activeSeg?.effects?.find((e) => e.enabled && e.type === "datamosh" && e.intensity > 2) || null;
+  const activeMoshIn = Boolean(inTransitionActive && activeSeg?.transitionIn?.type === "datamosh");
+  const activeMoshOut = Boolean(outTransitionActive && activeSeg?.transitionOut?.type === "datamosh");
+  const datamoshActive = Boolean(activeMoshFx || activeMoshIn || activeMoshOut);
+
+  useEffect(() => {
+    const outCvs = datamoshCanvasRef.current;
+    if (!outCvs || !datamoshActive || !activeSeg) return;
+    if (outCvs.width !== stageW || outCvs.height !== stageH) {
+      outCvs.width = stageW;
+      outCvs.height = stageH;
+    }
+    const octx = outCvs.getContext("2d");
+    if (!octx) return;
+    octx.clearRect(0, 0, stageW, stageH);
+
+    // Draw background gradient + active premium canvas OR standard visible image/video layers into offscreen buffer
+    const bgGrad = octx.createRadialGradient(stageW * 0.5, stageH * 0.48, stageW * 0.05, stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.72);
+    bgGrad.addColorStop(0, project.palette.bgCenter);
+    bgGrad.addColorStop(1, project.palette.bgEdge);
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, stageW, stageH);
+
+    const srcCanvas =
+      posterCanvasRef.current ||
+      newsCanvasRef.current ||
+      cinemaCanvasRef.current ||
+      scarletCanvasRef.current ||
+      prismCanvasRef.current ||
+      nrCanvasRef.current ||
+      monoKitCanvasRef.current;
+
+    if (srcCanvas) {
+      try { octx.drawImage(srcCanvas, 0, 0, stageW, stageH); } catch { /* ignore */ }
+    } else if (wrapRef.current) {
+      const stageEl = wrapRef.current.querySelector(".stage-frame");
+      if (stageEl) {
+        const sr = stageEl.getBoundingClientRect();
+        stageEl.querySelectorAll("img, video").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          try {
+            octx.drawImage(el as HTMLImageElement | HTMLVideoElement, r.left - sr.left, r.top - sr.top, r.width, r.height);
+          } catch { /* ignore */ }
+        });
+      }
+    }
+
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const inDur = activeSeg.transitionIn?.duration || 0.45;
+    const outDur = activeSeg.transitionOut?.duration || 0.45;
+    const tInStr = activeMoshIn ? Math.max(0, 1 - (currentTime - activeSeg.start) / Math.max(0.05, inDur)) : 0;
+    const tOutStr = activeMoshOut ? Math.max(0, 1 - (activeSeg.end - currentTime) / Math.max(0.05, outDur)) : 0;
+    const strength = Math.max(activeMoshFx ? activeMoshFx.intensity / 100 : 0, tInStr, tOutStr);
+    const bs = Math.max(8, Math.min(16, Math.round((stageW / 600) * 10)));
+    const seed = activeMoshIn || activeMoshOut ? Math.floor(currentTime * 6) + 7 : 42 + Math.floor(segDur * 10);
+    applyDatamoshToCanvas(octx, stageW, stageH, {
+      intensity: strength,
+      blockSize: bs,
+      direction: (activeMoshFx?.params?.direction as "right" | "left" | "both") || "right",
+      seed,
+    });
+  }, [datamoshActive, activeMoshFx, activeMoshIn, activeMoshOut, activeSeg, currentTime, stageW, stageH, project.palette, posterImgTick]);
 
   const startMonoKitDrag = (e: React.PointerEvent, box: MonoKitHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !mkCfg) return;
@@ -729,6 +1221,13 @@ export const CanvasViewport: React.FC = () => {
         if (Math.abs(ny - 0.5) < 0.012) ny = 0.5;
         target.layout.x = nx;
         target.layout.y = ny;
+        // Keep path point pinned directly to dragged dot
+        if (target.kind === "dot" && target.stopIndex) {
+          const pathEl = cfg.elements.find((p) => p.kind === "path" && p.path);
+          if (pathEl?.path && pathEl.path.points[target.stopIndex - 1]) {
+            pathEl.path.points[target.stopIndex - 1] = [nx, ny];
+          }
+        }
         setPosterDragBadge(`${Math.round(nx * 100)}%, ${Math.round(ny * 100)}%`);
       } else if (md.mode === "resizeW" && (md.kind === "image" || md.kind === "shape")) {
         const nw = Number(Math.max(0.1, Math.min(0.96, md.origW + (dx * 2) / Math.max(1, stageW * md.origScale))).toFixed(3));
@@ -775,11 +1274,12 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapScarletTime(rawSec, segDur, sCfg);
+    const effCfg = applyScarletOverrides(sCfg, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderScarletLetterboxFrame(ctx, rw, rh, sCfg, localSec, scarletImgsRef.current, scarletCachesRef.current);
+      renderScarletLetterboxFrame(ctx, rw, rh, effCfg, localSec, scarletImgsRef.current, scarletCachesRef.current);
     });
-    renderScarletLetterboxFrame(ctx, rw, rh, sCfg, localSec, scarletImgsRef.current, scarletCachesRef.current);
-  }, [sCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderScarletLetterboxFrame(ctx, rw, rh, effCfg, localSec, scarletImgsRef.current, scarletCachesRef.current);
+  }, [sCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
 
   const startScarletDrag = (e: React.PointerEvent, box: ScarletHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !sCfg) return;
@@ -861,11 +1361,12 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapPrismTime(rawSec, segDur, pCfgCol);
+    const effCfg = applyPrismOverrides(pCfgCol, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderPrismColumnsFrame(ctx, rw, rh, pCfgCol, localSec, prismImgsRef.current, prismCachesRef.current);
+      renderPrismColumnsFrame(ctx, rw, rh, effCfg, localSec, prismImgsRef.current, prismCachesRef.current);
     });
-    renderPrismColumnsFrame(ctx, rw, rh, pCfgCol, localSec, prismImgsRef.current, prismCachesRef.current);
-  }, [pCfgCol, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderPrismColumnsFrame(ctx, rw, rh, effCfg, localSec, prismImgsRef.current, prismCachesRef.current);
+  }, [pCfgCol, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
 
   const startPrismDrag = (e: React.PointerEvent, box: PrismHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !pCfgCol) return;
@@ -943,11 +1444,12 @@ export const CanvasViewport: React.FC = () => {
     const rawSec = Math.max(0, currentTime - activeSeg.start);
     const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
     const localSec = remapNewsReportTime(rawSec, segDur, nrCfg);
+    const effCfg = applyNewsReportOverrides(nrCfg, activeSeg, localT, segDur);
     document.fonts.ready.then(() => {
-      renderNewsReportFrame(ctx, rw, rh, nrCfg, localSec, nrImgsRef.current, nrCachesRef.current);
+      renderNewsReportFrame(ctx, rw, rh, effCfg, localSec, nrImgsRef.current, nrCachesRef.current);
     });
-    renderNewsReportFrame(ctx, rw, rh, nrCfg, localSec, nrImgsRef.current, nrCachesRef.current);
-  }, [nrCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual]);
+    renderNewsReportFrame(ctx, rw, rh, effCfg, localSec, nrImgsRef.current, nrCachesRef.current);
+  }, [nrCfg, activeSeg, stageW, stageH, currentTime, posterImgTick, previewQual, localT]);
 
   const startNrDrag = (e: React.PointerEvent, box: NewsReportHitRect, mode: "move" | "resize" | "resizeW" | "resizeH") => {
     if (!activeSeg || !nrCfg) return;
@@ -1014,21 +1516,42 @@ export const CanvasViewport: React.FC = () => {
     if (ds.mode === "move") {
       const dnx = dx / metrics.unitW;
       const dny = dy / metrics.unitH;
+      let nextX = ds.orig.x + dnx;
+      let nextY = ds.orig.y + dny;
+      const snapX = Math.abs(nextX - 0.5) < 0.014;
+      const snapY = Math.abs(nextY - 0.5) < 0.014;
+      if (snapX) nextX = 0.5;
+      if (snapY) nextY = 0.5;
+      setSnapGuide({ x: snapX, y: snapY });
+      const rx = Number(nextX.toFixed(4));
+      const ry = Number(nextY.toFixed(4));
+      const autoKf = useProjectStore.getState().autoKeyframe;
+      const hasAnyKf = Boolean(ds.origKf.x?.length || ds.origKf.y?.length || Object.values(ds.origKf).some((a) => a?.length));
+
       updateLayer(ds.segId, ds.layerId, (l) => {
         const nextKf = { ...l.keyframes };
+        if (autoKf && hasAnyKf && !e.shiftKey) {
+          // True Alight Motion style: dragging at playhead records/updates keyframe RIGHT HERE!
+          const upsert = (list: typeof nextKf.x, val: number) => {
+            const arr = [...(list || [])];
+            const idx = arr.findIndex((k) => Math.abs(k.t - localT) < 0.03);
+            if (idx >= 0) arr[idx] = { ...arr[idx], value: val };
+            else arr.push({ t: Number(localT.toFixed(3)), value: val, easing: "easeInOut" });
+            return arr.sort((a, b) => a.t - b.t);
+          };
+          nextKf.x = upsert(ds.origKf.x, rx);
+          nextKf.y = upsert(ds.origKf.y, ry);
+          return { ...l, keyframes: nextKf };
+        }
         if (ds.origKf.x?.length) {
-          nextKf.x = ds.origKf.x.map((k) => ({ ...k, value: Number((k.value + dnx).toFixed(4)) }));
+          nextKf.x = ds.origKf.x.map((k) => ({ ...k, value: Number((k.value + (rx - ds.orig.x)).toFixed(4)) }));
         }
         if (ds.origKf.y?.length) {
-          nextKf.y = ds.origKf.y.map((k) => ({ ...k, value: Number((k.value + dny).toFixed(4)) }));
+          nextKf.y = ds.origKf.y.map((k) => ({ ...k, value: Number((k.value + (ry - ds.orig.y)).toFixed(4)) }));
         }
         return {
           ...l,
-          transform: {
-            ...l.transform,
-            x: Number((ds.orig.x + dnx).toFixed(4)),
-            y: Number((ds.orig.y + dny).toFixed(4)),
-          },
+          transform: { ...l.transform, x: rx, y: ry },
           keyframes: nextKf,
         };
       });
@@ -1135,6 +1658,8 @@ export const CanvasViewport: React.FC = () => {
   );
 
   const endDrag = () => {
+    setActiveLayerDragId(null);
+    setSnapGuide({});
     if (posterDragRef.current) {
       const pd = posterDragRef.current;
       posterDragRef.current = null;
@@ -1239,10 +1764,55 @@ export const CanvasViewport: React.FC = () => {
     parentOriginPx?: { x: number; y: number }
   ): React.ReactNode => {
     if (!segForRender) return null;
-    const ev = evaluateLayerAtTime(layer, segLocalT);
-    if (!ev.active) return null;
+    const ev = evaluateLayerAtTime(layer, segLocalT, segForRender.layers);
     const isSelected = allowSelect && selectedLayerIds.includes(layer.id);
+    if (!ev.active) {
+      // Keep drag locked & show a faint dashed outline when a selected layer is hidden!
+      if (isSelected && !layer.visible) {
+        const mappedHid = mapLayerPosPx(layer, ev.transform, metrics, Boolean(parentOriginPx));
+        return (
+          <div
+            key={layer.id}
+            title={`${layer.name} (hidden — drag stays locked)`}
+            onPointerDown={(e) => {
+              setActiveLayerDragId(layer.id);
+              startDrag(e, "move", layer, ev.transform);
+            }}
+            style={{
+              position: "absolute",
+              left: parentOriginPx ? parentOriginPx.x + mappedHid.x : mappedHid.x,
+              top: parentOriginPx ? parentOriginPx.y + mappedHid.y : mappedHid.y,
+              width: 96,
+              height: 44,
+              transform: "translate(-50%, -50%)",
+              border: "1.5px dashed rgba(255,225,0,0.45)",
+              borderRadius: 4,
+              zIndex: layer.zIndex,
+              cursor: "move",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 9,
+              color: "rgba(255,225,0,0.7)",
+              background: "rgba(0,0,0,0.12)",
+            }}
+          >
+            {layer.name}
+          </div>
+        );
+      }
+      return null;
+    }
     const short = metrics.unitW;
+    const camState = evaluateCameraAtTime(segForRender.camera, segLocalT, currentTime);
+    const camFx = project.cameraView && segForRender.camera?.enabled
+      ? cameraTransformForLayer(camState, layer.depth || 0, Boolean(layer.lockToScreen))
+      : { transform: "", blurPx: 0 };
+    const maskCss = buildMaskCssClipPath(layer.masks, segLocalT);
+    const fxStack = evaluateEffectStackStyle(layer.effects, segLocalT, currentTime);
+    const stealGuard: React.CSSProperties = activeLayerDragId && activeLayerDragId !== layer.id
+      ? { pointerEvents: "none" }
+      : {};
 
     if (layer.type === "arrow" && layer.arrow) {
       const geom = computeArrowGeometry(layer.arrow, segForRender.layers, segLocalT, stageW, stageH);
@@ -1348,18 +1918,76 @@ export const CanvasViewport: React.FC = () => {
       position: "absolute",
       left: posX,
       top: posY,
-      transform: `translate(-50%, -50%) rotate(${ev.transform.rotation}deg) scale(${ev.transform.scaleX}, ${ev.transform.scaleY})`,
+      transform: [
+        camFx.transform,
+        `translate(-50%, -50%) rotate(${ev.transform.rotation}deg) scale(${ev.transform.scaleX}, ${ev.transform.scaleY})`,
+        fxStack.extraTransform,
+      ].filter(Boolean).join(" "),
       opacity: ev.transform.opacity,
       zIndex: layer.zIndex,
-      filter: [shadowFilter, blurFilter].filter(Boolean).join(" ") || undefined,
+      mixBlendMode: (layer.blendMode && layer.blendMode !== "normal" ? layer.blendMode : undefined) as React.CSSProperties["mixBlendMode"],
+      filter: [
+        shadowFilter,
+        blurFilter,
+        camFx.blurPx > 0.2 ? `blur(${camFx.blurPx.toFixed(1)}px)` : "",
+        layer.motionBlur ? `blur(${(layer.motionBlur * 0.08).toFixed(1)}px)` : "",
+        fxStack.cssFilter,
+      ].filter(Boolean).join(" ") || undefined,
+      WebkitMaskImage: maskCss.maskImage,
+      maskImage: maskCss.maskImage,
+      WebkitMaskSize: maskCss.maskImage ? "100% 100%" : undefined,
+      maskSize: maskCss.maskImage ? "100% 100%" : undefined,
       cursor: layer.locked ? "default" : "move",
+      pointerEvents: allowSelect ? "auto" : "none",
+      ...stealGuard,
     };
 
     if (layer.type === "shape" && layer.shape) {
       const sz = computeShapeSizePx(layer, ev.transform.rotation, metrics);
       return (
-        <div key={layer.id} style={baseStyle} onPointerDown={(e) => startDrag(e, "move", layer, ev.transform)}>
+        <div
+          key={layer.id}
+          style={baseStyle}
+          onPointerDown={(e) => {
+            setActiveLayerDragId(layer.id);
+            startDrag(e, "move", layer, ev.transform);
+          }}
+        >
           {renderShapeSvg(layer, sz.w, sz.h)}
+          {isSelected && renderSelectionHandles(layer, ev.transform, -3)}
+        </div>
+      );
+    }
+
+    if (layer.type === "image" && layer.image && !layer.image.url) {
+      const slotLbl = layer.slotRole || (layer.name.toLowerCase().includes("bg") ? "b_img" : layer.name.toLowerCase().includes("sub") ? "s_img" : "m_img");
+      const sz = computeImageSizePx(layer, metrics);
+      return (
+        <div
+          key={layer.id}
+          style={{
+            ...baseStyle,
+            width: Math.max(88, sz.w),
+            height: Math.max(88, sz.h),
+            border: "1.5px dashed rgba(148,163,184,0.65)",
+            borderRadius: 8,
+            background: "rgba(15,23,42,0.28)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 4,
+            color: "#cbd5e1",
+            fontSize: 11,
+            fontWeight: 700,
+          }}
+          onPointerDown={(e) => {
+            setActiveLayerDragId(layer.id);
+            startDrag(e, "move", layer, ev.transform);
+          }}
+        >
+          <span style={{ fontSize: 18, opacity: 0.7 }}>⊞</span>
+          <code>{slotLbl}</code>
           {isSelected && renderSelectionHandles(layer, ev.transform, -3)}
         </div>
       );
@@ -1562,8 +2190,77 @@ export const CanvasViewport: React.FC = () => {
       className="viewport-wrap"
       ref={wrapRef}
       style={{ overflow: stageZoom === "fit" ? "hidden" : "auto" }}
-      onPointerDown={() => { selectLayer(null); selectPosterEl(null); selectNewsEl(null); selectCinemaEl(null); selectScarletEl(null); selectPrismEl(null); selectNewsReportEl(null); selectMonoKitEl(null); }}
+      onPointerDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x0 = e.clientX - rect.left;
+        const y0 = e.clientY - rect.top;
+        setMarquee({ x0, y0, x1: x0, y1: y0 });
+        selectLayer(null); selectPosterEl(null); selectNewsEl(null); selectCinemaEl(null); selectScarletEl(null); selectPrismEl(null); selectNewsReportEl(null); selectMonoKitEl(null);
+      }}
+      onPointerMove={(e) => {
+        if (!marquee) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        setMarquee((m) => (m ? { ...m, x1: e.clientX - rect.left, y1: e.clientY - rect.top } : null));
+      }}
+      onPointerUp={() => {
+        setActiveLayerDragId(null);
+        if (!marquee || !activeSeg) { setMarquee(null); return; }
+        const minX = Math.min(marquee.x0, marquee.x1);
+        const maxX = Math.max(marquee.x0, marquee.x1);
+        const minY = Math.min(marquee.y0, marquee.y1);
+        const maxY = Math.max(marquee.y0, marquee.y1);
+        if (maxX - minX > 12 && maxY - minY > 12 && wrapRef.current) {
+          const wrapRect = wrapRef.current.getBoundingClientRect();
+          const stageEl = wrapRef.current.querySelector(".stage-frame") as HTMLElement | null;
+          if (stageEl) {
+            const sr = stageEl.getBoundingClientRect();
+            const hits: string[] = [];
+            for (const l of activeSeg.layers) {
+              if (l.locked) continue;
+              const ev = evaluateLayerAtTime(l, localT, activeSeg.layers);
+              const px = (sr.left - wrapRect.left) + ev.transform.x * sr.width;
+              const py = (sr.top - wrapRect.top) + ev.transform.y * sr.height;
+              if (px >= minX && px <= maxX && py >= minY && py <= maxY) hits.push(l.id);
+            }
+            if (hits.length) {
+              selectLayer(hits[0], false);
+              hits.slice(1).forEach((hid) => selectLayer(hid, true));
+            }
+          }
+        }
+        setMarquee(null);
+      }}
     >
+      {marquee && Math.abs(marquee.x1 - marquee.x0) > 4 && (
+        <div
+          style={{
+            position: "absolute",
+            left: Math.min(marquee.x0, marquee.x1),
+            top: Math.min(marquee.y0, marquee.y1),
+            width: Math.abs(marquee.x1 - marquee.x0),
+            height: Math.abs(marquee.y1 - marquee.y0),
+            border: "1.5px solid #38bdf8",
+            background: "rgba(56,189,248,0.14)",
+            pointerEvents: "none",
+            zIndex: 1200,
+          }}
+        />
+      )}
+      {activeSeg?.camera?.enabled && (
+        <button
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={toggleCameraView}
+          style={{
+            position: "absolute", top: 10, right: 14, zIndex: 1100,
+            fontSize: 10.5, padding: "4px 10px",
+            borderColor: project.cameraView ? "#38bdf8" : "var(--border)",
+            color: project.cameraView ? "#7dd3fc" : "var(--text-1)",
+          }}
+        >
+          {project.cameraView ? "Camera View" : "Edit View"}
+        </button>
+      )}
       <div
         className="stage-frame"
         style={{
@@ -1601,10 +2298,38 @@ export const CanvasViewport: React.FC = () => {
               .map((layer) => renderLayerNode(layer, nextSeg, 0, false))}
           </div>
         )}
-        <div style={{
-          position: "absolute", inset: 0,
-          ...(activeTrans ? transitionToCss(activeTrans, unitScale) : {}),
-        }}>
+        {(() => {
+          const transCss = activeTrans ? transitionToCss(activeTrans, unitScale) : {};
+          const sceneFx = evaluateEffectStackStyle(activeSeg?.effects, localT, currentTime);
+          const sceneMask = buildMaskCssClipPath(activeSeg?.masks, localT);
+          const hasPremiumStage = Boolean(pCfg || nCfg || cCfg || sCfg || pCfgCol || nrCfg || mkCfg);
+          const sceneCam = project.cameraView && activeSeg?.camera?.enabled && hasPremiumStage
+            ? cameraTransformForLayer(evaluateCameraAtTime(activeSeg.camera, localT, currentTime), 0, false)
+            : { transform: "", blurPx: 0 };
+          const hasGrain = Boolean(activeSeg?.effects?.some((e) => e.enabled && e.type === "grain" && e.intensity > 1));
+          const mergedFilter = [
+            transCss.filter,
+            sceneFx.cssFilter,
+            sceneCam.blurPx > 0.2 ? `blur(${sceneCam.blurPx.toFixed(1)}px)` : "",
+          ].filter(Boolean).join(" ") || undefined;
+          const mergedTransform = [
+            transCss.transform,
+            sceneCam.transform,
+            sceneFx.extraTransform,
+          ].filter(Boolean).join(" ") || undefined;
+
+          return (
+            <>
+              <div style={{
+                position: "absolute", inset: 0,
+                ...transCss,
+                filter: mergedFilter,
+                transform: mergedTransform,
+                WebkitMaskImage: sceneMask.maskImage,
+                maskImage: sceneMask.maskImage,
+                WebkitMaskSize: sceneMask.maskImage ? "100% 100%" : undefined,
+                maskSize: sceneMask.maskImage ? "100% 100%" : undefined,
+              }}>
           {pCfg && activeSeg ? (
             <>
               <canvas
@@ -2144,13 +2869,118 @@ export const CanvasViewport: React.FC = () => {
                 );
               })}
             </>
-          ) : (
-            activeSeg &&
-            [...activeSeg.layers]
-              .sort((a, b) => a.zIndex - b.zIndex)
-              .map((layer) => renderLayerNode(layer, activeSeg, localT, true))
+          ) : null}
+          {/* ALWAYS render added standard layers (images, videos, text, shapes, arrows, groups) on BOTH standard AND premium templates!
+              Skip only a premium template's own internal full-screen locked backdrop shape (zIndex 0, >=95% W/H) so it never covers the premium canvas. */}
+          {activeSeg && activeSeg.layers.length > 0 && (
+            <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: hasPremiumStage ? 30 : undefined }}>
+              {[...activeSeg.layers]
+                .filter((layer) => {
+                  if (!hasPremiumStage) return true;
+                  if (layer.type === "shape" && layer.locked && layer.zIndex === 0 && (layer.shape?.width ?? 0) >= 0.95 && (layer.shape?.height ?? 0) >= 0.95) {
+                    return false;
+                  }
+                  return true;
+                })
+                .sort((a, b) => a.zIndex - b.zIndex)
+                .map((layer) => renderLayerNode(layer, activeSeg, localT, true))}
+            </div>
           )}
-        </div>
+              </div>
+              {sceneFx.overlay && (
+                <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 980, ...sceneFx.overlay }} />
+              )}
+              {hasGrain && (
+                <div
+                  style={{
+                    position: "absolute", inset: 0, pointerEvents: "none", zIndex: 981,
+                    opacity: Math.min(0.45, ((activeSeg?.effects?.find((e) => e.enabled && e.type === "grain")?.intensity || 40) / 100) * 0.45),
+                    backgroundImage: "repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,0.22) 0, rgba(0,0,0,0.22) 1px, transparent 2px)",
+                    backgroundSize: "4px 4px",
+                    mixBlendMode: "overlay",
+                  }}
+                />
+              )}
+              {datamoshActive && (
+                <canvas
+                  ref={datamoshCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 981, imageRendering: "pixelated",
+                  }}
+                />
+              )}
+              {cvActive && (
+                <canvas
+                  ref={cvCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 982,
+                  }}
+                />
+              )}
+              {flashBurnActive && (
+                <canvas
+                  ref={flashBurnCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 983,
+                  }}
+                />
+              )}
+              {receiptActive && (
+                <canvas
+                  ref={receiptCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 984,
+                  }}
+                />
+              )}
+              {cyanCrtActive && (
+                <canvas
+                  ref={cyanCrtCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 985,
+                  }}
+                />
+              )}
+              {oneBitActive && (
+                <canvas
+                  ref={oneBitCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 986, imageRendering: "pixelated",
+                  }}
+                />
+              )}
+              {magentaActive && (
+                <canvas
+                  ref={magentaCanvasRef}
+                  width={stageW}
+                  height={stageH}
+                  style={{
+                    position: "absolute", inset: 0, width: "100%", height: "100%",
+                    pointerEvents: "none", zIndex: 987,
+                  }}
+                />
+              )}
+            </>
+          );
+        })()}
         {activeTrans?.overlayColor && (activeTrans.overlayAlpha || 0) > 0.005 && (
           <div style={{
             position: "absolute", inset: 0, pointerEvents: "none",
@@ -2159,12 +2989,160 @@ export const CanvasViewport: React.FC = () => {
             zIndex: 999,
           }} />
         )}
-        {/* Safe Area (5%) guide overlay */}
+        {/* On-canvas Motion Path for selected layer (>=2 x/y keyframes) */}
+        {activeSeg && selectedLayerIds.length === 1 && (() => {
+          const sel = activeSeg.layers.find((l) => l.id === selectedLayerIds[0]);
+          if (!sel) return null;
+          const xKfs = sel.keyframes?.x || [];
+          const yKfs = sel.keyframes?.y || [];
+          if (xKfs.length < 2 && yKfs.length < 2) return null;
+          const ts = Array.from(new Set([...xKfs.map((k) => k.t), ...yKfs.map((k) => k.t)])).sort((a, b) => a - b);
+          const pts = ts.map((kt) => {
+            const ev = evaluateLayerAtTime(sel, kt, activeSeg.layers);
+            return { t: kt, x: ev.transform.x * stageW, y: ev.transform.y * stageH };
+          });
+          const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+          return (
+            <svg width={stageW} height={stageH} style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 982 }}>
+              <path d={d} fill="none" stroke="#38bdf8" strokeWidth={2} strokeDasharray="5 4" />
+              {pts.map((p) => (
+                <circle
+                  key={`mp_${p.t}`}
+                  cx={p.x}
+                  cy={p.y}
+                  r={5.5}
+                  fill="#ffe100"
+                  stroke="#0c0d10"
+                  strokeWidth={1.5}
+                  style={{ pointerEvents: "auto", cursor: "grab" }}
+                  onPointerDown={(e) => {
+                    e.stopPropagation();
+                    const sx = e.clientX;
+                    const sy = e.clientY;
+                    const origX = p.x / stageW;
+                    const origY = p.y / stageH;
+                    const onMove = (ev: PointerEvent) => {
+                      const nx = Number(Math.max(0.02, Math.min(0.98, origX + (ev.clientX - sx) / stageW)).toFixed(4));
+                      const ny = Number(Math.max(0.02, Math.min(0.98, origY + (ev.clientY - sy) / stageH)).toFixed(4));
+                      moveKeyframe(activeSeg.id, sel.id, "x", p.t, p.t, false);
+                      updateLayer(activeSeg.id, sel.id, (l) => {
+                        const nk = { ...l.keyframes };
+                        if (nk.x) nk.x = nk.x.map((k) => (Math.abs(k.t - p.t) < 0.02 ? { ...k, value: nx } : k));
+                        if (nk.y) nk.y = nk.y.map((k) => (Math.abs(k.t - p.t) < 0.02 ? { ...k, value: ny } : k));
+                        return { ...l, keyframes: nk };
+                      }, false);
+                    };
+                    const onUp = () => {
+                      window.removeEventListener("pointermove", onMove);
+                      window.removeEventListener("pointerup", onUp);
+                    };
+                    window.addEventListener("pointermove", onMove);
+                    window.addEventListener("pointerup", onUp);
+                  }}
+                />
+              ))}
+            </svg>
+          );
+        })()}
+        {/* Draggable Camera Frame in Edit View */}
+        {activeSeg?.camera?.enabled && !project.cameraView && (() => {
+          const cam = evaluateCameraAtTime(activeSeg.camera, localT, currentTime);
+          const cw = stageW / Math.max(0.3, cam.zoom);
+          const ch = stageH / Math.max(0.3, cam.zoom);
+          return (
+            <div
+              title="Camera Frame — drag to pan camera"
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                const sx = e.clientX;
+                const sy = e.clientY;
+                const ox = cam.x;
+                const oy = cam.y;
+                const onMove = (ev: PointerEvent) => {
+                  updateSegmentCamera(activeSeg.id, {
+                    x: Number(Math.max(0.1, Math.min(0.9, ox + (ev.clientX - sx) / stageW)).toFixed(3)),
+                    y: Number(Math.max(0.1, Math.min(0.9, oy + (ev.clientY - sy) / stageH)).toFixed(3)),
+                  }, false);
+                };
+                const onUp = () => {
+                  window.removeEventListener("pointermove", onMove);
+                  window.removeEventListener("pointerup", onUp);
+                };
+                window.addEventListener("pointermove", onMove);
+                window.addEventListener("pointerup", onUp);
+              }}
+              style={{
+                position: "absolute",
+                left: cam.x * stageW,
+                top: cam.y * stageH,
+                width: cw,
+                height: ch,
+                transform: `translate(-50%, -50%) rotate(${cam.rotation}deg)`,
+                border: "2px dashed rgba(56,189,248,0.85)",
+                boxShadow: "0 0 0 1px rgba(0,0,0,0.5)",
+                cursor: "move",
+                zIndex: 983,
+              }}
+            >
+              <span style={{ position: "absolute", top: 4, left: 6, fontSize: 9, background: "#0ea5e9", color: "#fff", padding: "1px 5px", borderRadius: 3, fontWeight: 700, pointerEvents: "none" }}>
+                CAM {cam.zoom.toFixed(2)}×
+              </span>
+            </div>
+          );
+        })()}
+        {/* Live Dynamic Captions Preview (matches MP4 export) */}
+        {project.captions?.enabled && (
+          <canvas
+            ref={captionCanvasRef}
+            width={stageW}
+            height={stageH}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              pointerEvents: "none",
+              zIndex: 985,
+            }}
+          />
+        )}
+        {/* Live Center Snap Guides */}
+        {(snapGuide.x || snapGuide.y) && (
+          <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 995 }}>
+            {snapGuide.x && <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1.5, background: "#38bdf8", boxShadow: "0 0 6px #38bdf8" }} />}
+            {snapGuide.y && <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: 1.5, background: "#38bdf8", boxShadow: "0 0 6px #38bdf8" }} />}
+          </div>
+        )}
+        {/* Safe Area guide overlay (exact Instagram Reels dead zones on 9:16: 90px L, 150px R, 360px B) */}
         {showSafeArea && (
-          <div style={{
-            position: "absolute", inset: "5%", pointerEvents: "none",
-            border: "1px dashed rgba(255,225,0,0.65)", zIndex: 990,
-          }} />
+          project.aspect.height > project.aspect.width ? (
+            <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 990 }}>
+              {/* Bottom IG buttons / caption dead zone (360 / 1920 = 18.75%) */}
+              <div style={{
+                position: "absolute", left: 0, right: 0, bottom: 0, height: "18.75%",
+                background: "rgba(239,68,68,0.16)", borderTop: "1.5px dashed rgba(248,113,113,0.9)",
+                display: "flex", alignItems: "flex-start", justifyContent: "center", paddingTop: 4,
+                fontSize: 9, fontWeight: 700, color: "#fca5a5", letterSpacing: 1,
+              }}>
+                IG BOTTOM UI (360px)
+              </div>
+              {/* Right IG icons column (150 / 1080 = 13.89%) */}
+              <div style={{
+                position: "absolute", right: 0, top: "12%", bottom: "18.75%", width: "13.89%",
+                background: "rgba(239,68,68,0.11)", borderLeft: "1.5px dashed rgba(248,113,113,0.8)",
+              }} />
+              {/* Left margin (90 / 1080 = 8.33%) */}
+              <div style={{
+                position: "absolute", left: 0, top: 0, bottom: "18.75%", width: "8.33%",
+                borderRight: "1px dashed rgba(255,225,0,0.55)",
+              }} />
+            </div>
+          ) : (
+            <div style={{
+              position: "absolute", inset: "5%", pointerEvents: "none",
+              border: "1px dashed rgba(255,225,0,0.65)", zIndex: 990,
+            }} />
+          )
         )}
         {/* Rule of Thirds + Center Crosshair */}
         {showGrid && (

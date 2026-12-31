@@ -4,6 +4,7 @@ import {
   MONO_KIT_FONTS,
   MONO_KIT_THEME_PRESETS,
   applyMonoKitPreset,
+  applyPathStopLayout,
   collectMonoKitUrls,
   computeMonoKitTimeline,
 } from "../engine/monoKitDefaults";
@@ -11,7 +12,7 @@ import { createMonoKitCaches, renderMonoKitFrame } from "../engine/monoKitRender
 import { getMonoKitPhaseWindow, getScaledPhasePercents } from "../engine/premiumTiming";
 import { api } from "../services/api";
 import { useProjectStore } from "../store/projectStore";
-import type { MonoKitAspectKey, MonoKitConfig, MonoKitElement } from "../types/scene";
+import type { MonoKitAspectKey, MonoKitConfig, MonoKitDotStyle, MonoKitElement } from "../types/scene";
 import { CollapsibleSection } from "./CollapsibleSection";
 
 interface Props {
@@ -51,10 +52,13 @@ export const MonoKitInspector: React.FC<Props> = ({ segId, config, libImages, on
 
   const imageEls = config.elements.filter((e) => e.kind === "image" && e.image);
   const iconEls = config.elements.filter((e) => e.kind === "icon" && e.image);
-  const textEls = config.elements.filter((e) => e.kind === "text" && e.text);
+  const textEls = config.elements.filter((e) => e.kind === "text" && e.text && (!e.stopIndex || e.visible));
   const bulletEls = config.elements.filter((e) => e.kind === "bullets" && e.bullets);
   const ribbonEls = config.elements.filter((e) => e.kind === "ribbon" && e.ribbon);
   const shapeEls = config.elements.filter((e) => e.kind === "shape" && e.shape);
+  const pathEl = config.elements.find((e) => e.kind === "path" && e.path);
+  const dotEls = config.elements.filter((e) => e.kind === "dot" && e.dot);
+  const hasPathStops = Boolean(config.stops || pathEl || dotEls.length > 0);
   const selectedEl = selectedMonoKitElId ? config.elements.find((e) => e.id === selectedMonoKitElId) : null;
 
   const handleUpload = async (file: File, targetId: string) => {
@@ -351,6 +355,139 @@ export const MonoKitInspector: React.FC<Props> = ({ segId, config, libImages, on
           </CollapsibleSection>
         )}
 
+        {hasPathStops && (
+          <CollapsibleSection title="Path Stops, Dots & Camera" defaultOpen={true}>
+            {config.stops && (
+              <div className="field">
+                <span>Stops ({config.stops.count} / 8)</span>
+                <div style={{ display: "grid", gridTemplateColumns: "36px 1fr 36px", gap: 6, alignItems: "center" }}>
+                  <button
+                    disabled={config.stops.count <= 1}
+                    style={{ justifyContent: "center", padding: "4px 0", fontSize: 14, fontWeight: 800 }}
+                    title="Remove last stop"
+                    onClick={() => upd((c) => {
+                      const nextCnt = Math.max(1, (c.stops?.count || 4) - 1);
+                      const updated = applyPathStopLayout(c, nextCnt, pathEl?.path?.layoutMode || "horizontalSnake");
+                      return updated;
+                    }, true)}
+                  >
+                    −
+                  </button>
+                  <div style={{ textAlign: "center", fontSize: 11, fontWeight: 700, color: "var(--text-1)" }}>
+                    {config.stops.count} {config.stops.count === 1 ? "Stop" : "Stops"}
+                  </div>
+                  <button
+                    disabled={config.stops.count >= 8}
+                    style={{ justifyContent: "center", padding: "4px 0", fontSize: 14, fontWeight: 800 }}
+                    title="Add a new stop with text"
+                    onClick={() => upd((c) => {
+                      const nextCnt = Math.min(8, (c.stops?.count || 4) + 1);
+                      const updated = applyPathStopLayout(c, nextCnt, pathEl?.path?.layoutMode || "horizontalSnake");
+                      return updated;
+                    }, true)}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            )}
+            <div className="field-row" style={{ alignItems: "center" }}>
+              <div className="field">
+                <span>Duration ({config.timing.manualDuration > 0 ? `${config.timing.manualDuration.toFixed(1)}s` : `Auto ${tl.total.toFixed(1)}s`})</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={24}
+                  step={0.5}
+                  value={config.timing.manualDuration || 0}
+                  onChange={(e) => upd((c) => { c.timing.manualDuration = Number(e.target.value); return c; })}
+                />
+              </div>
+              <button style={{ padding: "4px 7px", fontSize: 10, alignSelf: "end" }} onClick={() => setSegmentDuration(segId, tl.total, true)}>
+                Sync {tl.total.toFixed(1)}s
+              </button>
+            </div>
+            {pathEl?.path && (
+              <div className="field">
+                <span>Dot Layout</span>
+                <select
+                  value={pathEl.path.layoutMode || "horizontalSnake"}
+                  onChange={(e) => upd((c) => applyPathStopLayout(c, c.stops?.count || 4, e.target.value), true)}
+                >
+                  <option value="horizontalSnake">Horizontal Snake (16:9)</option>
+                  <option value="verticalSnake">Vertical Snake (9:16)</option>
+                  <option value="horizontalLine">Straight Horizontal Row</option>
+                  <option value="verticalLine">Straight Vertical Column</option>
+                  <option value="arc">Arch / Curve</option>
+                  <option value="zigzag">Bold Zigzag</option>
+                </select>
+              </div>
+            )}
+            {dotEls.length > 0 && (
+              <>
+                <div className="field-row">
+                  <div className="field">
+                    <span>Dot Style</span>
+                    <select
+                      value={dotEls[0].dot!.style || "solid"}
+                      onChange={(e) => upd((c) => {
+                        const st = e.target.value as MonoKitDotStyle;
+                        c.elements.forEach((el) => { if (el.kind === "dot" && el.dot) el.dot.style = st; });
+                        return c;
+                      }, true)}
+                    >
+                      <option value="solid">Solid Circle</option>
+                      <option value="ring">Hollow Ring</option>
+                      <option value="glow">Glow Halo</option>
+                      <option value="diamond">Diamond</option>
+                      <option value="numbered">Numbered (1–4)</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <span>Dot Color</span>
+                    <input type="color" value={config.colors.accent} onChange={(e) => upd((c) => { c.colors.accent = e.target.value; c.colors.iconTint = e.target.value; return c; })} />
+                  </div>
+                </div>
+                <div className="field-row">
+                  <div className="field"><span>Dot Size ({dotEls[0].layout.scale.toFixed(2)}×)</span><input type="range" min={0.4} max={2.0} step={0.04} value={dotEls[0].layout.scale} onChange={(e) => upd((c) => { const v = Number(e.target.value); c.elements.forEach((el) => { if (el.kind === "dot") el.layout.scale = v; }); return c; })} /></div>
+                  <div className="field"><span>Opacity ({dotEls[0].dot!.opacity}%)</span><input type="range" min={10} max={100} value={dotEls[0].dot!.opacity} onChange={(e) => upd((c) => { const v = Number(e.target.value); c.elements.forEach((el) => { if (el.kind === "dot" && el.dot) el.dot.opacity = v; }); return c; })} /></div>
+                </div>
+              </>
+            )}
+            {pathEl?.path && (
+              <div className="field-row">
+                <div className="field"><span>Line Thick ({(pathEl.path.strokeWidth * 1000).toFixed(1)})</span><input type="range" min={0.001} max={0.014} step={0.0005} value={pathEl.path.strokeWidth} onChange={(e) => upd((c) => { const p = c.elements.find((x) => x.kind === "path"); if (p?.path) p.path.strokeWidth = Number(e.target.value); return c; })} /></div>
+                <div className="field"><span>Curve ({pathEl.path.cornerRadius.toFixed(2)})</span><input type="range" min={0} max={1} step={0.05} value={pathEl.path.cornerRadius} onChange={(e) => upd((c) => { const p = c.elements.find((x) => x.kind === "path"); if (p?.path) p.path.cornerRadius = Number(e.target.value); return c; })} /></div>
+              </div>
+            )}
+            {config.camera && (
+              <>
+                <label className="chk"><input type="checkbox" checked={config.camera.followPath} onChange={(e) => upd((c) => { c.camera!.followPath = e.target.checked; return c; }, true)} /> Camera Follows Path</label>
+                <div className="field-row">
+                  <div className="field"><span>Close-Up ({config.camera.closeupZoom.toFixed(2)}×)</span><input type="range" min={1.0} max={2.4} step={0.05} value={config.camera.closeupZoom} onChange={(e) => upd((c) => {
+                    const v = Number(e.target.value);
+                    c.camera!.closeupZoom = v;
+                    c.camera!.keyframes.forEach((kf) => { if (kf.focus !== "center") kf.zoom = v; });
+                    return c;
+                  })} /></div>
+                  <div className="field"><span>Overview ({config.camera.overviewZoom.toFixed(2)}×)</span><input type="range" min={0.7} max={1.4} step={0.05} value={config.camera.overviewZoom} onChange={(e) => upd((c) => {
+                    const v = Number(e.target.value);
+                    c.camera!.overviewZoom = v;
+                    c.camera!.keyframes.forEach((kf) => { if (kf.focus === "center") kf.zoom = v; });
+                    return c;
+                  })} /></div>
+                </div>
+              </>
+            )}
+            {config.maskBars && (
+              <div className="field-row" style={{ alignItems: "center" }}>
+                <label className="chk"><input type="checkbox" checked={config.maskBars.on} onChange={(e) => upd((c) => { c.maskBars!.on = e.target.checked; return c; }, true)} /> Mask Bars</label>
+                <div className="field"><span>Height ({Math.round(config.maskBars.startHeight * 100)}%)</span><input type="range" min={0} max={0.28} step={0.01} value={config.maskBars.startHeight} onChange={(e) => upd((c) => { c.maskBars!.startHeight = Number(e.target.value); return c; })} /></div>
+              </div>
+            )}
+          </CollapsibleSection>
+        )}
+
         {imageEls.length > 0 && (
           <CollapsibleSection
             title={`Images (${imageEls.length})`}
@@ -378,10 +515,17 @@ export const MonoKitInspector: React.FC<Props> = ({ segId, config, libImages, on
               return (
                 <div key={el.id} style={{ display: "flex", flexDirection: "column", gap: 5, padding: 7, background: "var(--bg-0)", border: selectedMonoKitElId === el.id ? "1px solid var(--accent)" : "1px solid var(--border)", borderRadius: 6 }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text-1)" }}>{el.label}</span>
-                  <div className="field-row">
-                    <input type="text" placeholder="Line 1 (small)" value={tx.line1} onChange={(e) => updEl(el.id, (x) => { x.text!.line1 = e.target.value; })} />
-                    <input type="text" placeholder="Line 2 (bold)" value={tx.line2} onChange={(e) => updEl(el.id, (x) => { x.text!.line2 = e.target.value; })} />
-                  </div>
+                  {el.anim.reveal === "word" ? (
+                    <>
+                      <textarea rows={2} placeholder="Main text" value={tx.line1} onChange={(e) => updEl(el.id, (x) => { x.text!.line1 = e.target.value; })} />
+                      <textarea rows={2} placeholder="Sub text" value={tx.line2} onChange={(e) => updEl(el.id, (x) => { x.text!.line2 = e.target.value; })} />
+                    </>
+                  ) : (
+                    <div className="field-row">
+                      <input type="text" placeholder="Line 1 (small)" value={tx.line1} onChange={(e) => updEl(el.id, (x) => { x.text!.line1 = e.target.value; })} />
+                      <input type="text" placeholder="Line 2 (bold)" value={tx.line2} onChange={(e) => updEl(el.id, (x) => { x.text!.line2 = e.target.value; })} />
+                    </div>
+                  )}
                   <div className="field-row">
                     <div className="field"><span>Font</span><select value={tx.fontFamily} onChange={(e) => updEl(el.id, (x) => { x.text!.fontFamily = e.target.value; }, true)}>{MONO_KIT_FONTS.map((f) => <option key={f} value={f}>{f}</option>)}</select></div>
                     <div className="field"><span>Align</span><select value={tx.align} onChange={(e) => updEl(el.id, (x) => { x.text!.align = e.target.value as "left" | "center" | "right"; }, true)}><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div>
@@ -506,14 +650,14 @@ export const MonoKitInspector: React.FC<Props> = ({ segId, config, libImages, on
         <CollapsibleSection title={`Timing & Exit (${segDur.toFixed(2)}s${eff.isAdapted ? " auto-fit" : ""})`} defaultOpen={false}>
           <div className="field-row">
             <div className="field"><span>Hold ({config.timing.holdDur.toFixed(2)}s)</span><input type="range" min={0.2} max={8.0} step={0.05} value={config.timing.holdDur} onChange={(e) => upd((c) => { c.timing.holdDur = Number(e.target.value); return c; })} /></div>
-            <div className="field"><span>Easing</span><select value={config.timing.easing} onChange={(e) => upd((c) => { c.timing.easing = e.target.value as MonoKitConfig["timing"]["easing"]; return c; }, true)}><option value="easeOutCubic">Ease-Out Cubic</option><option value="easeInOut">Ease-In-Out</option><option value="easeOutExpo">Ease-Out Expo</option><option value="spring">Spring</option></select></div>
+            <div className="field"><span>Easing</span><select value={config.timing.easing === "easeInOutCubic" ? "easeInOut" : config.timing.easing} onChange={(e) => upd((c) => { c.timing.easing = e.target.value as MonoKitConfig["timing"]["easing"]; return c; }, true)}><option value="easeOutCubic">Ease-Out Cubic</option><option value="easeInOut">Ease-In-Out</option><option value="easeOutExpo">Ease-Out Expo</option><option value="spring">Spring</option></select></div>
           </div>
           <label className="chk"><input type="checkbox" checked={config.timing.exit.on} onChange={(e) => upd((c) => { c.timing.exit.on = e.target.checked; return c; }, true)} /> Exit Animation</label>
           {config.timing.exit.on && (
             <>
               <div className="field-row">
                 <div className="field"><span>Exit Mode</span>
-                  <select value={config.timing.exit.mode} onChange={(e) => upd((c) => { c.timing.exit.mode = e.target.value as MonoKitConfig["timing"]["exit"]["mode"]; return c; }, true)}>
+                  <select value={config.timing.exit.mode === "fadeOut" ? "fade" : config.timing.exit.mode} onChange={(e) => upd((c) => { c.timing.exit.mode = e.target.value as MonoKitConfig["timing"]["exit"]["mode"]; return c; }, true)}>
                     <option value="fade">Fade Off</option>
                     <option value="blurOut">Blur Out</option>
                     <option value="glitchFade">Glitch Fade</option>

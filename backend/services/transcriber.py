@@ -1,12 +1,36 @@
 import gc
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+import numpy as np
 from config import WHISPER_BEAM_SIZE, WHISPER_COMPUTE_TYPE, WHISPER_MODEL, WHISPER_THREADS
 
 _whisper_model = None
 _whisper_model_name = None
+
+
+def _decode_audio_ffmpeg(audio_path: Path, sample_rate: int = 16000) -> np.ndarray:
+    """
+    Decode any audio/video file to mono float32 PCM at 16kHz using FFmpeg.
+    Bypasses faster-whisper's PyAV call (av>=19 removed metadata_errors arg).
+    """
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("FFmpeg is required to decode audio.")
+    raw = subprocess.check_output(
+        [
+            "ffmpeg", "-v", "error",
+            "-i", str(audio_path),
+            "-vn", "-ac", "1", "-ar", str(sample_rate),
+            "-f", "f32le", "-",
+        ],
+        timeout=180,
+    )
+    if not raw:
+        raise RuntimeError("Decoded audio stream is empty.")
+    return np.frombuffer(raw[: len(raw) - (len(raw) % 4)], dtype=np.float32).copy()
 
 def unload_whisper() -> None:
     """Free Whisper RAM before launching rembg or FFmpeg export on 16GB laptops."""
@@ -35,8 +59,9 @@ def _get_whisper_model(model_size: Optional[str] = None):
 
 def transcribe_audio(audio_path: Path, model_size: Optional[str] = None) -> Dict:
     model = _get_whisper_model(model_size)
+    audio_pcm = _decode_audio_ffmpeg(audio_path, sample_rate=16000)
     segments_gen, info = model.transcribe(
-        str(audio_path),
+        audio_pcm,
         language="en",
         beam_size=WHISPER_BEAM_SIZE,
         word_timestamps=True,

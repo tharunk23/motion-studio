@@ -1,29 +1,41 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlignCenter, AlignEndHorizontal, AlignHorizontalJustifyCenter, AlignLeft,
-  AlignRight, AlignStartHorizontal, ArrowDown, ArrowRight, ArrowUp, Circle, ClipboardCopy, ClipboardPaste,
+  AlignRight, AlignStartHorizontal, ArrowDown, ArrowRight, ArrowUp, ChevronDown, ChevronRight, Circle, ClipboardCopy, ClipboardPaste,
   Copy, Eye, EyeOff, FileAudio, Film, FolderKanban, GripVertical, ImagePlus, Layers,
   Lock, Play, Plus, RefreshCw, Save, Scissors, Search, Sparkles, Square, Trash2, Triangle,
   Type, Unlock, Upload,
 } from "lucide-react";
 import { buildLocalDraftSegments } from "../engine/templateEngine";
+import { CAPTION_STYLE_OPTIONS } from "../engine/captions";
 import { api } from "../services/api";
 import { useProjectStore } from "../store/projectStore";
-import type { CinemaElementKey, Layer, LibraryVideoItem, NewsElementKey, NewsReportElementKey, PosterElementKey, PrismElementKey, ScarletElementKey, TemplateDef, TranscriptCue } from "../types/scene";
+import type { CaptionStyleKind, CinemaElementKey, Layer, LibraryAudioItem, LibraryVideoItem, NewsElementKey, NewsReportElementKey, PosterElementKey, PrismElementKey, ScarletElementKey, SfxItem, ShotListItem, StockSearchResult, StylePackInfo, TemplateDef, TranscriptCue, VideoCueAsset } from "../types/scene";
+import { LayerTabsPanel } from "./LayerTabsPanel";
 import { ReferenceModal } from "./ReferenceModal";
 import { TemplateThumbnail } from "./TemplateThumbnail";
 
+type LeftTab = "generate" | "media" | "templates" | "layers" | "style";
+type StyleSubTab = "filters" | "effects" | "transitions" | "masks" | "camera" | "essentials";
+
 export const LeftPanel: React.FC = () => {
-  const [tab, setTab] = useState<"generate" | "media" | "templates" | "layers">("generate");
+  const [tab, setTab] = useState<LeftTab>("generate");
+  const [styleSub, setStyleSub] = useState<StyleSubTab>("filters");
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+  const [renamingGroupId, setRenamingGroupId] = useState<string | null>(null);
+  const [renameGroupDraft, setRenameGroupDraft] = useState("");
   const {
-    project, templates, assets, fonts, activeSegmentId, selectedLayerIds, selectedPosterEl, selectedNewsEl, selectedCinemaEl, selectedScarletEl, selectedPrismEl, selectedNewsReportEl, selectedMonoKitElId, copiedStyle,
+    project, templates, assets, fonts, activeSegmentId, selectedLayerIds, selectedPremiumIds, selectedPosterEl, selectedNewsEl, selectedCinemaEl, selectedScarletEl, selectedPrismEl, selectedNewsReportEl, selectedMonoKitElId, copiedStyle,
     backendOnline, geminiConfigured, setStatus, setProject, addTemplate, removeTemplate, addAsset, updateAsset,
     addFont, selectLayer, selectPosterEl, selectNewsEl, selectCinemaEl, selectScarletEl, selectPrismEl, selectNewsReportEl, selectMonoKitEl, updateLayer, updatePosterConfig, updateNewsConfig, updateCinemaConfig, updateScarletConfig, updatePrismConfig, updateNewsReportConfig, updateMonoKitConfig, deleteSelectedLayers,
     reorderLayerZ, reorderLayersByDrag, duplicateLayer, alignSelectedLayers, copyLayerStyle, pasteLayerStyle,
-    addTextLayer, addShapeLayer, addArrowLayer, addImageLayerFromAsset, addVideoLayer,
+    addTextLayer, addShapeLayer, addArrowLayer, addImageLayerFromAsset, addVideoLayer, addAudioClip, setAudioClips, snapSegmentsToBeats,
+    addNullLayer, updateSegmentCamera,
     setSegmentImage, clearSegmentImage,
     compoundSelectedLayers, ungroupLayer, swapSegmentTemplate,
+    togglePremiumLayerSelect, groupSelectedPremiumLayers, ungroupPremiumGroup, renamePremiumGroup,
   } = useProjectStore();
+  const [ungroupPrompt, setUngroupPrompt] = useState<{ segId: string; groupId: string; name: string } | null>(null);
 
   // Generator inputs
   const [transcript, setTranscript] = useState(
@@ -50,9 +62,23 @@ export const LeftPanel: React.FC = () => {
   const vidIsBgRef = useRef(false);
 
   // Media library tab state
-  const [libImages, setLibImages] = useState<Array<{ name: string; folder: string; url: string; cutoutUrl: string | null }>>([]);
+  const [libImages, setLibImages] = useState<Array<{ name: string; folder: string; url: string; cutoutUrl: string | null; tags?: string[]; platform?: string }>>([]);
   const [libVideos, setLibVideos] = useState<LibraryVideoItem[]>([]);
-  const [mediaFilter, setMediaFilter] = useState<"all" | "cutouts" | "doomsday_images" | "uploads" | "videos">("all");
+  const [libAudio, setLibAudio] = useState<LibraryAudioItem[]>([]);
+  const [sfxList, setSfxList] = useState<SfxItem[]>([]);
+  const [stylePacks, setStylePacks] = useState<StylePackInfo[]>([]);
+  const [stylePack, setStylePack] = useState<string>("auto");
+  const [includeCaptions, setIncludeCaptions] = useState(true);
+  const [captionStyle, setCaptionStyle] = useState<CaptionStyleKind>("highlight");
+  const [autoSfx, setAutoSfx] = useState(true);
+  const [musicUrl, setMusicUrl] = useState<string>("");
+  const [duckMusic, setDuckMusic] = useState(true);
+  const [shotList, setShotList] = useState<ShotListItem[] | null>(null);
+  const [videoCues, setVideoCues] = useState<VideoCueAsset[]>([]);
+  const [stockQuery, setStockQuery] = useState("");
+  const [stockResults, setStockResults] = useState<StockSearchResult[] | null>(null);
+  const [stockProviders, setStockProviders] = useState<{ pexels: boolean; pixabay: boolean } | null>(null);
+  const [mediaFilter, setMediaFilter] = useState<string>("all");
   const [mediaSearch, setMediaSearch] = useState("");
 
   // Layer panel search, inline rename, drag-to-reorder
@@ -65,13 +91,26 @@ export const LeftPanel: React.FC = () => {
   const refreshMediaBin = async () => {
     if (!backendOnline) return;
     try {
-      const [imgs, vids] = await Promise.all([api.listLibraryImages(), api.listLibraryVideos()]);
+      const [imgs, vids, auds, sfx] = await Promise.all([
+        api.listLibraryImages(),
+        api.listLibraryVideos(),
+        api.listLibraryAudio(),
+        api.listSfx(),
+      ]);
       setLibImages(imgs);
       setLibVideos(vids);
+      setLibAudio(auds);
+      setSfxList(sfx);
     } catch {
       /* ignore */
     }
   };
+
+  useEffect(() => {
+    if (!backendOnline) return;
+    api.listTemplatesWithPacks().then((d) => setStylePacks(d.packs || [])).catch(() => {});
+    api.listLibraryAudio().then(setLibAudio).catch(() => {});
+  }, [backendOnline]);
 
   useEffect(() => {
     if (tab === "media") refreshMediaBin();
@@ -217,9 +256,16 @@ export const LeftPanel: React.FC = () => {
           transcriptText: transcript,
           cues,
           images: assets,
+          videos: videoCues,
           audioUrl,
           audioName,
           audioDuration: audioDur,
+          musicUrl: musicUrl || null,
+          stylePack,
+          includeCaptions,
+          captionStyle,
+          autoSfx,
+          duckMusic,
           aspect: project.aspect,
           fps: project.fps,
           useGemini,
@@ -227,7 +273,7 @@ export const LeftPanel: React.FC = () => {
           palette: project.palette,
         });
         setProject(built, true);
-        setStatus(`Generated ${built.segments.length} segments (${built.duration.toFixed(1)}s)`);
+        setStatus(`Generated ${built.segments.length} segments (${built.duration.toFixed(1)}s) · pack: ${stylePack}`);
       } else {
         const draft = buildLocalDraftSegments(transcript, templates, project.palette, assets);
         setProject({ ...project, segments: draft.segments, duration: draft.duration }, true);
@@ -236,6 +282,109 @@ export const LeftPanel: React.FC = () => {
       setTab("layers");
     } catch (e: unknown) {
       setStatus(`Generate error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleBuildShotList = async () => {
+    if (!backendOnline) {
+      setStatus("Start backend to analyze script shot list.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await api.getShotList({
+        transcriptText: transcript,
+        cues,
+        images: assets,
+        videos: videoCues,
+      });
+      setShotList(res.items);
+      setStatus(`Shot list ready: ${res.totalBeats} beats (${res.missingAssets} need assets)`);
+    } catch (e: unknown) {
+      setStatus(`Shot list error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRoughCut = async () => {
+    const targetUrl = audioUrl || project.audioUrl || project.audioClips?.[0]?.url;
+    if (!targetUrl || !backendOnline) {
+      setStatus("Upload or load voiceover audio first.");
+      return;
+    }
+    setBusy(true);
+    setStatus("Detecting silence & filler words...");
+    try {
+      const words = cues.flatMap((c) => c.words || []);
+      const res = await api.computeRoughCut({
+        url: targetUrl,
+        duration: audioDur || project.duration,
+        words,
+        minSilenceDur: 0.45,
+        removeFillers: true,
+      });
+      if (res.keeps.length > 0) {
+        const nextClips = res.keeps.map((k, idx) => ({
+          id: `rc_${idx + 1}`,
+          name: `Voiceover Cut #${idx + 1}`,
+          url: targetUrl,
+          role: "voiceover" as const,
+          start: k.start,
+          end: k.end,
+          sourceStart: k.sourceStart,
+          sourceEnd: k.sourceEnd,
+          sourceDuration: res.originalDuration,
+          volume: 1,
+          muted: false,
+          fadeIn: 0.02,
+          fadeOut: 0.02,
+        }));
+        setAudioClips(nextClips);
+        setStatus(`Rough-cut done: saved ${res.savedSeconds.toFixed(1)}s (${res.silenceCount} pauses, ${res.fillerCount} fillers)`);
+      }
+    } catch (e: unknown) {
+      setStatus(`Rough-cut error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleBeatSync = async () => {
+    const targetUrl = musicUrl || audioUrl || project.audioUrl || project.audioClips?.[0]?.url;
+    if (!targetUrl || !backendOnline) {
+      setStatus("Select a music or audio track first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await api.detectBeats(targetUrl);
+      if (res.beats.length) {
+        snapSegmentsToBeats(res.beats);
+        setStatus(`Snapped cuts to beats (~${res.bpm} BPM, ${res.beats.length} beats)`);
+      } else {
+        setStatus("No strong beats detected in track.");
+      }
+    } catch (e: unknown) {
+      setStatus(`Beat-sync error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleStockSearch = async (queryOverride?: string) => {
+    const q = (queryOverride ?? stockQuery).trim();
+    if (!q || !backendOnline) return;
+    setBusy(true);
+    try {
+      const res = await api.searchAssets(q, "all");
+      setStockResults(res.results);
+      setStockProviders({ pexels: res.providers.pexels, pixabay: res.providers.pixabay });
+      setStatus(`Found ${res.results.length} asset(s) for "${q}"`);
+    } catch (e: unknown) {
+      setStatus(`Search error: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setBusy(false);
     }
@@ -436,6 +585,19 @@ export const LeftPanel: React.FC = () => {
               </button>
             </>
           )}
+          {l.type === "compound" && (
+            <button
+              className="icon-btn"
+              title={(expandedGroups[l.id] ?? true) ? "Collapse group" : "Expand group"}
+              style={{ background: "none", border: "none", padding: 1 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setExpandedGroups((prev) => ({ ...prev, [l.id]: !(prev[l.id] ?? true) }));
+              }}
+            >
+              {(expandedGroups[l.id] ?? true) ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+            </button>
+          )}
           <button
             className="icon-btn"
             style={{ background: "none", border: "none", padding: 2 }}
@@ -447,7 +609,7 @@ export const LeftPanel: React.FC = () => {
             {l.locked ? <Lock size={12} color="#f59e0b" /> : <Unlock size={12} color="#768096" />}
           </button>
         </div>
-        {l.type === "compound" && l.children?.map((c) => renderLayerRow(c, true))}
+        {l.type === "compound" && (expandedGroups[l.id] ?? true) && l.children?.map((c) => renderLayerRow(c, true))}
       </React.Fragment>
     );
   };
@@ -458,19 +620,25 @@ export const LeftPanel: React.FC = () => {
 
   return (
     <aside className="panel">
-      <div className="tab-bar">
-        <button className={`tab-btn ${tab === "generate" ? "active" : ""}`} onClick={() => setTab("generate")}>
-          <Sparkles size={12} /> Draft
-        </button>
-        <button className={`tab-btn ${tab === "media" ? "active" : ""}`} onClick={() => setTab("media")}>
-          <FolderKanban size={12} /> Media
-        </button>
-        <button className={`tab-btn ${tab === "templates" ? "active" : ""}`} onClick={() => setTab("templates")}>
-          <Scissors size={12} /> Tpls
-        </button>
-        <button className={`tab-btn ${tab === "layers" ? "active" : ""}`} onClick={() => setTab("layers")}>
-          <Layers size={12} /> Layers
-        </button>
+      <div className="tab-bar" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)" }}>
+        {(
+          [
+            ["generate", "Create", <Sparkles key="i" size={11} />],
+            ["media", "Media", <FolderKanban key="i" size={11} />],
+            ["templates", "Tpls", <Scissors key="i" size={11} />],
+            ["layers", "Layers", <Layers key="i" size={11} />],
+            ["style", "Style", <RefreshCw key="i" size={11} />],
+          ] as Array<[LeftTab, string, React.ReactNode]>
+        ).map(([k, lbl, icon]) => (
+          <button
+            key={k}
+            className={`tab-btn ${tab === k ? "active" : ""}`}
+            style={{ whiteSpace: "nowrap", padding: "8px 4px", fontSize: 11 }}
+            onClick={() => setTab(k)}
+          >
+            {icon} {lbl}
+          </button>
+        ))}
       </div>
 
       <div className="panel-scroll">
@@ -569,7 +737,86 @@ export const LeftPanel: React.FC = () => {
             </div>
 
             <div className="section">
-              <div className="section-title">3. Optional Gemini Planner</div>
+              <div className="section-title">3. Automation & Style Pack</div>
+              <div className="field">
+                <span>Style Pack (cohesive templates)</span>
+                <select value={stylePack} onChange={(e) => setStylePack(e.target.value)}>
+                  <option value="auto">Auto (best cohesive pack)</option>
+                  <option value="all">All Packs (mixed)</option>
+                  {stylePacks.map((pk) => (
+                    <option key={pk.id} value={pk.id}>{pk.label} ({pk.count})</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field-row">
+                <label className="chk" style={{ flex: 1 }}>
+                  <input type="checkbox" checked={includeCaptions} onChange={(e) => setIncludeCaptions(e.target.checked)} />
+                  Auto-Captions
+                </label>
+                <select value={captionStyle} disabled={!includeCaptions} onChange={(e) => setCaptionStyle(e.target.value as CaptionStyleKind)}>
+                  {CAPTION_STYLE_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>{opt.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field-row">
+                <label className="chk">
+                  <input type="checkbox" checked={autoSfx} onChange={(e) => setAutoSfx(e.target.checked)} />
+                  Auto-SFX
+                </label>
+                <label className="chk">
+                  <input type="checkbox" checked={duckMusic} onChange={(e) => setDuckMusic(e.target.checked)} />
+                  Duck Music
+                </label>
+              </div>
+              <div className="field">
+                <span>Background Music (optional)</span>
+                <select value={musicUrl} onChange={(e) => setMusicUrl(e.target.value)}>
+                  <option value="">None</option>
+                  {libAudio.map((a) => (
+                    <option key={a.url} value={a.url}>{a.name} ({a.folder || "audio"})</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field-row">
+                <button disabled={busy || !backendOnline} onClick={handleRoughCut} title="Auto-trim silence & filler words on voiceover">
+                  <Scissors size={12} /> Rough-Cut
+                </button>
+                <button disabled={busy || !backendOnline} onClick={handleBeatSync} title="Snap scene cuts to audio beats">
+                  <RefreshCw size={12} /> Beat-Sync
+                </button>
+              </div>
+              <button disabled={busy || !backendOnline} onClick={handleBuildShotList}>
+                <Search size={12} /> Script → Asset Checklist
+              </button>
+              {shotList && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 4, maxHeight: 160, overflowY: "auto" }}>
+                  {shotList.map((it) => (
+                    <div key={it.index} className="asset-row" style={{ padding: "4px 6px", fontSize: 10.5 }}>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontWeight: 600, color: it.status === "ready" ? "#68f5a4" : "#fcd34d" }}>
+                          #{it.index + 1} [{it.role}] {it.status === "ready" ? "✓" : `needs ${it.suggestedAssetType}`}
+                        </div>
+                        <div className="hint" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {it.text}
+                        </div>
+                      </div>
+                      {it.status === "missing" && (
+                        <button
+                          style={{ padding: "2px 6px", fontSize: 9.5 }}
+                          onClick={() => {
+                            setStockQuery(it.searchQuery);
+                            setTab("media");
+                            handleStockSearch(it.searchQuery);
+                          }}
+                        >
+                          Find
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
               <label className="chk">
                 <input type="checkbox" checked={useGemini} onChange={(e) => setUseGemini(e.target.checked)} />
                 Use Gemini API to pick templates & arrows
@@ -591,48 +838,163 @@ export const LeftPanel: React.FC = () => {
 
         {tab === "media" && (() => {
           const q = mediaSearch.trim().toLowerCase();
+          const dynamicFolders = Array.from(new Set([...libImages.map((i) => i.folder), ...libVideos.map((v) => v.folder)]));
           const showImgs = mediaFilter !== "videos"
             ? libImages.filter((i) =>
               (mediaFilter === "all" || i.folder === mediaFilter) &&
-              (!q || i.name.toLowerCase().includes(q) || i.folder.toLowerCase().includes(q))
+              (!q || i.name.toLowerCase().includes(q) || i.folder.toLowerCase().includes(q) || (i.tags || []).some((tg) => tg.toLowerCase().includes(q)))
             )
             : [];
-          const showVids = mediaFilter === "all" || mediaFilter === "videos"
-            ? libVideos.filter((v) => !q || v.name.toLowerCase().includes(q))
+          const showVids = mediaFilter === "all" || mediaFilter === "videos" || dynamicFolders.includes(mediaFilter)
+            ? libVideos.filter((v) =>
+              (mediaFilter === "all" || mediaFilter === "videos" || v.folder === mediaFilter) &&
+              (!q || v.name.toLowerCase().includes(q) || v.folder.toLowerCase().includes(q) || (v.tags || []).some((tg) => tg.toLowerCase().includes(q)))
+            )
             : [];
           return (
             <div className="section">
               <div className="section-title">
                 <span>Media Bin ({showImgs.length + showVids.length})</span>
-                <button className="icon-btn" title="Refresh folders" onClick={refreshMediaBin}><RefreshCw size={11} /></button>
+                <div style={{ display: "flex", gap: 3 }}>
+                  <button
+                    className="icon-btn"
+                    title="Batch remove background on up to 8 visible images"
+                    disabled={busy || !backendOnline}
+                    onClick={async () => {
+                      const targets = showImgs.filter((i) => i.folder !== "cutouts" && !i.cutoutUrl).slice(0, 8).map((i) => i.url);
+                      if (!targets.length) {
+                        setStatus("No un-cutout images in view.");
+                        return;
+                      }
+                      setBusy(true);
+                      setStatus(`Batch cutting out ${targets.length} images...`);
+                      try {
+                        await api.batchCutout(targets, cutoutModel);
+                        await refreshMediaBin();
+                        setStatus(`Batch cutout finished (${targets.length} images)`);
+                      } catch (e: unknown) {
+                        setStatus(String(e));
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                    style={{ fontSize: 9, padding: "1px 4px" }}
+                  >
+                    BG×
+                  </button>
+                  <button className="icon-btn" title="Refresh folders (includes MemeLab saves!)" onClick={refreshMediaBin}><RefreshCw size={11} /></button>
+                </div>
               </div>
+              {/* Stock & Workspace Keyword Search */}
+              <div style={{ display: "flex", gap: 4 }}>
+                <input
+                  type="text"
+                  placeholder="Find B-roll / photos (local + Pexels/Pixabay)..."
+                  value={stockQuery}
+                  onChange={(e) => setStockQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleStockSearch()}
+                />
+                <button disabled={busy || !backendOnline} onClick={() => handleStockSearch()} style={{ padding: "4px 8px" }}>
+                  <Search size={12} />
+                </button>
+              </div>
+              {stockResults && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 4, maxHeight: 150, overflowY: "auto", border: "1px solid var(--border)", borderRadius: 6, padding: 5 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10 }}>
+                    <span className="hint">
+                      Search results ({stockResults.length})
+                      {stockProviders && !stockProviders.pexels && !stockProviders.pixabay ? " · add PEXELS_API_KEY/PIXABAY_API_KEY in .env for stock" : ""}
+                    </span>
+                    <button className="icon-btn" onClick={() => setStockResults(null)}>✕</button>
+                  </div>
+                  {stockResults.map((sr, i) => (
+                    <div key={`${sr.source}-${i}`} className="asset-row" style={{ padding: 4, fontSize: 10 }}>
+                      {sr.thumb && <img src={sr.thumb} alt="" style={{ width: 32, height: 24, objectFit: "cover", borderRadius: 3 }} />}
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sr.title}</div>
+                        <div className="hint">{sr.source} · {sr.kind}</div>
+                      </div>
+                      <button
+                        style={{ padding: "2px 6px", fontSize: 9.5 }}
+                        onClick={async () => {
+                          if (sr.source === "local") {
+                            if (sr.kind === "video" && activeSeg) addVideoLayer(activeSeg.id, { url: sr.url, name: sr.title, duration: sr.duration || undefined });
+                            else if (activeSeg) addImageLayerFromAsset(activeSeg.id, { assetId: `loc_${i}`, name: sr.title, url: sr.url, cutoutUrl: sr.cutoutUrl || null, useAt: null, endAt: null, useCutout: Boolean(sr.cutoutUrl) });
+                          } else {
+                            setBusy(true);
+                            try {
+                              const dl = await api.fetchStockAsset({ url: sr.url, kind: sr.kind, title: sr.title, source: sr.source, removeBg: false });
+                              if (sr.kind === "video") {
+                                setVideoCues((prev) => [...prev, { assetId: `stk_${Date.now()}`, name: dl.title, url: dl.url, useAt: null, endAt: null, asBackground: true }]);
+                              }
+                              refreshMediaBin();
+                              setStatus(`Saved "${dl.filename}" to ${dl.folder}`);
+                            } catch (e: unknown) {
+                              setStatus(String(e));
+                            } finally {
+                              setBusy(false);
+                            }
+                          }
+                        }}
+                      >
+                        {sr.source === "local" ? "Use" : "Save"}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {/* Built-in Royalty-Free SFX Pack */}
+              {sfxList.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" }}>
+                  <span className="hint" style={{ fontSize: 9.5, marginRight: 2 }}>SFX:</span>
+                  {sfxList.map((s) => (
+                    <button
+                      key={s.id}
+                      style={{ padding: "2px 6px", fontSize: 9.5 }}
+                      title={`${s.name} (${s.bestFor}) — add at playhead`}
+                      onClick={() => {
+                        const t = useProjectStore.getState().currentTime;
+                        addAudioClip({
+                          name: `SFX: ${s.name}`,
+                          url: s.url,
+                          role: "sfx",
+                          start: t,
+                          end: t + s.duration,
+                          sourceStart: 0,
+                          sourceEnd: s.duration,
+                          sourceDuration: s.duration,
+                          volume: 0.4,
+                          muted: false,
+                          fadeIn: 0,
+                          fadeOut: 0.04,
+                        });
+                        setStatus(`Added ${s.name} at ${t.toFixed(1)}s`);
+                      }}
+                    >
+                      + {s.id}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div style={{ position: "relative" }}>
                 <Search size={12} style={{ position: "absolute", left: 8, top: 8, color: "var(--text-2)" }} />
                 <input
                   type="text"
-                  placeholder="Search images, cutouts, videos..."
+                  placeholder="Filter images, cutouts, MemeLab folders..."
                   value={mediaSearch}
                   onChange={(e) => setMediaSearch(e.target.value)}
                   style={{ paddingLeft: 26 }}
                 />
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                {(
-                  [
-                    ["all", "All"],
-                    ["cutouts", "Cutouts"],
-                    ["doomsday_images", "Doomsday"],
-                    ["uploads", "Uploads"],
-                    ["videos", "Videos"],
-                  ] as const
-                ).map(([k, lbl]) => (
+                {(["all", "cutouts", "videos", ...dynamicFolders.filter((f) => f !== "cutouts" && f !== "videos").slice(0, 6)] as string[]).map((k) => (
                   <button
                     key={k}
                     className={mediaFilter === k ? "active" : ""}
                     style={{ padding: "2px 6px", fontSize: 10 }}
                     onClick={() => setMediaFilter(k)}
                   >
-                    {lbl}
+                    {k}
                   </button>
                 ))}
               </div>
@@ -854,8 +1216,12 @@ export const LeftPanel: React.FC = () => {
                         </div>
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 3 }}>
-                        <span className="hint">
-                          {t.category ? `${t.category} • ` : ""}{t.layers.length}L{hasImageSlot ? " • img slot" : ""}
+                        <span className="hint" style={{ fontSize: 9.5 }}>
+                          {t.pack ? `${t.pack} • ` : t.category ? `${t.category} • ` : ""}
+                          {t.role ? `${t.role} • ` : ""}
+                          {t.requiredSlots
+                            ? `${t.requiredSlots.textCount}T${t.requiredSlots.imageCount ? ` · ${t.requiredSlots.imageCount}I${t.requiredSlots.needsCutout ? " cut" : ""}` : ""}${t.requiredSlots.supportsVideo ? " · vid" : ""}`
+                            : `${t.layers.length}L${hasImageSlot ? " • img" : ""}`}
                         </span>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                           {t.isCustom && (
@@ -974,6 +1340,108 @@ export const LeftPanel: React.FC = () => {
             </div>
 
             <div className="section">
+              {/* Universal Compound / Ungroup bar + Expandable Group Dropdowns for ALL Premium Templates */}
+              {activeSeg && (activeSeg.posterConfig || activeSeg.newsConfig || activeSeg.cinemaConfig || activeSeg.scarletConfig || activeSeg.prismConfig || activeSeg.newsReportConfig || activeSeg.monoKitConfig) && (
+                <>
+                  <div className="field-row">
+                    <button
+                      disabled={selectedPremiumIds.length < 2}
+                      onClick={() => groupSelectedPremiumLayers(activeSeg.id)}
+                      title="Hold Ctrl/Shift and click 2+ layers below to group them"
+                    >
+                      Compound ({selectedPremiumIds.length})
+                    </button>
+                    <button
+                      disabled={
+                        selectedPremiumIds.length !== 1 ||
+                        !(activeSeg.groups || []).some((g) => g.id === selectedPremiumIds[0])
+                      }
+                      onClick={() => ungroupPremiumGroup(activeSeg.id, selectedPremiumIds[0])}
+                      title="Ungroup selected group"
+                    >
+                      Ungroup
+                    </button>
+                  </div>
+                  {(activeSeg.groups || []).length > 0 && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                      {(activeSeg.groups || []).map((grp) => {
+                        const isOpen = expandedGroups[grp.id] ?? true;
+                        const isSelGrp = selectedPremiumIds.includes(grp.id);
+                        return (
+                          <div key={grp.id} style={{ border: `1px solid ${isSelGrp ? "var(--accent)" : "var(--border)"}`, borderRadius: 5, padding: 3 }}>
+                            <div
+                              className={`layer-row ${isSelGrp ? "selected" : ""}`}
+                              style={{ padding: "3px 5px" }}
+                              onClick={(e) => togglePremiumLayerSelect(grp.id, e.ctrlKey || e.metaKey || e.shiftKey)}
+                            >
+                              <button
+                                className="icon-btn"
+                                style={{ background: "none", border: "none", padding: 1 }}
+                                title={isOpen ? "Collapse group" : "Expand group"}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setExpandedGroups((prev) => ({ ...prev, [grp.id]: !isOpen }));
+                                }}
+                              >
+                                {isOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+                              </button>
+                              {renamingGroupId === grp.id ? (
+                                <input
+                                  type="text"
+                                  autoFocus
+                                  value={renameGroupDraft}
+                                  style={{ flex: 1, fontSize: 11, padding: "1px 4px" }}
+                                  onClick={(e) => e.stopPropagation()}
+                                  onChange={(e) => setRenameGroupDraft(e.target.value)}
+                                  onBlur={() => {
+                                    if (renameGroupDraft.trim()) renamePremiumGroup(activeSeg.id, grp.id, renameGroupDraft.trim());
+                                    setRenamingGroupId(null);
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                                    if (e.key === "Escape") setRenamingGroupId(null);
+                                  }}
+                                />
+                              ) : (
+                                <span
+                                  className="layer-name"
+                                  title="Double-click to rename group"
+                                  onDoubleClick={(e) => {
+                                    e.stopPropagation();
+                                    setRenamingGroupId(grp.id);
+                                    setRenameGroupDraft(grp.name);
+                                  }}
+                                >
+                                  {grp.name} ({grp.memberIds.length})
+                                </span>
+                              )}
+                              <span className="layer-badge">group</span>
+                            </div>
+                            {isOpen && (
+                              <div style={{ paddingLeft: 18, display: "flex", flexDirection: "column", gap: 2, marginTop: 2 }}>
+                                {grp.memberIds.map((mid) => (
+                                  <div
+                                    key={mid}
+                                    className={`layer-row child ${selectedPremiumIds.includes(mid) ? "selected" : ""}`}
+                                    style={{ fontSize: 10.5, padding: "2px 6px", cursor: "pointer" }}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      togglePremiumLayerSelect(mid, e.ctrlKey || e.metaKey || e.shiftKey);
+                                      if (activeSeg.monoKitConfig) selectMonoKitEl(mid);
+                                    }}
+                                  >
+                                    <span className="layer-name">{mid}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
+              )}
               {activeSeg?.posterConfig ? (() => {
                 const pCfg = activeSeg.posterConfig!;
                 const vis = pCfg.visibility || {};
@@ -1000,13 +1468,16 @@ export const LeftPanel: React.FC = () => {
                     <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                       {posterLayers.map((pl) => {
                         const isVisible = vis[pl.key] !== false;
-                        const isSel = selectedPosterEl === pl.key;
+                        const isSel = selectedPosterEl === pl.key || selectedPremiumIds.includes(pl.key);
                         return (
                           <div
                             key={pl.key}
                             className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => pl.selectable && selectPosterEl(pl.key)}
-                            style={{ cursor: pl.selectable ? "pointer" : "default", opacity: isVisible ? 1 : 0.52 }}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(pl.key, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (pl.selectable) selectPosterEl(pl.key);
+                            }}
+                            style={{ cursor: "pointer", opacity: isVisible ? 1 : 0.52 }}
                           >
                             <button
                               className="icon-btn"
@@ -1055,8 +1526,11 @@ export const LeftPanel: React.FC = () => {
                         return (
                           <div
                             key={nl.key}
-                            className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => nl.selectable && selectNewsEl(nl.key)}
+                            className={`layer-row ${selectedNewsEl === nl.key || selectedPremiumIds.includes(nl.key) ? "selected" : ""}`}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(nl.key, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (nl.selectable) selectNewsEl(nl.key);
+                            }}
                             style={{ cursor: nl.selectable ? "pointer" : "default", opacity: isVisible ? 1 : 0.52 }}
                           >
                             <button
@@ -1106,8 +1580,11 @@ export const LeftPanel: React.FC = () => {
                         return (
                           <div
                             key={cl.key}
-                            className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => cl.selectable && selectCinemaEl(cl.key)}
+                            className={`layer-row ${selectedCinemaEl === cl.key || selectedPremiumIds.includes(cl.key) ? "selected" : ""}`}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(cl.key, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (cl.selectable) selectCinemaEl(cl.key);
+                            }}
                             style={{ cursor: cl.selectable ? "pointer" : "default", opacity: isVisible ? 1 : 0.52 }}
                           >
                             <button
@@ -1163,8 +1640,11 @@ export const LeftPanel: React.FC = () => {
                         return (
                           <div
                             key={sl.key}
-                            className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => sl.selectable && selectScarletEl(sl.key)}
+                            className={`layer-row ${selectedScarletEl === sl.key || selectedPremiumIds.includes(sl.key) ? "selected" : ""}`}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(sl.key, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (sl.selectable) selectScarletEl(sl.key);
+                            }}
                             style={{ cursor: sl.selectable ? "pointer" : "default", opacity: isVisible ? 1 : 0.52 }}
                           >
                             <button
@@ -1228,8 +1708,11 @@ export const LeftPanel: React.FC = () => {
                         return (
                           <div
                             key={pl.key}
-                            className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => pl.selectable && selectPrismEl(pl.key)}
+                            className={`layer-row ${selectedPrismEl === pl.key || selectedPremiumIds.includes(pl.key) ? "selected" : ""}`}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(pl.key, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (pl.selectable) selectPrismEl(pl.key);
+                            }}
                             style={{ cursor: pl.selectable ? "pointer" : "default", opacity: isVisible ? 1 : 0.52 }}
                           >
                             <button
@@ -1286,13 +1769,16 @@ export const LeftPanel: React.FC = () => {
                           nl.key === "bImg" ? nr.bImg.on && vis.bImg !== false :
                           nl.key === "subheading" ? nr.subheading.on && vis.subheading !== false :
                           vis[nl.key] !== false;
-                        const isSel = selectedNewsReportEl === nl.key;
+                        const isSel = selectedNewsReportEl === nl.key || selectedPremiumIds.includes(nl.key);
                         return (
                           <div
                             key={nl.key}
                             className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => nl.selectable && selectNewsReportEl(nl.key)}
-                            style={{ cursor: nl.selectable ? "pointer" : "default", opacity: isVisible ? 1 : 0.52 }}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(nl.key, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (nl.selectable) selectNewsReportEl(nl.key);
+                            }}
+                            style={{ cursor: "pointer", opacity: isVisible ? 1 : 0.52 }}
                           >
                             <button
                               className="icon-btn"
@@ -1363,13 +1849,16 @@ export const LeftPanel: React.FC = () => {
                     <div className="hint">Toggle 👁 to show/hide, or use ↑ / ↓ arrows to move any layer forward or back. Select any editable element to drag or resize on the stage.</div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                       {ordered.map((el, idx) => {
-                        const isSel = selectedMonoKitElId === el.id;
+                        const isSel = selectedMonoKitElId === el.id || selectedPremiumIds.includes(el.id);
                         return (
                           <div
                             key={el.id}
                             className={`layer-row ${isSel ? "selected" : ""}`}
-                            onClick={() => el.selectable && selectMonoKitEl(el.id)}
-                            style={{ cursor: el.selectable ? "pointer" : "default", opacity: el.visible ? 1 : 0.52 }}
+                            onClick={(e) => {
+                              togglePremiumLayerSelect(el.id, e.ctrlKey || e.metaKey || e.shiftKey);
+                              if (el.selectable) selectMonoKitEl(el.id);
+                            }}
+                            style={{ cursor: "pointer", opacity: el.visible ? 1 : 0.52 }}
                           >
                             <button
                               className="icon-btn"
@@ -1515,11 +2004,44 @@ export const LeftPanel: React.FC = () => {
                       disabled={
                         !activeSeg ||
                         selectedLayerIds.length !== 1 ||
-                        activeSeg.layers.find((l) => l.id === selectedLayerIds[0])?.type !== "compound"
+                        (() => {
+                          const find = (ls: Layer[]): Layer | null => {
+                            for (const l of ls) {
+                              if (l.id === selectedLayerIds[0]) return l;
+                              const r = find(l.children || []);
+                              if (r) return r;
+                            }
+                            return null;
+                          };
+                          return find(activeSeg.layers)?.type !== "compound";
+                        })()
                       }
-                      onClick={() => activeSeg && ungroupLayer(activeSeg.id, selectedLayerIds[0])}
+                      onClick={() => {
+                        if (!activeSeg) return;
+                        const find = (ls: Layer[]): Layer | null => {
+                          for (const l of ls) {
+                            if (l.id === selectedLayerIds[0]) return l;
+                            const r = find(l.children || []);
+                            if (r) return r;
+                          }
+                          return null;
+                        };
+                        const grp = find(activeSeg.layers);
+                        if (!grp) return;
+                        const hasMotion = Object.values(grp.keyframes || {}).some((list) => list && list.length > 0);
+                        if (hasMotion) setUngroupPrompt({ segId: activeSeg.id, groupId: grp.id, name: grp.name });
+                        else ungroupLayer(activeSeg.id, grp.id, false);
+                      }}
                     >
                       Ungroup
+                    </button>
+                  </div>
+                  <div className="field-row">
+                    <button disabled={!activeSeg} style={{ fontSize: 10.5 }} onClick={() => activeSeg && addNullLayer(activeSeg.id)}>
+                      + Null Layer
+                    </button>
+                    <button disabled={!activeSeg} style={{ fontSize: 10.5 }} onClick={() => activeSeg && updateSegmentCamera(activeSeg.id, { enabled: !activeSeg.camera?.enabled })}>
+                      {activeSeg?.camera?.enabled ? "Camera ON" : "+ Camera"}
                     </button>
                   </div>
                   <div className="hint">Use ↑ / ↓ arrows or drag grip to reorder · Double-click name to rename · Shift+Click to multi-select.</div>
@@ -1551,7 +2073,67 @@ export const LeftPanel: React.FC = () => {
             </div>
           </>
         )}
+        {tab === "style" && activeSeg && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
+              {(
+                [
+                  ["filters", "Filters"],
+                  ["effects", "Effects"],
+                  ["transitions", "Trans"],
+                  ["masks", "Masks"],
+                  ["camera", "Camera"],
+                  ["essentials", "Presets"],
+                ] as Array<[StyleSubTab, string]>
+              ).map(([sk, slbl]) => (
+                <button
+                  key={sk}
+                  className={styleSub === sk ? "active" : ""}
+                  style={{ padding: "5px 4px", fontSize: 10.5, justifyContent: "center" }}
+                  onClick={() => setStyleSub(sk)}
+                >
+                  {slbl}
+                </button>
+              ))}
+            </div>
+            <LayerTabsPanel
+              activeSeg={activeSeg}
+              selected={selectedLayerIds.length === 1 ? activeSeg.layers.find((l) => l.id === selectedLayerIds[0]) || null : null}
+              forcedTab={styleSub}
+            />
+          </div>
+        )}
       </div>
+      {ungroupPrompt && (
+        <div className="modal-backdrop" onClick={() => setUngroupPrompt(null)}>
+          <div className="modal-card" style={{ width: 370 }} onClick={(e) => e.stopPropagation()}>
+            <strong>Ungroup "{ungroupPrompt.name}"</strong>
+            <p className="hint">This group has its own keyframe motion. How should children handle it?</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <button
+                className="primary"
+                style={{ justifyContent: "center" }}
+                onClick={() => {
+                  ungroupLayer(ungroupPrompt.segId, ungroupPrompt.groupId, false);
+                  setUngroupPrompt(null);
+                }}
+              >
+                Discard group motion (default)
+              </button>
+              <button
+                style={{ justifyContent: "center" }}
+                onClick={() => {
+                  ungroupLayer(ungroupPrompt.segId, ungroupPrompt.groupId, true);
+                  setUngroupPrompt(null);
+                }}
+              >
+                Apply it to each layer
+              </button>
+              <button onClick={() => setUngroupPrompt(null)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
       {refPreviewTpl && (
         <ReferenceModal
           template={refPreviewTpl}

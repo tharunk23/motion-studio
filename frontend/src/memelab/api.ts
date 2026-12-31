@@ -1,4 +1,11 @@
-import type { ExtractResponse, MemeLabHealth, MemeLabPlatform } from "./types";
+import type {
+  ExtractResponse,
+  FolderListResponse,
+  MemeLabHealth,
+  MemeLabPlatform,
+  SaveMediaRequest,
+  SaveMediaResponse,
+} from "./types";
 
 const BASE = "/memelab-api";
 
@@ -60,6 +67,10 @@ export async function extractMedia(url: string, platform: MemeLabPlatform): Prom
 
 export function proxyUrl(rawUrl: string): string {
   return `${BASE}/proxy?url=${encodeURIComponent(rawUrl)}`;
+}
+
+export function remotePreviewUrl(rawUrl: string): string {
+  return `${BASE}/remote-preview?url=${encodeURIComponent(rawUrl)}`;
 }
 
 export function proxyDownloadUrl(rawUrl: string, filename: string): string {
@@ -126,4 +137,60 @@ export function formatCount(n?: number | null): string {
   if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
   if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
   return String(n);
+}
+
+export async function fetchFolders(): Promise<FolderListResponse> {
+  const r = await fetch(`${BASE}/folders`);
+  const d = await r.json().catch(() => null);
+  if (!r.ok || !d?.ok) throw new Error(d?.error || `Failed to load folders (HTTP ${r.status})`);
+  return d;
+}
+
+export async function createSaveFolder(name: string): Promise<FolderListResponse & { created: { relPath: string; fullPath: string } }> {
+  const r = await fetch(`${BASE}/folders`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: name.trim() }),
+  });
+  const d = await r.json().catch(() => null);
+  if (!r.ok || !d?.ok) throw new Error(d?.error || `Failed to create folder (HTTP ${r.status})`);
+  return d;
+}
+
+export async function uploadLocalMedia(file: File): Promise<{
+  ok: boolean;
+  localId: string;
+  kind: "video" | "image";
+  ext: string;
+  filename: string;
+  originalName: string;
+  sizeBytes: number;
+  sizeH: string | null;
+  durationHint?: number | null;
+  width?: number | null;
+  height?: number | null;
+  needsTranscode?: boolean;
+  previewUrl: string;
+  fallbackPreviewUrl?: string;
+  downloadUrl: string;
+}> {
+  const r = await fetch(`${BASE}/upload-local?filename=${encodeURIComponent(file.name)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream" },
+    body: file,
+  });
+  const d = await r.json().catch(() => null);
+  if (!r.ok || !d?.ok) throw new Error(d?.error || `Local upload failed (HTTP ${r.status})`);
+  return d;
+}
+
+export async function saveMediaToFolder(payload: SaveMediaRequest): Promise<SaveMediaResponse> {
+  const r = await fetch(`${BASE}/save-media`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const d = await r.json().catch(() => null);
+  if (!r.ok || !d?.ok) throw new Error(d?.error || `Save failed (HTTP ${r.status})`);
+  return d;
 }

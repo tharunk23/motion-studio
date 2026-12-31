@@ -1,5 +1,5 @@
 from typing import Any, Dict, List, Literal, Optional, Union
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 EasingValue = Union[str, List[float]]
 
@@ -107,6 +107,7 @@ class AudioClip(BaseModel):
     id: str
     name: str = "Audio"
     url: str
+    role: Optional[Literal["voiceover", "music", "sfx"]] = "voiceover"
     start: float = 0.0
     end: float = 10.0
     sourceStart: float = 0.0
@@ -131,6 +132,7 @@ class ArrowProps(BaseModel):
     drawProgress: float = 1.0
 
 class Layer(BaseModel):
+    model_config = ConfigDict(extra="allow")
     id: str
     name: str
     type: Literal["text", "shape", "image", "video", "arrow", "compound"]
@@ -165,17 +167,32 @@ class Palette(BaseModel):
     ink: str = "#111111"
     muted: str = "#7A7A7A"
 
+class WordTimestamp(BaseModel):
+    word: str
+    start: float
+    end: float
+
 class Segment(BaseModel):
+    model_config = ConfigDict(extra="allow")
     id: str
     templateId: str
     templateName: str
     start: float
     end: float
     text: str
+    words: List[WordTimestamp] = Field(default_factory=list)
     slots: Dict[str, Any] = Field(default_factory=dict)
     layers: List[Layer] = Field(default_factory=list)
     transitionIn: Optional[TransitionConfig] = None
     transitionOut: Optional[TransitionConfig] = None
+    camera: Optional[Dict[str, Any]] = None
+    effects: List[Dict[str, Any]] = Field(default_factory=list)
+    masks: List[Dict[str, Any]] = Field(default_factory=list)
+    markers: List[Dict[str, Any]] = Field(default_factory=list)
+    groups: List[Dict[str, Any]] = Field(default_factory=list)
+    premiumKeyframes: Dict[str, Any] = Field(default_factory=dict)
+    premiumTimingOverrides: Dict[str, Any] = Field(default_factory=dict)
+    premiumHiddenElements: Dict[str, bool] = Field(default_factory=dict)
     posterConfig: Optional[Dict[str, Any]] = None
     newsConfig: Optional[Dict[str, Any]] = None
     cinemaConfig: Optional[Dict[str, Any]] = None
@@ -185,6 +202,7 @@ class Segment(BaseModel):
     monoKitConfig: Optional[Dict[str, Any]] = None
 
 class Project(BaseModel):
+    model_config = ConfigDict(extra="allow")
     id: str
     title: str = "Untitled Motion Edit"
     aspect: AspectConfig = Field(default_factory=AspectConfig)
@@ -193,13 +211,14 @@ class Project(BaseModel):
     audioUrl: Optional[str] = None
     audioName: Optional[str] = None
     audioClips: List[AudioClip] = Field(default_factory=list)
+    captions: Optional[Dict[str, Any]] = None
+    markers: List[Dict[str, Any]] = Field(default_factory=list)
+    beatMarkers: List[float] = Field(default_factory=list)
+    presets: List[Dict[str, Any]] = Field(default_factory=list)
+    cameraView: bool = False
+    snapping: bool = True
     palette: Palette = Field(default_factory=Palette)
     segments: List[Segment] = Field(default_factory=list)
-
-class WordTimestamp(BaseModel):
-    word: str
-    start: float
-    end: float
 
 class TranscriptCue(BaseModel):
     text: str
@@ -216,14 +235,30 @@ class ImageCue(BaseModel):
     endAt: Optional[float] = None
     useCutout: bool = True
 
+class VideoCue(BaseModel):
+    assetId: str
+    name: str
+    url: str
+    duration: Optional[float] = None
+    useAt: Optional[float] = None
+    endAt: Optional[float] = None
+    asBackground: bool = True
+
 class GenerateRequest(BaseModel):
     title: str = "Auto Motion Edit"
     transcriptText: Optional[str] = None
     cues: List[TranscriptCue] = Field(default_factory=list)
     images: List[ImageCue] = Field(default_factory=list)
+    videos: List[VideoCue] = Field(default_factory=list)
     audioUrl: Optional[str] = None
     audioName: Optional[str] = None
     audioDuration: Optional[float] = None
+    musicUrl: Optional[str] = None
+    stylePack: str = "auto"
+    includeCaptions: bool = True
+    captionStyle: str = "highlight"
+    autoSfx: bool = False
+    duckMusic: bool = True
     aspect: AspectConfig = Field(default_factory=AspectConfig)
     fps: int = 30
     useGemini: bool = False

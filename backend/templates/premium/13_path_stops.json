@@ -1,0 +1,321 @@
+{
+  "id": "premium_path_stops",
+  "name": "Path Stops",
+  "category": "Premium",
+  "isPremium": true,
+  "description": "A camera follows a rounded line path through 1 to 4 dots, revealing a main and sub text at each stop, then zooms out to show the whole path.",
+  "monoKitConfig": {
+    "badge": "PathStops",
+    "aspectKey": "16:9",
+    "singleColorMode": false,
+    "colors": {
+      "bg": "#E4E4E2",
+      "grid": "#C9C9C7",
+      "text": "#111111",
+      "ribbon": "#C4C4C2",
+      "iconTint": "#900102",
+      "accent": "#900102"
+    },
+    "background": {
+      "vignetteOpacity": 10,
+      "gradOn": true,
+      "gradOpacity": 8,
+      "gradStyle": "radial",
+      "gradColorKey": "text",
+      "gridOn": false,
+      "gridOpacity": 62,
+      "gridLineWidth": 1.2,
+      "gridCols": 4,
+      "gridRows": 4,
+      "gridWidth": 0.44,
+      "gridHeight": 0.56,
+      "gridFadeOnExit": true,
+      "textureOn": true,
+      "textureOpacity": 14,
+      "textureScale": 1,
+      "bgImgUrl": "",
+      "bgImgOn": false,
+      "bgImgOpacity": 0,
+      "bgImgGrayscale": 100,
+      "bgImgBlur": 0
+    },
+    "timing": {
+      "holdDur": 1.0,
+      "easing": "easeInOutCubic",
+      "loop": false,
+      "manualDuration": 0,
+      "exit": {
+        "on": true,
+        "dur": 0.45,
+        "mode": "fadeOut",
+        "rotateDeg": 0,
+        "blur": 0,
+        "affectsGrid": true,
+        "affectsIcons": true
+      }
+    },
+    "stops": {
+      "count": 4,
+      "textGroups": 4,
+      "assignments": { "textGroup1": 1, "textGroup2": 2, "textGroup3": 3, "textGroup4": 4 }
+    },
+    "camera": {
+      "followPath": true,
+      "overviewZoom": 1.0,
+      "closeupZoom": 1.65,
+      "travelDur": 0.5,
+      "easing": "easeInOutCubic",
+      "keyframes": [
+        { "t": 0.0, "focus": "stop1", "zoom": 1.65 },
+        { "t": 1.9, "focus": "stop1", "zoom": 1.65 },
+        { "t": 2.4, "focus": "stop2", "zoom": 1.65 },
+        { "t": 3.9, "focus": "stop2", "zoom": 1.65 },
+        { "t": 4.4, "focus": "stop3", "zoom": 1.65 },
+        { "t": 5.8, "focus": "stop3", "zoom": 1.65 },
+        { "t": 6.3, "focus": "stop4", "zoom": 1.65 },
+        { "t": 7.7, "focus": "stop4", "zoom": 1.65 },
+        { "t": 8.4, "focus": "center", "zoom": 1.0 }
+      ]
+    },
+    "maskBars": {
+      "on": true,
+      "mode": "open",
+      "startHeight": 0.12,
+      "dur": 0.3
+    },
+    "presets": {
+      "16:9": {
+        "gridWidth": 0.44,
+        "gridHeight": 0.56,
+        "elements": {
+          "path": { "x": 0.5, "y": 0.5, "w": 1, "h": 1, "scale": 1, "layoutMode": "horizontalSnake", "points": [[0.14, 0.30], [0.38, 0.68], [0.62, 0.30], [0.86, 0.68]] },
+          "dot1": { "x": 0.14, "y": 0.30, "w": 0.1125, "h": 0.2, "scale": 1 },
+          "dot2": { "x": 0.38, "y": 0.68, "w": 0.1125, "h": 0.2, "scale": 1 },
+          "dot3": { "x": 0.62, "y": 0.30, "w": 0.1125, "h": 0.2, "scale": 1 },
+          "dot4": { "x": 0.86, "y": 0.68, "w": 0.1125, "h": 0.2, "scale": 1 },
+          "textGroup1": { "x": 0.215, "y": 0.30, "w": 0.17, "h": 0.2, "scale": 1 },
+          "textGroup2": { "x": 0.455, "y": 0.68, "w": 0.17, "h": 0.2, "scale": 1 },
+          "textGroup3": { "x": 0.695, "y": 0.30, "w": 0.17, "h": 0.2, "scale": 1 },
+          "textGroup4": { "x": 0.64, "y": 0.68, "w": 0.17, "h": 0.2, "scale": 1 },
+          "mImg": { "x": 0.5, "y": 0.5, "w": 0.3, "h": 0.5, "scale": 1 }
+        }
+      },
+      "9:16": {
+        "gridWidth": 0.62,
+        "gridHeight": 0.38,
+        "elements": {
+          "path": { "x": 0.5, "y": 0.5, "w": 1, "h": 1, "scale": 1, "layoutMode": "verticalSnake", "points": [[0.26, 0.14], [0.74, 0.38], [0.26, 0.62], [0.74, 0.86]] },
+          "dot1": { "x": 0.26, "y": 0.14, "w": 0.19, "h": 0.108, "scale": 1 },
+          "dot2": { "x": 0.74, "y": 0.38, "w": 0.19, "h": 0.108, "scale": 1 },
+          "dot3": { "x": 0.26, "y": 0.62, "w": 0.19, "h": 0.108, "scale": 1 },
+          "dot4": { "x": 0.74, "y": 0.86, "w": 0.19, "h": 0.108, "scale": 1 },
+          "textGroup1": { "x": 0.40, "y": 0.14, "w": 0.48, "h": 0.10, "scale": 1 },
+          "textGroup2": { "x": 0.10, "y": 0.38, "w": 0.48, "h": 0.12, "scale": 1 },
+          "textGroup3": { "x": 0.40, "y": 0.62, "w": 0.48, "h": 0.12, "scale": 1 },
+          "textGroup4": { "x": 0.10, "y": 0.86, "w": 0.48, "h": 0.12, "scale": 1 },
+          "mImg": { "x": 0.5, "y": 0.5, "w": 0.6, "h": 0.3, "scale": 1 }
+        }
+      }
+    },
+    "elements": [
+      {
+        "id": "path",
+        "label": "Path · Lines",
+        "kind": "path",
+        "visible": true,
+        "selectable": false,
+        "zIndex": 1,
+        "layout": { "x": 0.5, "y": 0.5, "w": 1, "h": 1, "scale": 1 },
+        "anim": { "delay": 0.1, "dur": 0.5, "fromOpacity": 0, "fromBlur": 0, "fromScale": 1, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0 },
+        "path": {
+          "layoutMode": "horizontalSnake",
+          "points": [[0.14, 0.30], [0.38, 0.68], [0.62, 0.30], [0.86, 0.68]],
+          "strokeWidth": 0.0035,
+          "cornerRadius": 1,
+          "colorKey": "text",
+          "opacity": 85,
+          "shadowOpacity": 18,
+          "shadowBlur": 0.012,
+          "shadowOffsetX": 0.004,
+          "shadowOffsetY": 0.008,
+          "drawOn": true,
+          "startCap": { "start": 0.1, "dur": 0.5 },
+          "segments": [
+            { "from": 1, "to": 2, "start": 1.9, "dur": 0.5 },
+            { "from": 2, "to": 3, "start": 3.9, "dur": 0.5 },
+            { "from": 3, "to": 4, "start": 5.8, "dur": 0.8 }
+          ]
+        }
+      },
+      {
+        "id": "dot1",
+        "label": "Dot 1",
+        "kind": "dot",
+        "stopIndex": 1,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 2,
+        "layout": { "x": 0.14, "y": 0.30, "w": 0.1125, "h": 0.2, "scale": 1 },
+        "anim": { "delay": 0.1, "dur": 0.4, "fromOpacity": 0, "fromBlur": 0, "fromScale": 0, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "overshoot": 1.12 },
+        "dot": { "colorKey": "accent", "style": "solid", "opacity": 100, "shadowOpacity": 28, "shadowBlur": 0.03, "shadowOffsetX": 0.008, "shadowOffsetY": 0.012, "label": "", "imageSlot": null }
+      },
+      {
+        "id": "dot2",
+        "label": "Dot 2",
+        "kind": "dot",
+        "stopIndex": 2,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 2,
+        "layout": { "x": 0.38, "y": 0.68, "w": 0.1125, "h": 0.2, "scale": 1 },
+        "anim": { "delay": 2.1, "dur": 0.4, "fromOpacity": 0, "fromBlur": 0, "fromScale": 0, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "overshoot": 1.12 },
+        "dot": { "colorKey": "accent", "style": "solid", "opacity": 100, "shadowOpacity": 28, "shadowBlur": 0.03, "shadowOffsetX": 0.008, "shadowOffsetY": 0.012, "label": "", "imageSlot": null }
+      },
+      {
+        "id": "dot3",
+        "label": "Dot 3",
+        "kind": "dot",
+        "stopIndex": 3,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 2,
+        "layout": { "x": 0.62, "y": 0.30, "w": 0.1125, "h": 0.2, "scale": 1 },
+        "anim": { "delay": 4.1, "dur": 0.4, "fromOpacity": 0, "fromBlur": 0, "fromScale": 0, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "overshoot": 1.12 },
+        "dot": { "colorKey": "accent", "style": "solid", "opacity": 100, "shadowOpacity": 28, "shadowBlur": 0.03, "shadowOffsetX": 0.008, "shadowOffsetY": 0.012, "label": "", "imageSlot": null }
+      },
+      {
+        "id": "dot4",
+        "label": "Dot 4 · End",
+        "kind": "dot",
+        "stopIndex": 4,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 2,
+        "layout": { "x": 0.86, "y": 0.68, "w": 0.1125, "h": 0.2, "scale": 1 },
+        "anim": { "delay": 6.2, "dur": 0.4, "fromOpacity": 0, "fromBlur": 0, "fromScale": 0, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "overshoot": 1.12 },
+        "dot": { "colorKey": "accent", "style": "solid", "opacity": 100, "shadowOpacity": 28, "shadowBlur": 0.03, "shadowOffsetX": 0.008, "shadowOffsetY": 0.012, "label": "", "imageSlot": null }
+      },
+      {
+        "id": "textGroup1",
+        "label": "Text 1 · Stop 1",
+        "kind": "text",
+        "stopIndex": 1,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 3,
+        "layout": { "x": 0.215, "y": 0.30, "w": 0.17, "h": 0.2, "scale": 1 },
+        "anim": {
+          "delay": 0.3, "dur": 0.5, "fromOpacity": 0, "fromBlur": 6, "fromScale": 1,
+          "fromOffsetX": 0, "fromOffsetY": 0.02, "fromRotate": 0,
+          "stagger": 0.08, "reveal": "word", "wordStartOpacity": 30, "subDelay": 0.5, "subDur": 0.7
+        },
+        "text": {
+          "line1": "The first time someone sees your brand they forget it.",
+          "line2": "Your brand flickers past. No hook. No hold. It lands in a place the brain doesn't file.",
+          "fontFamily": "Inter", "line1Size": 1.0, "line2Size": 0.62, "line1Weight": 700, "line2Weight": 400,
+          "letterSpacing": -0.02, "lineGap": 0.35, "opacity": 100, "line1Opacity": 100, "line2Opacity": 60,
+          "align": "left", "colorKey": "text"
+        }
+      },
+      {
+        "id": "textGroup2",
+        "label": "Text 2 · Stop 2",
+        "kind": "text",
+        "stopIndex": 2,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 3,
+        "layout": { "x": 0.455, "y": 0.68, "w": 0.17, "h": 0.2, "scale": 1 },
+        "anim": {
+          "delay": 2.3, "dur": 0.5, "fromOpacity": 0, "fromBlur": 6, "fromScale": 1,
+          "fromOffsetX": 0, "fromOffsetY": 0.02, "fromRotate": 0,
+          "stagger": 0.08, "reveal": "word", "wordStartOpacity": 30, "subDelay": 0.5, "subDur": 0.7
+        },
+        "text": {
+          "line1": "The second time they notice.",
+          "line2": "Something familiar. They can't name it yet but the pattern starts forming in the dark.",
+          "fontFamily": "Inter", "line1Size": 1.0, "line2Size": 0.62, "line1Weight": 700, "line2Weight": 400,
+          "letterSpacing": -0.02, "lineGap": 0.35, "opacity": 100, "line1Opacity": 100, "line2Opacity": 60,
+          "align": "left", "colorKey": "text"
+        }
+      },
+      {
+        "id": "textGroup3",
+        "label": "Text 3 · Stop 3",
+        "kind": "text",
+        "stopIndex": 3,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 3,
+        "layout": { "x": 0.695, "y": 0.30, "w": 0.17, "h": 0.2, "scale": 1 },
+        "anim": {
+          "delay": 4.3, "dur": 0.5, "fromOpacity": 0, "fromBlur": 6, "fromScale": 1,
+          "fromOffsetX": 0, "fromOffsetY": 0.02, "fromRotate": 0,
+          "stagger": 0.08, "reveal": "word", "wordStartOpacity": 30, "subDelay": 0.5, "subDur": 0.7
+        },
+        "text": {
+          "line1": "The third time they think they discovered you themselves.",
+          "line2": "They didn't find you. You built a path they walked into.",
+          "fontFamily": "Inter", "line1Size": 1.0, "line2Size": 0.62, "line1Weight": 700, "line2Weight": 400,
+          "letterSpacing": -0.02, "lineGap": 0.35, "opacity": 100, "line1Opacity": 100, "line2Opacity": 60,
+          "align": "left", "colorKey": "text"
+        }
+      },
+      {
+        "id": "textGroup4",
+        "label": "Text 4 · Stop 4",
+        "kind": "text",
+        "stopIndex": 4,
+        "visible": true,
+        "selectable": true,
+        "zIndex": 3,
+        "layout": { "x": 0.64, "y": 0.68, "w": 0.17, "h": 0.2, "scale": 1 },
+        "anim": {
+          "delay": 6.4, "dur": 0.5, "fromOpacity": 0, "fromBlur": 6, "fromScale": 1,
+          "fromOffsetX": 0, "fromOffsetY": 0.02, "fromRotate": 0,
+          "stagger": 0.08, "reveal": "word", "wordStartOpacity": 30, "subDelay": 0.5, "subDur": 0.7
+        },
+        "text": {
+          "line1": "The fourth time they take action.",
+          "line2": "Trust is already built. Every earlier moment made this step feel effortless.",
+          "fontFamily": "Inter", "line1Size": 1.0, "line2Size": 0.62, "line1Weight": 700, "line2Weight": 400,
+          "letterSpacing": -0.02, "lineGap": 0.35, "opacity": 100, "line1Opacity": 100, "line2Opacity": 60,
+          "align": "left", "colorKey": "text"
+        }
+      },
+      {
+        "id": "mImg",
+        "label": "M-IMG · Optional",
+        "kind": "image",
+        "visible": false,
+        "selectable": true,
+        "zIndex": 4,
+        "layout": { "x": 0.5, "y": 0.5, "w": 0.3, "h": 0.5, "scale": 1 },
+        "anim": { "delay": 0.0, "dur": 0.45, "fromOpacity": 0, "fromBlur": 14, "fromScale": 1.08, "fromOffsetX": 0, "fromOffsetY": 0, "fromRotate": 0, "floatAmp": 0 },
+        "image": {
+          "url": "", "slotTag": "M-IMG", "opacity": 100, "grayscale": 0, "contrast": 1, "brightness": 1,
+          "shadowOpacity": 22, "feather": 0, "blur": 0, "blendMode": "normal", "cropZoom": 1, "panX": 0, "panY": 0,
+          "tintKey": "accent", "tintStrength": 0, "cuttable": true
+        }
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "name": "Backdrop",
+      "type": "shape",
+      "start": 0,
+      "end": 1,
+      "visible": true,
+      "locked": true,
+      "blur": 0,
+      "zIndex": 0,
+      "transform": { "x": 0.5, "y": 0.5, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1, "anchorX": 0.5, "anchorY": 0.5 },
+      "shadow": { "enabled": false, "color": "rgba(0,0,0,0)", "blur": 0, "offsetX": 0, "offsetY": 0 },
+      "shape": { "kind": "rect", "width": 1.0, "height": 1.0, "fill": "#E4E4E2", "stroke": "none", "strokeWidth": 0, "cornerRadius": 0, "blendMode": "normal" },
+      "keyframes": {},
+      "children": []
+    }
+  ]
+}

@@ -148,6 +148,14 @@ export const TRANSITION_OPTIONS: TransitionOption[] = [
   { value: "blurDissolve", label: "Blur Dissolve", short: "Blur" },
   { value: "spinZoom", label: "Spin + Zoom", short: "Spin" },
   { value: "flash", label: "White Flash", short: "Flash" },
+  { value: "glitch", label: "Glitch Cut", short: "Glitch" },
+  { value: "datamosh", label: "Datamosh (P-Frame)", short: "Mosh" },
+  { value: "cvTracker", label: "Vision Tracker (CV)", short: "CV" },
+  { value: "flashBurn", label: "Flash Burn (White)", short: "Burn" },
+  { value: "thermalReceipt", label: "Thermal Receipt", short: "Rcpt" },
+  { value: "cyanCrt", label: "Cyan CRT Lines", short: "CRT" },
+  { value: "oneBitDither", label: "1-Bit Dither", short: "1Bit" },
+  { value: "magentaPhosphor", label: "Magenta Phosphor", short: "Mag" },
 ];
 
 export interface TransitionFrameState {
@@ -251,6 +259,38 @@ export function evaluateTransition(
       return role === "in"
         ? { ...identity, clipInset: [0, 0, k, 0] }
         : { ...identity, clipInset: [k, 0, 0, 0] };
+    case "glitch": {
+      const jitter = Math.sin(rawProgress * 55) * 0.08 * k;
+      return {
+        ...identity,
+        txFrac: jitter,
+        scale: 1 + k * 0.08,
+        opacity: 1 - k * 0.75,
+        overlayColor: "#00fff0",
+        overlayAlpha: Math.abs(Math.sin(rawProgress * 42)) * 0.25 * k,
+      };
+    }
+    case "datamosh":
+      // Actual pixel macroblock cloning runs inside applyDatamoshToCanvas() in preview & export (zero blur/tint!)
+      return { ...identity, opacity: 1 };
+    case "cvTracker":
+      // Actual hairline CV tracker overlay runs inside applyCvTrackerToCanvas() in preview & export
+      return { ...identity, opacity: 1 };
+    case "flashBurn":
+      // Actual pure-white flash burn silhouette runs inside applyFlashBurnToCanvas() in preview & export
+      return { ...identity, opacity: 1 };
+    case "thermalReceipt":
+      // Actual inline thermal dot-matrix receipt runs inside applyThermalReceiptToCanvas() in preview & export
+      return { ...identity, opacity: 1 };
+    case "cyanCrt":
+      // Actual electric-cyan CRT bending lines run inside applyCyanCrtToCanvas() in preview & export
+      return { ...identity, opacity: 1 };
+    case "oneBitDither":
+      // Actual pure black/white ordered dither runs inside applyOneBitDitherToCanvas() in preview & export
+      return { ...identity, opacity: 1 };
+    case "magentaPhosphor":
+      // Actual single-channel magenta phosphor dot matrix runs inside applyMagentaPhosphorToCanvas() in preview & export
+      return { ...identity, opacity: 1 };
     default:
       return identity;
   }

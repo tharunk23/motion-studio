@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { CanvasViewport } from "./components/CanvasViewport";
 import { ExportModal } from "./components/ExportModal";
 import { LeftPanel } from "./components/LeftPanel";
+import { ReelStudioModal } from "./components/ReelStudioModal";
 import { RightInspector } from "./components/RightInspector";
 import { Timeline } from "./components/Timeline";
 import { TopBar } from "./components/TopBar";
@@ -12,6 +13,7 @@ import { useProjectStore } from "./store/projectStore";
 const StudioApp: React.FC<{ onOpenMemeLab: () => void }> = ({ onOpenMemeLab }) => {
   const [exportOpen, setExportOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [reelStudio, setReelStudio] = useState<{ open: boolean; tab?: "director" | "hop" | "taste" | "checker" | "compare"; qaUrl?: string; compareEditedUrl?: string }>({ open: false });
   const {
     autoSave, saveVersion, backendOnline, project,
     setBackendInfo, setTemplates, setFonts, setProject, setStatus, setLastSavedLabel,
@@ -115,6 +117,35 @@ const StudioApp: React.FC<{ onOpenMemeLab: () => void }> = ({ onOpenMemeLab }) =
       } else if (e.key === "?") {
         e.preventDefault();
         setShortcutsOpen((v) => !v);
+      } else if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        useProjectStore.getState().addTimelineMarker();
+      } else if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const st = useProjectStore.getState();
+        const seg = st.project.segments.find((x) => x.id === st.activeSegmentId);
+        if (seg && st.selectedLayerIds.length === 1) {
+          const lay = seg.layers.find((x) => x.id === st.selectedLayerIds[0]);
+          if (lay) {
+            st.toggleKeyframeAtCurrent(seg.id, lay.id, "x", lay.transform.x, "easeInOut");
+            st.toggleKeyframeAtCurrent(seg.id, lay.id, "y", lay.transform.y, "easeInOut");
+            st.setStatus(`Toggled keyframe on "${lay.name}"`);
+          }
+        }
+      } else if (!e.ctrlKey && !e.metaKey && (e.key === "[" || e.key === "]")) {
+        e.preventDefault();
+        const st = useProjectStore.getState();
+        const seg = st.project.segments.find((x) => x.id === st.activeSegmentId);
+        if (seg && st.selectedLayerIds.length === 1) {
+          const lay = seg.layers.find((x) => x.id === st.selectedLayerIds[0]);
+          if (lay) {
+            const dur = Math.max(0.05, seg.end - seg.start);
+            const curT = (st.currentTime - seg.start) / dur;
+            const times = Array.from(new Set(Object.values(lay.keyframes || {}).flatMap((l) => l.map((k) => k.t)))).sort((a, b) => a - b);
+            const target = e.key === "[" ? [...times].reverse().find((t) => t < curT - 0.015) : times.find((t) => t > curT + 0.015);
+            if (target !== undefined) st.seekTo(seg.start + target * dur);
+          }
+        }
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
         e.preventDefault();
         const st = useProjectStore.getState();
@@ -240,6 +271,7 @@ const StudioApp: React.FC<{ onOpenMemeLab: () => void }> = ({ onOpenMemeLab }) =
         onOpenExport={() => setExportOpen(true)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
         onOpenMemeLab={onOpenMemeLab}
+        onOpenReelStudio={() => setReelStudio({ open: true, tab: "director" })}
       />
       <div className="workspace">
         <LeftPanel />
@@ -247,7 +279,21 @@ const StudioApp: React.FC<{ onOpenMemeLab: () => void }> = ({ onOpenMemeLab }) =
         <RightInspector />
       </div>
       <Timeline />
-      {exportOpen && <ExportModal onClose={() => setExportOpen(false)} />}
+      {exportOpen && (
+        <ExportModal
+          onClose={() => setExportOpen(false)}
+          onOpenChecker={(url) => { setExportOpen(false); setReelStudio({ open: true, tab: "checker", qaUrl: url }); }}
+          onOpenCompare={(url) => { setExportOpen(false); setReelStudio({ open: true, tab: "compare", compareEditedUrl: url }); }}
+        />
+      )}
+      {reelStudio.open && (
+        <ReelStudioModal
+          initialTab={reelStudio.tab || "director"}
+          initialQaUrl={reelStudio.qaUrl || ""}
+          initialCompareEditedUrl={reelStudio.compareEditedUrl || ""}
+          onClose={() => setReelStudio({ open: false })}
+        />
+      )}
       {shortcutsOpen && (
         <div className="modal-backdrop" onClick={() => setShortcutsOpen(false)}>
           <div className="modal-card" style={{ width: 410 }} onClick={(e) => e.stopPropagation()}>
@@ -259,6 +305,9 @@ const StudioApp: React.FC<{ onOpenMemeLab: () => void }> = ({ onOpenMemeLab }) =
               {[
                 ["Space", "Play / Pause"],
                 ["R", "Replay active scene from start"],
+                ["K", "Add / toggle keyframe at playhead"],
+                ["[ / ]", "Jump to previous / next keyframe"],
+                ["M", "Drop timeline marker at playhead"],
                 ["S", "Split segment / audio at playhead"],
                 ["Ctrl + D", "Duplicate layer / audio / segment"],
                 ["Arrow Keys", "Nudge selected element finely"],

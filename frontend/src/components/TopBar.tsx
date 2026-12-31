@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Download, FolderOpen, Redo2, Save, Undo2, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Clapperboard, Download, FolderOpen, Palette, Redo2, Save, Subtitles, Undo2, X } from "lucide-react";
 import { ASPECT_PRESETS } from "../engine/geometry";
 import { api } from "../services/api";
 import { useProjectStore } from "../store/projectStore";
@@ -9,20 +9,43 @@ interface Props {
   onOpenExport: () => void;
   onOpenShortcuts: () => void;
   onOpenMemeLab?: () => void;
+  onOpenReelStudio?: () => void;
 }
 
-export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenMemeLab }) => {
+export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenMemeLab, onOpenReelStudio }) => {
   const {
     project, history, future, backendOnline, geminiConfigured, statusMessage,
-    autoSave, lastSavedLabel,
-    setTitle, setAspect, setFps, setProject, setAutoSave, setLastSavedLabel, undo, redo, setStatus,
+    autoSave, lastSavedLabel, fonts,
+    setTitle, setAspect, setFps, setProject, setAutoSave, setLastSavedLabel,
+    setCaptions, applyBrandKit, undo, redo, setStatus,
     adaptAllSegmentsToAspect,
   } = useProjectStore();
   const [customOpen, setCustomOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [brandOpen, setBrandOpen] = useState(false);
+  const [brandFont, setBrandFont] = useState("Inter");
+  const [brandAccent, setBrandAccent] = useState(project.palette.accent);
+  const [brandInk, setBrandInk] = useState(project.palette.ink);
+  const [brandBg, setBrandBg] = useState(project.palette.bgCenter);
+  const [sysHealth, setSysHealth] = useState<{ ffmpeg: boolean; memelab: boolean; ytdlp: boolean; pexels: boolean } | null>(null);
   const [savedList, setSavedList] = useState<Array<{ id: string; title: string; duration: number; aspect?: AspectConfig }>>([]);
   const [cw, setCw] = useState(project.aspect.width);
   const [ch, setCh] = useState(project.aspect.height);
+
+  useEffect(() => {
+    if (!backendOnline) {
+      setSysHealth(null);
+      return;
+    }
+    api.health().then((h) => {
+      setSysHealth({
+        ffmpeg: Boolean(h.ffmpegAvailable),
+        memelab: Boolean(h.memelabOnline),
+        ytdlp: Boolean(h.ytdlpAvailable),
+        pexels: Boolean(h.pexelsConfigured || h.pixabayConfigured),
+      });
+    }).catch(() => setSysHealth(null));
+  }, [backendOnline]);
 
   const handleOpenList = async () => {
     try {
@@ -82,9 +105,22 @@ export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenM
           onChange={(e) => setTitle(e.target.value)}
           style={{ width: 185, fontWeight: 600 }}
         />
-        <span className="hint" style={{ display: "flex", alignItems: "center", gap: 5 }}>
+        <span
+          className="hint"
+          style={{ display: "flex", alignItems: "center", gap: 5 }}
+          title={
+            sysHealth
+              ? `FFmpeg: ${sysHealth.ffmpeg ? "OK" : "MISSING"} | MemeLab: ${sysHealth.memelab ? "ONLINE" : "OFFLINE"} | yt-dlp: ${sysHealth.ytdlp ? "OK" : "MISSING"} | Stock APIs: ${sysHealth.pexels ? "OK" : "Local only"}`
+              : "Backend health"
+          }
+        >
           <span className={`status-dot ${backendOnline ? "on" : "off"}`} />
           {backendOnline ? (geminiConfigured ? "Local + Gemini" : "Local API") : "Preview Only"}
+          {sysHealth && (
+            <span style={{ fontSize: 10, opacity: 0.78 }}>
+              · FF:{sysHealth.ffmpeg ? "✓" : "✕"} ML:{sysHealth.memelab ? "✓" : "–"}
+            </span>
+          )}
         </span>
       </div>
 
@@ -137,10 +173,10 @@ export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenM
           </button>
         )}
 
-        <button className="icon-btn" onClick={undo} disabled={!history.length} title="Undo (Ctrl+Z)">
+        <button className="icon-btn" onClick={undo} disabled={!history.length} title={`Undo ${history.length ? `(${history.length} step${history.length === 1 ? "" : "s"})` : ""} (Ctrl+Z)`}>
           <Undo2 size={14} />
         </button>
-        <button className="icon-btn" onClick={redo} disabled={!future.length} title="Redo (Ctrl+Y)">
+        <button className="icon-btn" onClick={redo} disabled={!future.length} title={`Redo ${future.length ? `(${future.length} step${future.length === 1 ? "" : "s"})` : ""} (Ctrl+Y)`}>
           <Redo2 size={14} />
         </button>
       </div>
@@ -165,12 +201,54 @@ export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenM
         >
           Auto-Save: {autoSave ? "ON" : "OFF"}
         </button>
+        <button
+          onClick={() => {
+            const enabled = !project.captions?.enabled;
+            setCaptions({ enabled });
+            setStatus(enabled ? "Auto-captions ON" : "Auto-captions OFF");
+          }}
+          title="Toggle live word-by-word captions overlay (rendered in preview & MP4 export)"
+          style={{
+            fontSize: 11,
+            padding: "5px 8px",
+            borderColor: project.captions?.enabled ? "#ffe100" : undefined,
+            color: project.captions?.enabled ? "#ffe100" : undefined,
+          }}
+        >
+          <Subtitles size={13} /> CC
+        </button>
+        <button
+          onClick={() => {
+            setBrandAccent(project.palette.accent);
+            setBrandInk(project.palette.ink);
+            setBrandBg(project.palette.bgCenter);
+            setBrandOpen(true);
+          }}
+          title="Apply one font & color palette across ALL segments (including premium templates)"
+          style={{ fontSize: 11, padding: "5px 8px" }}
+        >
+          <Palette size={13} /> Brand Kit
+        </button>
         <button onClick={handleOpenList} disabled={!backendOnline} title="Open saved project">
           <FolderOpen size={14} /> Open
         </button>
         <button onClick={handleSave}>
           <Save size={14} /> Save
         </button>
+        {onOpenReelStudio && (
+          <button
+            onClick={onOpenReelStudio}
+            title="Open Reel Studio (Director Plan, Book Prompts, Hop Effects, Taste/Style, 0.5s Checker QA, RAW vs EDITED)"
+            style={{
+              borderColor: "rgba(201, 24, 47, 0.7)",
+              background: "linear-gradient(135deg, rgba(201, 24, 47, 0.22), rgba(244, 63, 94, 0.14))",
+              color: "#fecaca",
+              fontWeight: 600,
+            }}
+          >
+            <Clapperboard size={13} /> Reel Studio
+          </button>
+        )}
         {onOpenMemeLab && (
           <button
             onClick={onOpenMemeLab}
@@ -221,6 +299,53 @@ export const TopBar: React.FC<Props> = ({ onOpenExport, onOpenShortcuts, onOpenM
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {brandOpen && (
+        <div className="modal-backdrop" onClick={() => setBrandOpen(false)}>
+          <div className="modal-card" style={{ width: 350 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>Global Brand Kit</div>
+              <button className="icon-btn" onClick={() => setBrandOpen(false)}><X size={14} /></button>
+            </div>
+            <p className="hint">One-click restyle across every segment, caption overlay, and premium engine (supports Ctrl+Z undo).</p>
+            <div className="field">
+              <span>Primary Font</span>
+              <select value={brandFont} onChange={(e) => setBrandFont(e.target.value)}>
+                {["Inter", "Space Grotesk", "Playfair Display", "Montserrat", "Bebas Neue", "DM Sans", ...fonts.map((f) => f.family)].map((ff) => (
+                  <option key={ff} value={ff}>{ff}</option>
+                ))}
+              </select>
+            </div>
+            <div className="field-row">
+              <div className="field">
+                <span>Accent</span>
+                <input type="color" value={brandAccent} onChange={(e) => setBrandAccent(e.target.value)} style={{ width: "100%", height: 32 }} />
+              </div>
+              <div className="field">
+                <span>Ink / Text</span>
+                <input type="color" value={brandInk} onChange={(e) => setBrandInk(e.target.value)} style={{ width: "100%", height: 32 }} />
+              </div>
+              <div className="field">
+                <span>Background</span>
+                <input type="color" value={brandBg} onChange={(e) => setBrandBg(e.target.value)} style={{ width: "100%", height: 32 }} />
+              </div>
+            </div>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+              <button onClick={() => setBrandOpen(false)}>Cancel</button>
+              <button
+                className="primary"
+                onClick={() => {
+                  applyBrandKit({ fontFamily: brandFont, accent: brandAccent, ink: brandInk, bgCenter: brandBg, bgEdge: brandBg });
+                  setBrandOpen(false);
+                  setStatus("Applied Brand Kit to all segments");
+                }}
+              >
+                Apply to All
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -274,6 +274,23 @@ function drawThumbFrame(ctx: CanvasRenderingContext2D, W: number, H: number, tpl
       ctx.rotate((spinP * (ex.rotateDeg || 90) * Math.PI) / 180);
       ctx.translate(-W * 0.5, -H * 0.5);
     }
+    const hasPathStops = mk.elements.some((e) => e.kind === "path" || e.kind === "dot");
+    if (hasPathStops) {
+      const pathEl = mk.elements.find((e) => e.kind === "path" && e.path);
+      const pts = pathEl?.path?.points || [[0.16, 0.32], [0.38, 0.68], [0.62, 0.32], [0.84, 0.68]];
+      ctx.strokeStyle = mk.colors.text;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      pts.forEach(([px, py], i) => { if (i === 0) ctx.moveTo(px * W, py * H); else ctx.lineTo(px * W, py * H); });
+      ctx.stroke();
+      pts.forEach(([px, py], i) => {
+        if (tNorm < i * 0.16) return;
+        ctx.fillStyle = mk.colors.accent;
+        ctx.beginPath(); ctx.arc(px * W, py * H, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+      return;
+    }
     [...mk.elements].sort((a, b) => a.zIndex - b.zIndex).forEach((el) => {
       if (!el.visible) return;
       const cx = el.layout.x * W;

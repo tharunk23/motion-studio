@@ -1005,3 +1005,121 @@ label.chk {
 .filter-preview-retro     { filter: sepia(0.8) contrast(1.1) brightness(0.95); }
 .filter-preview-dramatic  { filter: contrast(1.8) saturate(0.7) brightness(0.8); }
 .filter-preview-meme      { filter: contrast(1.4) saturate(1.6) brightness(1.05); }
+
+/* ── Responsive layout (Laptop / Split-screen / Tablet / Mobile) ── */
+.topbar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.topbar-group {
+  flex-shrink: 0;
+}
+
+.tl-controls {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  gap: 8px;
+}
+
+.tl-controls > div {
+  flex-shrink: 0;
+}
+
+.motion-chips-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: 256px minmax(0, 1fr) 268px !important;
+  }
+  .topbar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  html,
+  body,
+  #root {
+    overflow-y: auto;
+  }
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    width: 100%;
+  }
+  .topbar {
+    min-height: 48px;
+    height: auto;
+    padding: 6px 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .viewport-wrap {
+    order: -1;
+    min-height: 360px !important;
+    height: 52vh !important;
+    width: 100% !important;
+  }
+  .panel,
+  .panel.right {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 56vh;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline {
+    height: auto !important;
+    min-height: 240px;
+    width: 100% !important;
+  }
+  .modal-card,
+  .ml-save-modal {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+  .media-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .viewport-wrap {
+    min-height: 290px !important;
+    height: 44vh !important;
+  }
+}

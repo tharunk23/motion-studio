@@ -20,6 +20,7 @@ import {
   Repeat2,
   Search,
   Trash2,
+  Upload,
   Volume2,
   X,
   Eye,
@@ -33,8 +34,10 @@ import {
   hlsDownloadUrl,
   proxyDownloadUrl,
   proxyUrl,
+  remotePreviewUrl,
   safeName,
   triggerDownload,
+  uploadLocalMedia,
   ytMuxUrl,
   ytStreamUrl,
 } from "./api";
@@ -47,7 +50,9 @@ import type {
   ResolutionOption,
   YouTubeAudioFormat,
   YouTubeVideoFormat,
+  SaveModalTarget,
 } from "./types";
+import { SaveModal } from "./SaveModal";
 import "./memelab.css";
 
 interface Props {
@@ -125,8 +130,9 @@ const MediaCard: React.FC<{
   baseFileName: string;
   platform: string;
   globalFormatLabel: string;
-  onExpand: (media: { type: "video" | "image"; src: string; poster?: string; title: string; downloadHref: string; rawUrl: string }) => void;
-}> = ({ item, index, baseFileName, platform, globalFormatLabel, onExpand }) => {
+  onExpand: (media: { type: "video" | "image"; src: string; poster?: string; title: string; downloadHref: string; rawUrl: string; saveTarget: SaveModalTarget }) => void;
+  onOpenSave: (target: SaveModalTarget) => void;
+}> = ({ item, index, baseFileName, platform, globalFormatLabel, onExpand, onOpenSave }) => {
   const resolutions: ResolutionOption[] = useMemo(() => {
     if (Array.isArray(item.available_resolutions) && item.available_resolutions.length > 0) {
       return item.available_resolutions;
@@ -139,8 +145,12 @@ const MediaCard: React.FC<{
 
   const [selectedResIdx, setSelectedResIdx] = useState(0);
   const [selectedVidIdx, setSelectedVidIdx] = useState(0);
+  const [useTranscodePreview, setUseTranscodePreview] = useState(false);
 
   // Sync card preview & download format whenever user picks a global image format
+  useEffect(() => {
+    setUseTranscodePreview(false);
+  }, [selectedVidIdx, item.url]);
   useEffect(() => {
     if (item.type !== "image" || resolutions.length === 0) return;
     if (globalFormatLabel === "__best__") {
@@ -172,11 +182,44 @@ const MediaCard: React.FC<{
         : proxyDownloadUrl(activeVidUrl, `${itemSlug}.mp4`)
       : proxyDownloadUrl(activeImgUrl, `${itemSlug}-${safeName(resolutions[selectedResIdx]?.label || "orig")}`);
 
+  const buildPrimarySaveTarget = (): SaveModalTarget => {
+    if (item.type === "video") {
+      return {
+        kind: "video",
+        title: `${platform.toUpperCase()} · ${item.label}`,
+        defaultFilename: itemSlug,
+        extHint: "mp4",
+        previewSrc: isHls ? remotePreviewUrl(activeVidUrl) : proxyUrl(activeVidUrl),
+        fallbackPreviewSrc: remotePreviewUrl(activeVidUrl),
+        poster: item.thumb ? proxyUrl(item.thumb) : undefined,
+        isHls,
+        rawUrl: activeVidUrl,
+        browserDownloadHref: activeDownloadHref,
+        source: isHls ? "hls" : "direct",
+        durationHint: item.duration || null,
+        qualityLabel: activeVidVariant?.label || undefined,
+      };
+    }
+    const resLabel = resolutions[selectedResIdx]?.label || "Original";
+    const extGuess = activeImgUrl.split("?")[0].match(/\.(png|webp|gif|avif|jpe?g)$/i)?.[1]?.toLowerCase().replace("jpeg", "jpg") || "jpg";
+    return {
+      kind: "image",
+      title: `${platform.toUpperCase()} · ${item.label}`,
+      defaultFilename: `${itemSlug}-${safeName(resLabel)}`,
+      extHint: extGuess,
+      previewSrc: proxyUrl(activeImgUrl),
+      rawUrl: activeImgUrl,
+      browserDownloadHref: activeDownloadHref,
+      source: "direct",
+      qualityLabel: resLabel,
+    };
+  };
+
   return (
     <div className="ml-media-card">
       <div className={`ml-media-preview ${isLandscape ? "landscape" : ""}`}>
         {item.type === "video" ? (
-          isHls ? (
+          isHls && !useTranscodePreview ? (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: 14, textAlign: "center" }}>
               {item.thumb && (
                 <img
@@ -185,17 +228,25 @@ const MediaCard: React.FC<{
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.45 }}
                 />
               )}
-              <span className="hint" style={{ position: "relative", background: "rgba(0,0,0,0.7)", padding: "6px 10px", borderRadius: 8, color: "#fff" }}>
-                HLS stream (.m3u8) — click Download MP4 to convert via FFmpeg
-              </span>
+              <button
+                className="ml-btn-accent"
+                style={{ position: "relative" }}
+                onClick={() => setUseTranscodePreview(true)}
+              >
+                <Play size={13} /> Play Stream Preview (MP4)
+              </button>
             </div>
           ) : (
             <video
+              key={useTranscodePreview ? `tp-${activeVidUrl}` : `px-${activeVidUrl}`}
               controls
               playsInline
               preload="metadata"
               poster={item.thumb ? proxyUrl(item.thumb) : undefined}
-              src={proxyUrl(activeVidUrl)}
+              src={useTranscodePreview ? remotePreviewUrl(activeVidUrl) : proxyUrl(activeVidUrl)}
+              onError={() => {
+                if (!useTranscodePreview) setUseTranscodePreview(true);
+              }}
             />
           )
         ) : (
@@ -211,6 +262,7 @@ const MediaCard: React.FC<{
                 title: `${item.label} (${resolutions[selectedResIdx]?.label || "Original"})`,
                 downloadHref: activeDownloadHref,
                 rawUrl: activeImgUrl,
+                saveTarget: buildPrimarySaveTarget(),
               })
             }
           />
@@ -233,6 +285,7 @@ const MediaCard: React.FC<{
                 title: `${platform.toUpperCase()} · ${item.label}`,
                 downloadHref: activeDownloadHref,
                 rawUrl: item.type === "video" ? activeVidUrl : activeImgUrl,
+                saveTarget: buildPrimarySaveTarget(),
               })
             }
           >
@@ -277,19 +330,19 @@ const MediaCard: React.FC<{
           </div>
         )}
 
-        {/* Primary download row */}
+        {/* Primary download / trim & save row */}
         <div style={{ display: "flex", gap: 6 }}>
           <button
             className="ml-btn-accent"
             style={{ flex: 1, justifyContent: "center" }}
-            onClick={() => triggerDownload(activeDownloadHref, item.type === "video" ? `${itemSlug}.mp4` : undefined)}
+            onClick={() => onOpenSave(buildPrimarySaveTarget())}
           >
             <Download size={14} />
             {item.type === "video"
               ? isHls
-                ? "Convert & Download MP4"
-                : "Download Video"
-              : `Download ${resolutions[selectedResIdx]?.label || "Photo"}`}
+                ? "Trim & Save MP4"
+                : "Save / Trim Video"
+              : `Save ${resolutions[selectedResIdx]?.label || "Photo"}`}
           </button>
           <a
             href={item.type === "video" ? activeVidUrl : activeImgUrl}
@@ -324,7 +377,7 @@ const MediaCard: React.FC<{
                 `${itemSlug}-${item.type === "video" ? "cover-" : ""}${safeName(r.label)}`
               );
               const isSelected = item.type === "image" && ri === selectedResIdx;
-              return (
+  return (
                 <div
                   key={`${r.label}-${ri}`}
                   className={`ml-res-row ${isSelected ? "selected" : ""}`}
@@ -349,6 +402,17 @@ const MediaCard: React.FC<{
                           title: `${item.label} Cover (${r.label})`,
                           downloadHref: rHref,
                           rawUrl: r.url,
+                          saveTarget: {
+                            kind: "image",
+                            title: `${item.label} Cover (${r.label})`,
+                            defaultFilename: `${itemSlug}-cover-${safeName(r.label)}`,
+                            extHint: "jpg",
+                            previewSrc: proxyUrl(r.url),
+                            rawUrl: r.url,
+                            browserDownloadHref: rHref,
+                            source: "direct",
+                            qualityLabel: r.label,
+                          },
                         });
                       }
                     }}
@@ -358,7 +422,20 @@ const MediaCard: React.FC<{
                   </button>
                   <button
                     style={{ padding: "3px 8px", fontSize: 11 }}
-                    onClick={() => triggerDownload(rHref)}
+                    onClick={() => {
+                      const extGuess = r.url.split("?")[0].match(/\.(png|webp|gif|avif|jpe?g)$/i)?.[1]?.toLowerCase().replace("jpeg", "jpg") || "jpg";
+                      onOpenSave({
+                        kind: "image",
+                        title: `${platform.toUpperCase()} · ${item.label}${item.type === "video" ? " Cover" : ""}`,
+                        defaultFilename: `${itemSlug}-${item.type === "video" ? "cover-" : ""}${safeName(r.label)}`,
+                        extHint: extGuess,
+                        previewSrc: proxyUrl(r.url),
+                        rawUrl: r.url,
+                        browserDownloadHref: rHref,
+                        source: "direct",
+                        qualityLabel: r.label,
+                      });
+                    }}
                   >
                     <Download size={11} /> Save
                   </button>
@@ -372,13 +449,11 @@ const MediaCard: React.FC<{
   );
 };
 
-const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
+const YouTubeView: React.FC<{ data: ExtractResponse; onOpenSave: (target: SaveModalTarget) => void }> = ({ data, onOpenSave }) => {
   const [tab, setTab] = useState<"combined" | "video" | "audio" | "thumbs">(
     data.combinedFormats && data.combinedFormats.length > 0 ? "combined" : "video"
   );
-  const [playerMode, setPlayerMode] = useState<"direct" | "embed">(
-    data.combinedFormats && data.combinedFormats.length > 0 ? "direct" : "embed"
-  );
+  const [playerMode, setPlayerMode] = useState<"direct" | "embed">("embed");
   const [activeFormatId, setActiveFormatId] = useState<string>(
     data.combinedFormats?.[0]?.formatId || ""
   );
@@ -423,6 +498,37 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
     } finally {
       setBusyKey(null);
     }
+  };
+
+  const previewCombinedId = data.combinedFormats?.[0]?.formatId || "";
+  const previewVideoSrc = previewCombinedId && vid ? ytStreamUrl(vid, previewCombinedId) : "";
+
+  const openYtVideoSave = (f?: YouTubeVideoFormat, isBest = false) => {
+    const label = isBest ? "Best HD" : f ? `${f.quality}${f.fps && f.fps >= 50 ? " 60fps" : ""}` : "HD";
+    const fid = isBest ? "" : f?.formatId || "";
+    const browserHref =
+      f && f.hasAudio
+        ? ytStreamUrl(vid, f.formatId, true, `${baseName}-${f.quality}.${f.ext}`)
+        : ytMuxUrl(permalink, fid, "video", `${baseName}-${safeName(label)}.mp4`, f?.height);
+    onOpenSave({
+      kind: "video",
+      title: data.title || "YouTube Video",
+      defaultFilename: `${baseName}-${safeName(label)}`,
+      extHint: "mp4",
+      previewSrc: f && f.hasAudio ? ytStreamUrl(vid, f.formatId) : previewVideoSrc,
+      poster: data.thumbnail ? proxyUrl(data.thumbnail) : undefined,
+      rawUrl: permalink,
+      browserDownloadHref: browserHref,
+      source: "youtube",
+      youtubeUrl: permalink,
+      youtubeVideoId: vid,
+      embedUrl: data.embedUrl || (vid ? `https://www.youtube.com/embed/${vid}` : undefined),
+      formatId: fid,
+      height: f?.height ?? null,
+      mode: "video",
+      durationHint: data.duration || null,
+      qualityLabel: label,
+    });
   };
 
   return (
@@ -550,9 +656,9 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
                     </button>
                     <button
                       className="ml-btn-accent"
-                      onClick={() => triggerDownload(ytStreamUrl(vid, f.formatId, true, `${baseName}-${f.quality}.${f.ext}`))}
+                      onClick={() => openYtVideoSave(f)}
                     >
-                      <Download size={12} /> Download
+                      <Download size={12} /> Save / Trim
                     </button>
                   </div>
                 </div>
@@ -572,23 +678,15 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
                 </div>
                 <button
                   className="ml-btn-accent"
-                  disabled={busyKey !== null}
-                  onClick={() =>
-                    downloadMuxed(
-                      "best-hd",
-                      ytMuxUrl(permalink, "", "video", `${baseName}-best.mp4`),
-                      `${baseName}-best.mp4`
-                    )
-                  }
+                  onClick={() => openYtVideoSave(undefined, true)}
                 >
-                  {busyKey === "best-hd" ? <Loader2 size={12} className="ml-spin" /> : <Download size={12} />}
-                  {busyKey === "best-hd" ? "Merging..." : "Download Best"}
+                  <Download size={12} /> Save / Trim Best
                 </button>
               </div>
               {(data.videoFormats || []).map((f: YouTubeVideoFormat) => {
                 const rowKey = `mux-${f.formatId}`;
                 const isBusy = busyKey === rowKey;
-                return (
+  return (
                   <div className="ml-format-row" key={`v-${f.formatId}`}>
                     <div>
                       <div className="ml-format-quality">
@@ -616,19 +714,9 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
                       )}
                       <button
                         className="ml-btn-accent"
-                        disabled={!f.hasAudio && busyKey !== null}
-                        onClick={() =>
-                          f.hasAudio
-                            ? triggerDownload(ytStreamUrl(vid, f.formatId, true, `${baseName}-${f.quality}.${f.ext}`))
-                            : downloadMuxed(
-                                rowKey,
-                                ytMuxUrl(permalink, f.formatId, "video", `${baseName}-${f.quality}.mp4`, f.height),
-                                `${baseName}-${f.quality}.mp4`
-                              )
-                        }
+                        onClick={() => openYtVideoSave(f)}
                       >
-                        {isBusy ? <Loader2 size={12} className="ml-spin" /> : <Download size={12} />}
-                        {isBusy ? "Merging..." : f.hasAudio ? "Download" : "Merge MP4"}
+                        <Download size={12} /> {f.hasAudio ? "Save / Trim" : "Trim / Merge MP4"}
                       </button>
                     </div>
                   </div>
@@ -649,13 +737,25 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
                 </div>
                 <button
                   className="ml-btn-accent"
-                  disabled={busyKey !== null}
                   onClick={() =>
-                    downloadMuxed("best-mp3", ytMuxUrl(permalink, "", "mp3", `${baseName}.mp3`), `${baseName}.mp3`)
+                    onOpenSave({
+                      kind: "audio",
+                      title: `${data.title || "YouTube Audio"} (MP3)`,
+                      defaultFilename: baseName,
+                      extHint: "mp3",
+                      previewSrc: data.audioFormats?.[0] ? ytStreamUrl(vid, data.audioFormats[0].formatId) : previewVideoSrc,
+                      rawUrl: permalink,
+                      browserDownloadHref: ytMuxUrl(permalink, "", "mp3", `${baseName}.mp3`),
+                      source: "youtube",
+                      youtubeUrl: permalink,
+                      formatId: "",
+                      mode: "mp3",
+                      durationHint: data.duration || null,
+                      qualityLabel: "Best MP3",
+                    })
                   }
                 >
-                  {busyKey === "best-mp3" ? <Loader2 size={12} className="ml-spin" /> : <Download size={12} />}
-                  {busyKey === "best-mp3" ? "Converting..." : "Download MP3"}
+                  <Download size={12} /> Save MP3
                 </button>
               </div>
               {(data.audioFormats || []).map((a: YouTubeAudioFormat) => (
@@ -676,7 +776,21 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
                     </button>
                     <button
                       onClick={() =>
-                        triggerDownload(ytStreamUrl(vid, a.formatId, true, `${baseName}-${safeName(a.quality)}.${a.ext}`))
+                        onOpenSave({
+                          kind: "audio",
+                          title: `${data.title || "YouTube Audio"} (${a.quality})`,
+                          defaultFilename: `${baseName}-${safeName(a.quality)}`,
+                          extHint: a.ext,
+                          previewSrc: ytStreamUrl(vid, a.formatId),
+                          rawUrl: permalink,
+                          browserDownloadHref: ytStreamUrl(vid, a.formatId, true, `${baseName}-${safeName(a.quality)}.${a.ext}`),
+                          source: "youtube",
+                          youtubeUrl: permalink,
+                          formatId: a.formatId,
+                          mode: "audio",
+                          durationHint: data.duration || null,
+                          qualityLabel: a.quality,
+                        })
                       }
                     >
                       <Download size={12} /> {a.ext.toUpperCase()}
@@ -705,7 +819,19 @@ const YouTubeView: React.FC<{ data: ExtractResponse }> = ({ data }) => {
                 </div>
                 <button
                   className="ml-btn-accent"
-                  onClick={() => triggerDownload(proxyDownloadUrl(t.url, `${baseName}-thumb-${safeName(t.label)}.jpg`))}
+                  onClick={() =>
+                    onOpenSave({
+                      kind: "image",
+                      title: `${data.title || "YouTube"} Thumbnail (${t.label})`,
+                      defaultFilename: `${baseName}-thumb-${safeName(t.label)}`,
+                      extHint: "jpg",
+                      previewSrc: proxyUrl(t.url),
+                      rawUrl: t.url,
+                      browserDownloadHref: proxyDownloadUrl(t.url, `${baseName}-thumb-${safeName(t.label)}.jpg`),
+                      source: "direct",
+                      qualityLabel: t.label,
+                    })
+                  }
                 >
                   <Download size={12} /> Save
                 </button>
@@ -733,6 +859,9 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
   const [selectedFormat, setSelectedFormat] = useState<string>("__best__");
   const [mediaFilter, setMediaFilter] = useState<"all" | "image" | "video">("all");
   const [history, setHistory] = useState<HistoryEntry[]>(loadHistory);
+  const [saveTarget, setSaveTarget] = useState<SaveModalTarget | null>(null);
+  const [localUploading, setLocalUploading] = useState(false);
+  const localFileRef = useRef<HTMLInputElement>(null);
   const [modalMedia, setModalMedia] = useState<{
     type: "video" | "image";
     src: string;
@@ -740,6 +869,7 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
     title: string;
     downloadHref: string;
     rawUrl: string;
+    saveTarget: SaveModalTarget;
   } | null>(null);
 
   const timerRef = useRef<number | null>(null);
@@ -811,6 +941,34 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
         window.clearInterval(timerRef.current);
         timerRef.current = null;
       }
+    }
+  };
+
+  const handleLocalUpload = async (file: File) => {
+    setLocalUploading(true);
+    setError(null);
+    try {
+      const res = await uploadLocalMedia(file);
+      setSaveTarget({
+        kind: res.kind,
+        title: `LOCAL · ${res.originalName}`,
+        defaultFilename: safeName(res.filename, "local-media"),
+        extHint: res.kind === "video" ? "mp4" : res.ext,
+        previewSrc: res.previewUrl,
+        fallbackPreviewSrc: res.fallbackPreviewUrl,
+        rawUrl: res.previewUrl,
+        browserDownloadHref: res.downloadUrl,
+        source: "local",
+        localId: res.localId,
+        durationHint: res.durationHint || null,
+        needsTranscode: Boolean(res.needsTranscode),
+        qualityLabel: [res.ext?.toUpperCase(), res.sizeH].filter(Boolean).join(" · ") || undefined,
+      });
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setLocalUploading(false);
+      if (localFileRef.current) localFileRef.current.value = "";
     }
   };
 
@@ -1016,6 +1174,30 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
                 </>
               )}
             </button>
+            <input
+              ref={localFileRef}
+              type="file"
+              accept=".mp4,.mov,.webm,.mkv,.m4v,.avi,.flv,.wmv,.ts,.mpg,.mpeg,.3gp,.ogv,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp"
+              style={{ display: "none" }}
+              onChange={(e) => e.target.files?.[0] && handleLocalUpload(e.target.files[0])}
+            />
+            <button
+              type="button"
+              className="ml-upload-btn"
+              disabled={localUploading}
+              onClick={() => localFileRef.current?.click()}
+              title="Upload a local video or image to trim, crop, toggle audio, and save into a folder"
+            >
+              {localUploading ? (
+                <>
+                  <Loader2 size={15} className="ml-spin" /> Uploading...
+                </>
+              ) : (
+                <>
+                  <Upload size={15} /> Upload Local
+                </>
+              )}
+            </button>
           </form>
 
           <div className="ml-caps">
@@ -1177,7 +1359,7 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
             )}
 
             {result.platform === "youtube" ? (
-              <YouTubeView data={result} />
+              <YouTubeView data={result} onOpenSave={setSaveTarget} />
             ) : (
               <>
                 {/* Summary counts + Global Image Format Selector */}
@@ -1241,6 +1423,7 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
                       platform={result.platform}
                       globalFormatLabel={selectedFormat}
                       onExpand={setModalMedia}
+                      onOpenSave={setSaveTarget}
                     />
                   ))}
                 </div>
@@ -1315,8 +1498,15 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
               <strong style={{ fontSize: 13 }}>{modalMedia.title}</strong>
               <div style={{ display: "flex", gap: 6 }}>
-                <button className="ml-btn-accent" onClick={() => triggerDownload(modalMedia.downloadHref)}>
-                  <Download size={13} /> Download
+                <button
+                  className="ml-btn-accent"
+                  onClick={() => {
+                    const st = modalMedia.saveTarget;
+                    setModalMedia(null);
+                    setSaveTarget(st);
+                  }}
+                >
+                  <Download size={13} /> {modalMedia.type === "video" ? "Save / Trim" : "Save"}
                 </button>
                 <a
                   href={modalMedia.rawUrl}
@@ -1350,6 +1540,8 @@ export const MemeLabPage: React.FC<Props> = ({ onBack }) => {
           </div>
         </div>
       )}
+      {/* ── Save to Folder / Trim Video Modal ── */}
+      {saveTarget && <SaveModal target={saveTarget} onClose={() => setSaveTarget(null)} />}
     </div>
   );
 };

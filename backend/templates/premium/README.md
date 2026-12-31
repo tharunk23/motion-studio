@@ -38,3 +38,4 @@ Active presets:
 - `08_mono_jump_left.json` — **Minimalist Jump-In Left** (spring jump-in from left + blur-out)
 - `09_mono_wave_rise.json` — **Minimalist Wave Rise** (text-only + wave ribbon, rise fade-in + fade-out)
 - `10_mono_orange_depth.json` — **Orange Depth Glitch** (master-color sync, radial gradient, 2 rotatable back lines, zoom-out/zoom-in + glitch-fade)
+- `13_path_stops.json` — **Path Stops** (1–4 customizable dots, rounded snake/line/arc/zigzag path, follow-path camera keyframes, word-by-word reveal, opening mask bars)

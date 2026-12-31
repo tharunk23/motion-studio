@@ -29,6 +29,7 @@ const snapController = require('./controller/snapController')
 const ytController = require('./controller/youtubeController')
 const twitterController = require('./controller/twitterController')
 const pinterestController = require('./controller/pinterestController')
+const saveController = require('./controller/saveController')
 
 const app = express()
 
@@ -142,6 +143,15 @@ app.post('/api/snapchat', snapController.extract)
 app.post('/api/youtube', ytController.extract)
 app.post('/api/twitter', twitterController.extract)
 app.post('/api/pinterest', pinterestController.extract)
+
+// ── Local Folder Picker & Direct / Trimmed Save Routes ────────────────────────
+app.get('/api/folders', saveController.listFolders)
+app.post('/api/folders', saveController.createFolder)
+app.post('/api/upload-local', saveController.uploadLocal)
+app.get('/api/local-file/:localId', saveController.streamLocalFile)
+app.get('/api/local-preview/:localId', saveController.previewLocalFile)
+app.get('/api/remote-preview', saveController.previewRemoteVideo)
+app.post('/api/save-media', saveController.saveMedia)
 
 // ── Unified Auto-Detect Route ─────────────────────────────────────────────────
 app.post('/api/extract', async (req, res) => {

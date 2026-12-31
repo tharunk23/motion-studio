@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ChevronDown, ChevronUp, Copy, Diamond, Maximize2, Minimize2, Pause, Play,
-  Plus, Scissors, SkipBack, Trash2, Volume2, VolumeX, ZoomIn, ZoomOut,
+  ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Diamond, Eye, EyeOff, Flag, Layers, Lock,
+  Maximize2, Minimize2, Pause, Play, Plus, Scissors, SkipBack, Trash2, Unlock, Volume2, VolumeX, ZoomIn, ZoomOut,
 } from "lucide-react";
 import { evaluateLayerAtTime, findLayerById } from "../engine/evaluator";
 import { TRANSITION_OPTIONS } from "../engine/effects";
+import { listExpandableTracks, type ExpandableTrackItem } from "../engine/premiumElementOverrides";
 import { api } from "../services/api";
 import { useProjectStore } from "../store/projectStore";
 import type { AudioClip, LibraryAudioItem } from "../types/scene";
@@ -40,13 +41,19 @@ const KF_PROPS = ["x", "y", "scaleX", "scaleY", "rotation", "opacity", "blur"];
 export const Timeline: React.FC = () => {
   const {
     project, templates, currentTime, seekVersion, isPlaying, activeSegmentId,
-    selectedLayerIds, selectedAudioClipId, backendOnline,
+    selectedLayerIds, selectedPremiumIds, selectedMonoKitElId, selectedNewsReportEl, selectedPosterEl, selectedNewsEl, selectedCinemaEl, selectedScarletEl, selectedPrismEl, selectedAudioClipId, backendOnline,
     setCurrentTime, seekTo, setIsPlaying, selectSegment, selectLayer, selectAudioClip,
     swapSegmentTemplate, resizeSegment, splitSegmentAt, duplicateSegment, deleteSegment,
     splitVideoLayerAt, addImageLayerFromAsset, addVideoLayer,
     addAudioClip, updateAudioClip, removeAudioClip, splitAudioClipAt,
     toggleKeyframeAtCurrent, addAllTransformKeyframesAtCurrent, moveKeyframe,
     updateKeyframeValue, updateKeyframeEasing, deleteKeyframe, removeAllKeyframesForProp,
+    copyKeyframesFromLayer, pasteKeyframesToLayer, rippleDeleteLayerSection, splitLayerClipAt,
+    addPremiumKeyframe, removePremiumKeyframeAt, movePremiumKeyframe, updatePremiumKeyframeEasing,
+    setPremiumElementTiming, togglePremiumElementVisible, updateSegmentTransitionDuration, updateLayerTrim,
+    selectPosterEl, selectNewsEl, selectCinemaEl, selectScarletEl, selectPrismEl, selectNewsReportEl, selectMonoKitEl,
+    copyEasing, copiedEasing, copiedKeyframes, addTimelineMarker, removeTimelineMarker,
+    autoKeyframe, setAutoKeyframe, updateLayer,
     setStatus,
   } = useProjectStore();
 
@@ -60,6 +67,13 @@ export const Timeline: React.FC = () => {
   const [waveforms, setWaveforms] = useState<Record<string, number[]>>({});
   const [audioMenuOpen, setAudioMenuOpen] = useState(false);
   const [libAudio, setLibAudio] = useState<LibraryAudioItem[]>([]);
+  const [selectedKfTimes, setSelectedKfTimes] = useState<number[]>([]);
+  const [dragTrackKf, setDragTrackKf] = useState<{ origT: number; curT: number } | null>(null);
+  const [showDopeSheet, setShowDopeSheet] = useState(false);
+  const [expandedSegIds, setExpandedSegIds] = useState<Record<string, boolean>>({});
+  const [showFxLane, setShowFxLane] = useState(true);
+  const [segmentEaseModal, setSegmentEaseModal] = useState<{ fromT: number; toT: number } | null>(null);
+  const [copiedSelKfs, setCopiedSelKfs] = useState<Array<{ prop: string; t: number; value: number; easing: any }> | null>(null);
 
   const lanesScrollRef = useRef<HTMLDivElement>(null);
   const audioInputRef = useRef<HTMLInputElement>(null);
@@ -218,6 +232,117 @@ export const Timeline: React.FC = () => {
   }, [totalDur, tickStep]);
 
   const activeSeg = project.segments.find((s) => s.id === activeSegmentId) || project.segments[0];
+  const expandedSegs = useMemo(
+    () => project.segments.filter((s) => Boolean(expandedSegIds[s.id])),
+    [project.segments, expandedSegIds]
+  );
+  const toggleSegExpanded = (segId: string) => {
+    setExpandedSegIds((prev) => ({ ...prev, [segId]: !prev[segId] }));
+  };
+  const allWordTicks = useMemo(() => {
+    const out: Array<{ word: string; start: number; end: number }> = [];
+    for (const s of project.segments) {
+      if (!s.words?.length) continue;
+      for (const w of s.words) out.push(w);
+    }
+    return out;
+  }, [project.segments]);
+  const snapTime = (rawSec: number, segStart: number, segEnd: number): number => {
+    if (project.snapping === false) return rawSec;
+    const threshold = Math.max(0.06, Math.min(0.22, 8 / Math.max(12, pxPerSec)));
+    const targets: number[] = [currentTime, segStart, segEnd, ...(project.beatMarkers || [])];
+    for (const mk of project.markers || []) targets.push(mk.t);
+    for (const w of allWordTicks) {
+      if (w.start >= segStart - 0.5 && w.start <= segEnd + 0.5) targets.push(w.start);
+    }
+    let best = rawSec;
+    let bestD = threshold;
+    for (const tg of targets) {
+      const d = Math.abs(tg - rawSec);
+      if (d < bestD) { bestD = d; best = tg; }
+    }
+    return best;
+  };
+  const selectExpandedTrack = (seg: typeof activeSeg, item: ExpandableTrackItem) => {
+    if (!seg) return;
+    selectSegment(seg.id);
+    if (!item.isPremium) {
+      selectLayer(item.key, false);
+      return;
+    }
+    if (seg.posterConfig) selectPosterEl(item.key as any);
+    else if (seg.newsReportConfig) selectNewsReportEl(item.key as any);
+    else if (seg.newsConfig) selectNewsEl(item.key as any);
+    else if (seg.cinemaConfig) selectCinemaEl(item.key as any);
+    else if (seg.scarletConfig) selectScarletEl(item.key as any);
+    else if (seg.prismConfig) selectPrismEl(item.key as any);
+    else if (seg.monoKitConfig) selectMonoKitEl(item.key);
+  };
+  const startExpandedBarDrag = (
+    e: React.PointerEvent,
+    seg: NonNullable<typeof activeSeg>,
+    item: ExpandableTrackItem,
+    mode: "move" | "trimLeft" | "trimRight"
+  ) => {
+    e.stopPropagation();
+    selectExpandedTrack(seg, item);
+    const el = e.currentTarget as HTMLElement;
+    try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    const startX = e.clientX;
+    const origS = item.start;
+    const origE = item.end;
+    const segDur = Math.max(0.05, seg.end - seg.start);
+    const onMove = (ev: PointerEvent) => {
+      const dt = (ev.clientX - startX) / Math.max(1, segDur * pxPerSec);
+      let ns = origS;
+      let ne = origE;
+      if (mode === "move") {
+        const span = origE - origS;
+        const candAbsStart = snapTime(seg.start + Math.max(0, Math.min(1 - span, origS + dt)) * segDur, seg.start, seg.end);
+        ns = Math.max(0, Math.min(1 - span, (candAbsStart - seg.start) / segDur));
+        ne = ns + span;
+      } else if (mode === "trimLeft") {
+        const candAbs = snapTime(seg.start + Math.max(0, Math.min(origE - 0.02, origS + dt)) * segDur, seg.start, seg.end);
+        ns = Math.max(0, Math.min(origE - 0.02, (candAbs - seg.start) / segDur));
+      } else {
+        const candAbs = snapTime(seg.start + Math.max(origS + 0.02, Math.min(1, origE + dt)) * segDur, seg.start, seg.end);
+        ne = Math.max(origS + 0.02, Math.min(1, (candAbs - seg.start) / segDur));
+      }
+      if (item.isPremium) setPremiumElementTiming(seg.id, item.key, ns, ne, false);
+      else updateLayerTrim(seg.id, item.key, ns, ne, false);
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      if (item.isPremium) {
+        const cur = useProjectStore.getState().project.segments.find((s) => s.id === seg.id)?.premiumTimingOverrides?.[item.key];
+        if (cur) setPremiumElementTiming(seg.id, item.key, cur.start, cur.end, true);
+      } else {
+        const segNow = useProjectStore.getState().project.segments.find((s) => s.id === seg.id);
+        const lNow = segNow ? findLayerById(segNow.layers, item.key) : null;
+        if (lNow) updateLayerTrim(seg.id, item.key, lNow.start, lNow.end, true);
+      }
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
+  const startTransDrag = (e: React.PointerEvent, segId: string, which: "in" | "out", origDur: number) => {
+    e.stopPropagation();
+    const el = e.currentTarget as HTMLElement;
+    try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    const startX = e.clientX;
+    const onMove = (ev: PointerEvent) => {
+      const dx = ev.clientX - startX;
+      const delta = (which === "in" ? dx : -dx) / Math.max(10, pxPerSec);
+      updateSegmentTransitionDuration(segId, which, Math.max(0.05, Math.min(4.0, origDur + delta)), false);
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
   const selectedLayer =
     activeSeg && selectedLayerIds.length === 1 ? findLayerById(activeSeg.layers, selectedLayerIds[0]) : null;
   const localT = activeSeg
@@ -225,19 +350,92 @@ export const Timeline: React.FC = () => {
     : 0;
   const evaluated = selectedLayer ? evaluateLayerAtTime(selectedLayer, localT) : null;
 
+  // Unified track target: works for BOTH standard layers AND ALL premium template layers/groups!
+  const activeTrack = useMemo(() => {
+    if (!activeSeg) return null;
+    if (selectedLayer) {
+      return {
+        isPremium: false,
+        key: selectedLayer.id,
+        name: selectedLayer.name,
+        start: selectedLayer.start,
+        end: selectedLayer.end,
+        keyframes: selectedLayer.keyframes || {},
+      };
+    }
+    const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+    const getPremKfs = (k: string) => activeSeg.premiumKeyframes?.[k] || {};
+
+    // Check selected premium group first
+    if (selectedPremiumIds.length === 1) {
+      const grp = (activeSeg.groups || []).find((g) => g.id === selectedPremiumIds[0]);
+      if (grp) {
+        return { isPremium: true, key: grp.id, name: `${grp.name} (${grp.memberIds.length})`, start: 0, end: 1, keyframes: getPremKfs(grp.id) };
+      }
+    }
+    if (activeSeg.monoKitConfig) {
+      const targetId = selectedMonoKitElId || (selectedPremiumIds.length ? selectedPremiumIds[0] : null);
+      const el = targetId ? activeSeg.monoKitConfig.elements.find((e) => e.id === targetId) : null;
+      if (el) {
+        const s = Math.max(0, Math.min(0.85, (el.anim?.delay || 0) / segDur));
+        const e = 1;
+        const baseKfs = getPremKfs(el.id);
+        // Show the element's built-in entrance timing as diamonds if user hasn't added custom ones yet
+        const kfs = Object.keys(baseKfs).length
+          ? baseKfs
+          : { anim: [{ t: Number(s.toFixed(3)), value: 0, easing: "easeOut" }, { t: Number(Math.min(1, s + (el.anim?.dur || 0.5) / segDur).toFixed(3)), value: 1, easing: "linear" }] };
+        return { isPremium: true, key: el.id, name: el.label, start: s, end: e, keyframes: kfs };
+      }
+    }
+    const premId =
+      (activeSeg.newsReportConfig && (selectedNewsReportEl || selectedPremiumIds[0])) ||
+      (activeSeg.posterConfig && (selectedPosterEl || selectedPremiumIds[0])) ||
+      (activeSeg.newsConfig && (selectedNewsEl || selectedPremiumIds[0])) ||
+      (activeSeg.cinemaConfig && (selectedCinemaEl || selectedPremiumIds[0])) ||
+      (activeSeg.scarletConfig && (selectedScarletEl || selectedPremiumIds[0])) ||
+      (activeSeg.prismConfig && (selectedPrismEl || selectedPremiumIds[0])) ||
+      null;
+    if (premId) {
+      const prettyMap: Record<string, string> = {
+        mImg: "m_img (Main)", sImg: "s_img (Sub)", bImg: "b_img (BG)",
+        heading: "Heading", subheading: "Subheading", subHeading: "Subheading",
+        mainHeading: "Main Heading", main: "Main Image", secondary: "Secondary Image",
+        subjectA: "Subject A", subjectB: "Subject B", title: "Title",
+        banner: "Banner", icon: "Icon", quote: "Quote", rectLeft: "Left Frame",
+        rectRightTop: "Right Top", rectRightBottom: "Right Bottom",
+      };
+      return {
+        isPremium: true,
+        key: String(premId),
+        name: prettyMap[String(premId)] || String(premId),
+        start: 0,
+        end: 1,
+        keyframes: getPremKfs(String(premId)),
+      };
+    }
+    return null;
+  }, [
+    activeSeg, selectedLayer, selectedPremiumIds, selectedMonoKitElId,
+    selectedNewsReportEl, selectedPosterEl, selectedNewsEl, selectedCinemaEl, selectedScarletEl, selectedPrismEl,
+  ]);
+
   // All video layers across segments positioned on the Video Track
   const videoBars = useMemo(() => {
-    const bars: Array<{ segId: string; layerId: string; name: string; start: number; end: number; isBg: boolean }> = [];
+    const bars: Array<{ segId: string; segStart: number; segDur: number; layerId: string; name: string; start: number; end: number; relStart: number; relEnd: number; isBg: boolean }> = [];
     for (const seg of project.segments) {
       const dur = Math.max(0.1, seg.end - seg.start);
       for (const l of seg.layers) {
         if (l.type === "video" && l.video && l.visible) {
           bars.push({
             segId: seg.id,
+            segStart: seg.start,
+            segDur: dur,
             layerId: l.id,
             name: l.name,
             start: seg.start + l.start * dur,
             end: seg.start + l.end * dur,
+            relStart: l.start,
+            relEnd: l.end,
             isBg: Boolean(l.video.isBackground),
           });
         }
@@ -245,6 +443,77 @@ export const Timeline: React.FC = () => {
     }
     return bars;
   }, [project.segments]);
+
+  // All added/active image layers across ALL templates (standard, custom, AND premium!)
+  const imageBars = useMemo(() => {
+    const bars: Array<{ segId: string; segStart: number; segDur: number; layerId: string; name: string; start: number; end: number; relStart: number; relEnd: number; isBg: boolean }> = [];
+    for (const seg of project.segments) {
+      const dur = Math.max(0.1, seg.end - seg.start);
+      for (const l of seg.layers) {
+        if (l.type === "image" && l.image?.url && l.visible) {
+          bars.push({
+            segId: seg.id,
+            segStart: seg.start,
+            segDur: dur,
+            layerId: l.id,
+            name: l.name,
+            start: seg.start + l.start * dur,
+            end: seg.start + l.end * dur,
+            relStart: l.start,
+            relEnd: l.end,
+            isBg: Boolean(l.image.fit === "cover" && l.image.width >= 0.98),
+          });
+        }
+      }
+    }
+    return bars;
+  }, [project.segments]);
+
+  const startMediaLayerDrag = (
+    e: React.PointerEvent,
+    bar: { segId: string; segDur: number; layerId: string; name: string; relStart: number; relEnd: number },
+    mode: "move" | "trimLeft" | "trimRight"
+  ) => {
+    e.stopPropagation();
+    selectSegment(bar.segId);
+    selectLayer(bar.layerId);
+    const startX = e.clientX;
+    const origS = bar.relStart;
+    const origE = bar.relEnd;
+    const span = Math.max(0.05, origE - origS);
+    const targetEl = e.currentTarget as HTMLElement;
+    try { targetEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    draggingRef.current = true;
+
+    const onMove = (ev: PointerEvent) => {
+      const dSec = (ev.clientX - startX) / Math.max(1, pxPerSec);
+      const dRel = dSec / Math.max(0.1, bar.segDur);
+      let ns = origS;
+      let ne = origE;
+      if (mode === "move") {
+        ns = Math.max(0, Math.min(1 - span, origS + dRel));
+        ne = ns + span;
+      } else if (mode === "trimLeft") {
+        ns = Math.max(0, Math.min(origE - 0.04, origS + dRel));
+      } else {
+        ne = Math.min(1, Math.max(origS + 0.04, origE + dRel));
+      }
+      updateLayer(bar.segId, bar.layerId, (l) => ({
+        ...l,
+        start: Number(ns.toFixed(4)),
+        end: Number(ne.toFixed(4)),
+      }), false);
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      try { targetEl.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+      draggingRef.current = false;
+      setStatus(`Updated timing for "${bar.name}"`);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
 
   const fitZoom = () => {
     const el = lanesScrollRef.current;
@@ -529,6 +798,10 @@ export const Timeline: React.FC = () => {
             <input type="checkbox" checked={ripple} onChange={(e) => setRipple(e.target.checked)} />
             Ripple
           </label>
+          <label className="chk" style={{ fontSize: 11 }} title="When dragging a keyframed layer on canvas, record a keyframe at the playhead automatically">
+            <input type="checkbox" checked={autoKeyframe} onChange={(e) => setAutoKeyframe(e.target.checked)} />
+            Auto-KF
+          </label>
           {activeSeg && (
             <>
               <button className="icon-btn" title="Duplicate active segment" onClick={() => duplicateSegment(activeSeg.id)}>
@@ -539,6 +812,136 @@ export const Timeline: React.FC = () => {
               </button>
             </>
           )}
+          {activeTrack && activeSeg && (() => {
+            const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+            const allTimes = Array.from(
+              new Set(
+                Object.values(activeTrack.keyframes || {})
+                  .flatMap((list) => list.map((k) => Number(k.t.toFixed(3))))
+              )
+            ).sort((a, b) => a - b);
+            const prevT = [...allTimes].reverse().find((t) => t < localT - 0.015);
+            const nextT = allTimes.find((t) => t > localT + 0.015);
+            const hasAtNow = allTimes.some((t) => Math.abs(t - localT) < 0.02);
+            return (
+              <div style={{ display: "flex", alignItems: "center", gap: 3, marginLeft: 6, paddingLeft: 8, borderLeft: "1px solid var(--border)" }}>
+                <button
+                  className="icon-btn"
+                  disabled={prevT === undefined}
+                  title="Previous keyframe"
+                  onClick={() => prevT !== undefined && seekTo(activeSeg.start + prevT * segDur)}
+                >
+                  <ChevronLeft size={12} />
+                </button>
+                <button
+                  className="icon-btn"
+                  style={{ color: "#68f5a4" }}
+                  title="Add keyframe (◆+) at playhead"
+                  onClick={() => {
+                    if (!activeTrack.isPremium && selectedLayer && evaluated) {
+                      addAllTransformKeyframesAtCurrent(activeSeg.id, selectedLayer.id, evaluated.transform, evaluated.blur);
+                    } else {
+                      addPremiumKeyframe(activeSeg.id, activeTrack.key, localT);
+                      setStatus(`Added keyframe on ${activeTrack.name}`);
+                    }
+                  }}
+                >
+                  <Diamond size={11} />+
+                </button>
+                <button
+                  className="icon-btn"
+                  style={{ color: "#fca5a5" }}
+                  disabled={!hasAtNow && selectedKfTimes.length === 0}
+                  title="Remove keyframe (◆−) at playhead"
+                  onClick={() => {
+                    const targets = selectedKfTimes.length > 0 ? selectedKfTimes : [localT];
+                    if (!activeTrack.isPremium && selectedLayer) {
+                      Object.keys(selectedLayer.keyframes || {}).forEach((prop) => {
+                        (selectedLayer.keyframes[prop] || []).forEach((k) => {
+                          if (targets.some((tt) => Math.abs(k.t - tt) < 0.025)) {
+                            deleteKeyframe(activeSeg.id, selectedLayer.id, prop, k.t);
+                          }
+                        });
+                      });
+                    } else {
+                      targets.forEach((tt) => removePremiumKeyframeAt(activeSeg.id, activeTrack.key, tt, activeTrack.keyframes));
+                    }
+                    setSelectedKfTimes([]);
+                  }}
+                >
+                  <Diamond size={11} />−
+                </button>
+                <button
+                  className="icon-btn"
+                  disabled={nextT === undefined}
+                  title="Next keyframe"
+                  onClick={() => nextT !== undefined && seekTo(activeSeg.start + nextT * segDur)}
+                >
+                  <ChevronRight size={12} />
+                </button>
+                <button
+                  className="icon-btn"
+                  disabled={activeTrack.isPremium}
+                  title="Split selected layer clip at playhead"
+                  onClick={() => selectedLayer && splitLayerClipAt(activeSeg.id, selectedLayer.id, currentTime)}
+                >
+                  <Scissors size={11} />
+                </button>
+                <button
+                  className="icon-btn danger"
+                  disabled={activeTrack.isPremium}
+                  title="Ripple delete selected section & shift following keyframes"
+                  onClick={() => selectedLayer && rippleDeleteLayerSection(activeSeg.id, selectedLayer.id, currentTime)}
+                >
+                  <Trash2 size={11} />
+                </button>
+                <button
+                  className="icon-btn"
+                  title="Copy keyframes"
+                  onClick={() => {
+                    if (selectedKfTimes.length > 0) {
+                      const bundle: Array<{ prop: string; t: number; value: number; easing: any }> = [];
+                      Object.entries(activeTrack.keyframes || {}).forEach(([prop, list]) => {
+                        list.forEach((k) => {
+                          if (selectedKfTimes.some((tt) => Math.abs(k.t - tt) < 0.025)) {
+                            bundle.push({ prop, t: k.t, value: k.value, easing: k.easing });
+                          }
+                        });
+                      });
+                      setCopiedSelKfs(bundle);
+                      setStatus(`Copied ${bundle.length} keyframe(s)`);
+                    } else if (selectedLayer) {
+                      copyKeyframesFromLayer(activeSeg.id, selectedLayer.id);
+                    }
+                  }}
+                >
+                  <Copy size={11} />
+                </button>
+                {(copiedSelKfs?.length || copiedKeyframes) && (
+                  <button
+                    style={{ padding: "2px 6px", fontSize: 10 }}
+                    title="Paste keyframes"
+                    onClick={() => {
+                      if (copiedSelKfs && copiedSelKfs.length) {
+                        copiedSelKfs.forEach((item) => {
+                          if (!activeTrack.isPremium && selectedLayer) {
+                            toggleKeyframeAtCurrent(activeSeg.id, selectedLayer.id, item.prop, item.value, item.easing);
+                          } else {
+                            addPremiumKeyframe(activeSeg.id, activeTrack.key, localT, item.prop, item.value, item.easing);
+                          }
+                        });
+                        setStatus(`Pasted ${copiedSelKfs.length} keyframe(s) at playhead`);
+                      } else if (selectedLayer) {
+                        pasteKeyframesToLayer(activeSeg.id, selectedLayer.id);
+                      }
+                    }}
+                  >
+                    Paste
+                  </button>
+                )}
+              </div>
+            );
+          })()}
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -554,6 +957,13 @@ export const Timeline: React.FC = () => {
           />
           <button className="icon-btn" title="Zoom in timeline" onClick={() => adjustZoom(1.45)}><ZoomIn size={13} /></button>
           <button style={{ padding: "4px 8px", fontSize: 11 }} onClick={fitZoom}>Fit</button>
+          <button
+            className="icon-btn"
+            title="Add timeline marker at playhead"
+            onClick={() => addTimelineMarker(`M${(project.markers?.length || 0) + 1}`)}
+          >
+            <Flag size={12} />
+          </button>
           <span className="hint" style={{ fontSize: 10, minWidth: 42 }}>{Math.round(pxPerSec)}px/s</span>
           <button
             className="icon-btn"
@@ -577,16 +987,197 @@ export const Timeline: React.FC = () => {
 
       {!minimized && (
         <div className="tl-body">
+          {/* 1-Click Motion Chips + hint when a layer is selected */}
+          {activeTrack && activeSeg && (
+            <div className="motion-chips-bar">
+              <span className="hint" style={{ fontSize: 10, marginRight: 4 }}>
+                <strong style={{ color: "#ffe100" }}>{activeTrack.name}</strong> · Move playhead → drag on canvas:
+              </span>
+              {!activeTrack.isPremium && selectedLayer && (
+                <>
+                  {(
+                    [
+                      ["Fade In", (l: typeof selectedLayer) => ({ opacity: [{ t: 0, value: 0, easing: "easeOut" }, { t: 0.3, value: l.transform.opacity || 1, easing: "linear" }] })],
+                      ["Pop", (l: typeof selectedLayer) => ({ scaleX: [{ t: 0, value: 0.3, easing: "back" }, { t: 0.35, value: l.transform.scaleX || 1, easing: "easeOut" }], scaleY: [{ t: 0, value: 0.3, easing: "back" }, { t: 0.35, value: l.transform.scaleY || 1, easing: "easeOut" }] })],
+                      ["Slide ←", (l: typeof selectedLayer) => ({ x: [{ t: 0, value: l.transform.x + 0.35, easing: "easeOut" }, { t: 0.38, value: l.transform.x, easing: "easeOut" }], opacity: [{ t: 0, value: 0, easing: "easeOut" }, { t: 0.25, value: 1, easing: "linear" }] })],
+                      ["Slide →", (l: typeof selectedLayer) => ({ x: [{ t: 0, value: l.transform.x - 0.35, easing: "easeOut" }, { t: 0.38, value: l.transform.x, easing: "easeOut" }], opacity: [{ t: 0, value: 0, easing: "easeOut" }, { t: 0.25, value: 1, easing: "linear" }] })],
+                      ["Slide ↑", (l: typeof selectedLayer) => ({ y: [{ t: 0, value: l.transform.y + 0.16, easing: "easeOut" }, { t: 0.38, value: l.transform.y, easing: "easeOut" }], opacity: [{ t: 0, value: 0, easing: "easeOut" }, { t: 0.25, value: 1, easing: "linear" }] })],
+                      ["Zoom In", (l: typeof selectedLayer) => ({ scaleX: [{ t: 0, value: 0.65, easing: "easeOut" }, { t: 1, value: (l.transform.scaleX || 1) * 1.15, easing: "linear" }], scaleY: [{ t: 0, value: 0.65, easing: "easeOut" }, { t: 1, value: (l.transform.scaleY || 1) * 1.15, easing: "linear" }] })],
+                      ["Ken Burns", (l: typeof selectedLayer) => ({ scaleX: [{ t: 0, value: 1.0, easing: "linear" }, { t: 1, value: (l.transform.scaleX || 1) * 1.16, easing: "linear" }], scaleY: [{ t: 0, value: 1.0, easing: "linear" }, { t: 1, value: (l.transform.scaleY || 1) * 1.16, easing: "linear" }] })],
+                      ["Bounce", (l: typeof selectedLayer) => ({ y: [{ t: 0, value: l.transform.y - 0.18, easing: "bounce" }, { t: 0.5, value: l.transform.y, easing: "easeOut" }] })],
+                      ["Float", (l: typeof selectedLayer) => ({ y: [{ t: 0, value: l.transform.y, easing: "easeInOut" }, { t: 0.5, value: l.transform.y - 0.03, easing: "easeInOut" }, { t: 1, value: l.transform.y, easing: "easeInOut" }] })],
+                    ] as Array<[string, (l: NonNullable<typeof selectedLayer>) => Record<string, any[]>]>
+                  ).map(([lbl, makeKfs]) => (
+                    <button
+                      key={lbl}
+                      style={{ padding: "2px 7px", fontSize: 10, flexShrink: 0 }}
+                      onClick={() => {
+                        updateLayer(activeSeg.id, selectedLayer.id, (l) => ({
+                          ...l,
+                          keyframes: { ...l.keyframes, ...makeKfs(l) },
+                        }));
+                        setStatus(`Applied "${lbl}" motion to ${selectedLayer.name}`);
+                      }}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </>
+              )}
+              <button
+                style={{ marginLeft: "auto", padding: "2px 7px", fontSize: 10, flexShrink: 0 }}
+                onClick={() => setShowDopeSheet((v) => !v)}
+              >
+                {showDopeSheet ? "Hide Property Tracks ▴" : "Property Tracks ▾"}
+              </button>
+            </div>
+          )}
           <div className="tl-grid">
             <div className="tl-headers">
               <div className="tl-hdr ruler">Time (s)</div>
-              <div className="tl-hdr scenes">
-                <span>Scenes</span>
+              <div className="tl-hdr scenes" style={{ gap: 4 }}>
+                <span style={{ flex: 1 }}>Scenes</span>
+                <button
+                  className="icon-btn"
+                  style={{ padding: "1px 5px", fontSize: 9.5, gap: 2, display: "inline-flex", alignItems: "center", borderColor: activeSeg && expandedSegIds[activeSeg.id] ? "#ffe100" : undefined, color: activeSeg && expandedSegIds[activeSeg.id] ? "#ffe100" : undefined }}
+                  title="Expand / collapse all layers inside the active template on the timeline"
+                  onClick={() => activeSeg && toggleSegExpanded(activeSeg.id)}
+                >
+                  <Layers size={10} />
+                  {activeSeg && expandedSegIds[activeSeg.id] ? "▾" : "▸"}
+                </button>
                 <span style={{ fontWeight: 400 }}>{project.segments.length}</span>
               </div>
+              {expandedSegs.map((eseg) => {
+                const tracks = listExpandableTracks(eseg);
+                return tracks.map((item) => {
+                  const isSel =
+                    activeSegmentId === eseg.id &&
+                    (item.isPremium
+                      ? (selectedPosterEl === item.key || selectedNewsReportEl === item.key || selectedNewsEl === item.key || selectedCinemaEl === item.key || selectedScarletEl === item.key || selectedPrismEl === item.key || selectedMonoKitElId === item.key)
+                      : selectedLayerIds.includes(item.key));
+                  const segDur = Math.max(0.05, eseg.end - eseg.start);
+                  const playFrac = Math.max(0, Math.min(1, (currentTime - eseg.start) / segDur));
+                  return (
+                    <div
+                      key={`exp_hdr_${eseg.id}_${item.key}`}
+                      className="tl-hdr"
+                      onClick={() => selectExpandedTrack(eseg, item)}
+                      style={{
+                        height: 28,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 3,
+                        padding: "0 5px 0 8px",
+                        cursor: "pointer",
+                        background: isSel ? "rgba(255,225,0,0.10)" : "rgba(15,23,42,0.55)",
+                        borderLeft: `3px solid ${item.color}`,
+                        fontSize: 9.5,
+                      }}
+                      title={`${item.label} — click to select, [ / ] to trim in/out to playhead`}
+                    >
+                      <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: isSel ? "#ffe100" : item.visible ? "#e2e8f0" : "#64748b", fontWeight: isSel ? 700 : 500 }}>
+                        {item.label}
+                      </span>
+                      <button
+                        className="icon-btn"
+                        style={{ padding: "0 2px", fontSize: 9, lineHeight: 1 }}
+                        title="Trim In to playhead ([)"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const ns = Math.min(item.end - 0.03, playFrac);
+                          if (item.isPremium) setPremiumElementTiming(eseg.id, item.key, ns, item.end);
+                          else updateLayerTrim(eseg.id, item.key, ns, item.end);
+                          setStatus(`Trimmed ${item.label} IN → ${currentTime.toFixed(2)}s`);
+                        }}
+                      >
+                        [
+                      </button>
+                      <button
+                        className="icon-btn"
+                        style={{ padding: "0 2px", fontSize: 9, lineHeight: 1 }}
+                        title="Trim Out to playhead (])"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const ne = Math.max(item.start + 0.03, playFrac);
+                          if (item.isPremium) setPremiumElementTiming(eseg.id, item.key, item.start, ne);
+                          else updateLayerTrim(eseg.id, item.key, item.start, ne);
+                          setStatus(`Trimmed ${item.label} OUT → ${currentTime.toFixed(2)}s`);
+                        }}
+                      >
+                        ]
+                      </button>
+                      <button
+                        className="icon-btn"
+                        style={{ padding: "0 2px", opacity: item.visible ? 0.9 : 0.4 }}
+                        title={item.visible ? "Hide layer" : "Show layer"}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (item.isPremium) togglePremiumElementVisible(eseg.id, item.key);
+                          else updateLayer(eseg.id, item.key, (l) => ({ ...l, visible: !l.visible }));
+                        }}
+                      >
+                        {item.visible ? <Eye size={10} /> : <EyeOff size={10} />}
+                      </button>
+                      {!item.isPremium && (
+                        <button
+                          className="icon-btn"
+                          style={{ padding: "0 2px", opacity: item.locked ? 0.95 : 0.4 }}
+                          title={item.locked ? "Unlock layer" : "Lock layer"}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            updateLayer(eseg.id, item.key, (l) => ({ ...l, locked: !l.locked }));
+                          }}
+                        >
+                          {item.locked ? <Lock size={9} /> : <Unlock size={9} />}
+                        </button>
+                      )}
+                    </div>
+                  );
+                });
+              })}
+              {activeTrack && activeSeg && (() => {
+                const allTimes = Array.from(
+                  new Set(
+                    Object.values(activeTrack.keyframes || {})
+                      .flatMap((list) => list.map((k) => Number(k.t.toFixed(3))))
+                  )
+                ).sort((a, b) => a - b);
+                return (
+                  <div
+                    className="tl-hdr"
+                    style={{
+                      height: 44, display: "flex", alignItems: "center", justifyContent: "space-between",
+                      gap: 4, padding: "4px 8px", background: "rgba(255,225,0,0.06)", borderLeft: "2px solid var(--accent)",
+                    }}
+                  >
+                    <span style={{ fontSize: 10.5, fontWeight: 700, color: "#ffe100", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {activeTrack.name}
+                    </span>
+                    <span className="hint" style={{ fontSize: 9.5, flexShrink: 0 }}>{allTimes.length}◆</span>
+                  </div>
+                );
+              })()}
               <div className="tl-hdr videos">
                 <span>Video</span>
                 <span style={{ fontWeight: 400 }}>{videoBars.length}</span>
+              </div>
+              <div className="tl-hdr videos" style={{ background: "rgba(34,197,94,0.06)", borderLeft: "2px solid rgba(34,197,94,0.5)" }}>
+                <span>Images</span>
+                <span style={{ fontWeight: 400 }}>{imageBars.length}</span>
+              </div>
+              <div
+                className="tl-hdr"
+                style={{
+                  height: showFxLane ? 28 : 20, display: "flex", alignItems: "center", justifyContent: "space-between",
+                  padding: "0 8px", fontSize: 10, background: "rgba(168,85,247,0.08)", borderLeft: "2px solid rgba(168,85,247,0.6)",
+                  cursor: "pointer",
+                }}
+                title="Toggle FX & Transitions duration lane"
+                onClick={() => setShowFxLane((v) => !v)}
+              >
+                <span>FX / Trans</span>
+                <span>{showFxLane ? "▾" : "▸"}</span>
               </div>
               <div className="tl-hdr audio" style={{ height: Math.max(42, audioClips.length * 42) }}>
                 <span>Audio</span>
@@ -692,6 +1283,41 @@ export const Timeline: React.FC = () => {
                       {tk.major && <span className="tl-tick-label">{fmtRuler(tk.t, tickStep.decimal)}</span>}
                     </div>
                   ))}
+                  {(project.beatMarkers || []).map((bt, bi) => (
+                    <div
+                      key={`bt_${bi}`}
+                      title={`Beat @ ${bt.toFixed(2)}s`}
+                      style={{ position: "absolute", top: 0, bottom: 0, left: bt * pxPerSec, width: 1.5, background: "rgba(168,85,247,0.55)", pointerEvents: "none" }}
+                    />
+                  ))}
+                  {pxPerSec >= 24 && allWordTicks.map((wt, wi) => (
+                    <div
+                      key={`wd_${wi}_${wt.start}`}
+                      title={`"${wt.word}" @ ${wt.start.toFixed(2)}s — click to jump`}
+                      onClick={(e) => { e.stopPropagation(); seekTo(wt.start); }}
+                      style={{
+                        position: "absolute", bottom: 0, left: wt.start * pxPerSec,
+                        height: 6, width: Math.max(1.5, (wt.end - wt.start) * pxPerSec),
+                        background: "rgba(56,189,248,0.45)", borderLeft: "1px solid rgba(125,211,252,0.85)",
+                        cursor: "pointer", zIndex: 4,
+                      }}
+                    />
+                  ))}
+                  {(project.markers || []).map((mk) => (
+                    <div
+                      key={mk.id}
+                      title={`${mk.label} (${mk.t.toFixed(2)}s) — click to jump, right-click to remove`}
+                      onClick={(e) => { e.stopPropagation(); seekTo(mk.t); }}
+                      onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); removeTimelineMarker(mk.id); }}
+                      style={{
+                        position: "absolute", top: 1, left: mk.t * pxPerSec, transform: "translateX(-50%)",
+                        background: mk.color || "#38bdf8", color: "#081018", fontSize: 8.5, fontWeight: 800,
+                        padding: "0 4px", borderRadius: 3, cursor: "pointer", zIndex: 8, whiteSpace: "nowrap",
+                      }}
+                    >
+                      {mk.label}
+                    </div>
+                  ))}
                 </div>
 
                 {/* Scenes / Template Segments Lane */}
@@ -725,10 +1351,27 @@ export const Timeline: React.FC = () => {
                             <span className="hint" style={{ fontSize: 9.5, whiteSpace: "nowrap" }}>
                               {(seg.end - seg.start).toFixed(1)}s
                             </span>
-                            {width >= 150 && (
+                            <button
+                              className="icon-btn"
+                              style={{
+                                padding: "1px 5px", fontSize: 8.5, lineHeight: 1.15, whiteSpace: "nowrap",
+                                background: expandedSegIds[seg.id] ? "rgba(255,225,0,0.22)" : "rgba(15,23,42,0.55)",
+                                borderColor: expandedSegIds[seg.id] ? "#ffe100" : "rgba(148,163,184,0.35)",
+                                color: expandedSegIds[seg.id] ? "#ffe100" : "#e2e8f0",
+                              }}
+                              title="Show / hide all layers of this template right on the timeline (trim, move, keyframe against audio)"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                selectSegment(seg.id);
+                                toggleSegExpanded(seg.id);
+                              }}
+                            >
+                              {expandedSegIds[seg.id] ? "Layers ▾" : "Layers ▸"}
+                            </button>
+                            {width >= 210 && (
                               <select
                                 className="seg-swap"
-                                style={{ maxWidth: 118 }}
+                                style={{ maxWidth: 112 }}
                                 value={seg.templateId}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={(e) => swapSegmentTemplate(seg.id, e.target.value)}
@@ -743,28 +1386,330 @@ export const Timeline: React.FC = () => {
                   })}
                 </div>
 
-                {/* Video Layers Lane */}
+                {/* Expanded Template Layers Stack (shows EVERY element & overlay layer aligned under audio/word ticks!) */}
+                {expandedSegs.map((eseg) => {
+                  const segDur = Math.max(0.05, eseg.end - eseg.start);
+                  const tracks = listExpandableTracks(eseg);
+                  return tracks.map((item) => {
+                    const leftPx = (eseg.start + item.start * segDur) * pxPerSec;
+                    const widthPx = Math.max(18, (item.end - item.start) * segDur * pxPerSec);
+                    const isSel =
+                      activeSegmentId === eseg.id &&
+                      (item.isPremium
+                        ? (selectedPosterEl === item.key || selectedNewsReportEl === item.key || selectedNewsEl === item.key || selectedCinemaEl === item.key || selectedScarletEl === item.key || selectedPrismEl === item.key || selectedMonoKitElId === item.key)
+                        : selectedLayerIds.includes(item.key));
+                    const kfTimes = Array.from(
+                      new Set(
+                        Object.values(item.keyframes || {})
+                          .flatMap((list) => list.map((k) => Number(k.t.toFixed(3))))
+                      )
+                    ).sort((a, b) => a - b);
+                    return (
+                      <div
+                        key={`exp_lane_${eseg.id}_${item.key}`}
+                        className="tl-lane"
+                        style={{
+                          height: 28,
+                          position: "relative",
+                          background: isSel ? "rgba(255,225,0,0.04)" : "rgba(15,23,42,0.32)",
+                          borderBottom: "1px solid rgba(148,163,184,0.12)",
+                        }}
+                        onClick={() => selectExpandedTrack(eseg, item)}
+                      >
+                        <div
+                          title={`${item.label} · ${(eseg.start + item.start * segDur).toFixed(2)}s – ${(eseg.start + item.end * segDur).toFixed(2)}s\nDrag body to shift timing (animation moves intact) · Drag edges to trim`}
+                          onPointerDown={(e) => startExpandedBarDrag(e, eseg, item, "move")}
+                          style={{
+                            position: "absolute",
+                            left: leftPx,
+                            width: widthPx,
+                            top: 4,
+                            height: 20,
+                            borderRadius: 4,
+                            cursor: "grab",
+                            opacity: item.visible ? 1 : 0.35,
+                            background: isSel ? `${item.color}55` : `${item.color}30`,
+                            border: `1px solid ${isSel ? "#ffe100" : item.color}`,
+                            display: "flex",
+                            alignItems: "center",
+                            overflow: "visible",
+                          }}
+                        >
+                          <div className="clip-handle left" onPointerDown={(e) => startExpandedBarDrag(e, eseg, item, "trimLeft")} />
+                          <div className="clip-handle right" onPointerDown={(e) => startExpandedBarDrag(e, eseg, item, "trimRight")} />
+                          <span style={{ fontSize: 9, fontWeight: 600, color: "#f8fafc", padding: "0 6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", pointerEvents: "none" }}>
+                            {item.label}
+                          </span>
+                          {kfTimes.map((kt) => {
+                            const relPct = Math.max(0, Math.min(100, ((kt - item.start) / Math.max(0.02, item.end - item.start)) * 100));
+                            return (
+                              <div
+                                key={`ekf_${kt}`}
+                                style={{
+                                  position: "absolute",
+                                  left: `${relPct}%`,
+                                  top: "50%",
+                                  width: 7,
+                                  height: 7,
+                                  transform: "translate(-50%, -50%) rotate(45deg)",
+                                  background: "#ffe100",
+                                  border: "1px solid #090d16",
+                                  pointerEvents: "none",
+                                }}
+                              />
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  });
+                })}
+
+                {/* Selected-Layer Keyframe Track (between Scenes and Video — works for ALL standard & premium layers!) */}
+                {activeTrack && activeSeg && (() => {
+                  const segDur = Math.max(0.05, activeSeg.end - activeSeg.start);
+                  const clipLeft = (activeSeg.start + activeTrack.start * segDur) * pxPerSec;
+                  const clipWidth = Math.max(20, (activeTrack.end - activeTrack.start) * segDur * pxPerSec);
+                  const allTimes = Array.from(
+                    new Set(
+                      Object.values(activeTrack.keyframes || {})
+                        .flatMap((list) => list.map((k) => Number(k.t.toFixed(3))))
+                    )
+                  ).sort((a, b) => a - b);
+                  return (
+                    <div className="tl-lane" style={{ height: 44, position: "relative", background: "rgba(255,225,0,0.03)", borderBottom: "1px solid rgba(255,225,0,0.18)" }}>
+                      <div
+                        style={{
+                          position: "absolute", left: clipLeft, width: clipWidth, top: 8, height: 28,
+                          borderRadius: 6, background: "linear-gradient(90deg, rgba(255,225,0,0.16), rgba(59,130,246,0.16))",
+                          border: "1px solid rgba(255,225,0,0.45)",
+                        }}
+                      >
+                        <span style={{ position: "absolute", left: 6, top: 2, fontSize: 9, color: "#ffe100", fontWeight: 700, pointerEvents: "none" }}>
+                          {activeTrack.name}
+                        </span>
+                      </div>
+
+                      {/* Clickable segments between diamonds -> open Easing Graph modal */}
+                      {allTimes.map((tA, i) => {
+                        if (i >= allTimes.length - 1) return null;
+                        const tB = allTimes[i + 1];
+                        const xA = (activeSeg.start + tA * segDur) * pxPerSec;
+                        const xB = (activeSeg.start + tB * segDur) * pxPerSec;
+                        if (xB - xA < 10) return null;
+                        return (
+                          <div
+                            key={`seg_${tA}_${tB}`}
+                            title="Click to edit easing curve between these keyframes"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSegmentEaseModal({ fromT: tA, toT: tB });
+                            }}
+                            style={{
+                              position: "absolute", left: xA + 6, width: Math.max(4, xB - xA - 12), top: 24, height: 10,
+                              cursor: "pointer", borderBottom: "2px solid rgba(56,189,248,0.6)", zIndex: 3,
+                            }}
+                          />
+                        );
+                      })}
+
+                      {/* All existing keyframes as draggable / multi-selectable diamonds */}
+                      {allTimes.map((kt) => {
+                        const isDraggingThis = Boolean(dragTrackKf && Math.abs(dragTrackKf.origT - kt) < 0.005);
+                        const renderKt = isDraggingThis && dragTrackKf ? dragTrackKf.curT : kt;
+                        const xPx = (activeSeg.start + renderKt * segDur) * pxPerSec;
+                        const isMultiSel = selectedKfTimes.some((st) => Math.abs(st - kt) < 0.02);
+                        return (
+                          <div
+                            key={`trk_${kt}`}
+                            title={`Keyframe @ ${(activeSeg.start + renderKt * segDur).toFixed(2)}s — drag to move, Ctrl/Shift+click to multi-select`}
+                            onPointerDown={(e) => {
+                              e.stopPropagation();
+                              if (e.ctrlKey || e.metaKey || e.shiftKey) {
+                                setSelectedKfTimes((prev) =>
+                                  prev.some((x) => Math.abs(x - kt) < 0.02)
+                                    ? prev.filter((x) => Math.abs(x - kt) >= 0.02)
+                                    : [...prev, kt]
+                                );
+                                return;
+                              }
+                              setSelectedKfTimes([kt]);
+                              setDragTrackKf({ origT: kt, curT: kt });
+                              const targetEl = e.currentTarget as HTMLElement;
+                              try { targetEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+                              const startX = e.clientX;
+                              const origKt = kt;
+                              let latestKt = kt;
+                              const onMove = (ev: PointerEvent) => {
+                                const dx = ev.clientX - startX;
+                                const dt = dx / Math.max(1, segDur * pxPerSec);
+                                latestKt = Number(Math.max(0, Math.min(1, origKt + dt)).toFixed(3));
+                                setDragTrackKf({ origT: origKt, curT: latestKt });
+                                seekTo(activeSeg.start + latestKt * segDur);
+                              };
+                              const onUp = () => {
+                                window.removeEventListener("pointermove", onMove);
+                                window.removeEventListener("pointerup", onUp);
+                                try { targetEl.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+                                setDragTrackKf(null);
+                                if (Math.abs(latestKt - origKt) > 0.004) {
+                                  if (!activeTrack.isPremium && selectedLayer) {
+                                    Object.keys(selectedLayer.keyframes || {}).forEach((prop) => {
+                                      if ((selectedLayer.keyframes[prop] || []).some((k) => Math.abs(k.t - origKt) < 0.025)) {
+                                        moveKeyframe(activeSeg.id, selectedLayer.id, prop, origKt, latestKt, true);
+                                      }
+                                    });
+                                  } else {
+                                    movePremiumKeyframe(activeSeg.id, activeTrack.key, origKt, latestKt, activeTrack.keyframes);
+                                    setStatus(`Moved keyframe on ${activeTrack.name} → ${(activeSeg.start + latestKt * segDur).toFixed(2)}s`);
+                                  }
+                                  setSelectedKfTimes([latestKt]);
+                                }
+                              };
+                              window.addEventListener("pointermove", onMove);
+                              window.addEventListener("pointerup", onUp);
+                            }}
+                            style={{
+                              position: "absolute", left: xPx, top: 22, width: 12, height: 12,
+                              transform: "translate(-50%, -50%) rotate(45deg)",
+                              background: isDraggingThis ? "#68f5a4" : isMultiSel ? "#38bdf8" : "#ffe100",
+                              border: "1.5px solid #0c0d10",
+                              cursor: isDraggingThis ? "grabbing" : "grab", zIndex: 6,
+                              touchAction: "none",
+                              boxShadow: isMultiSel || isDraggingThis ? "0 0 8px rgba(56,189,248,0.85)" : undefined,
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
+
+                {/* Video Layers Lane (drag body to move, drag edges to extend / shrink!) */}
                 <div className="tl-lane videos">
                   {videoBars.length === 0 ? (
                     <div className="hint" style={{ fontSize: 10, padding: "9px 10px" }}>
-                      No video layers yet — add a Video or BG Video from Layers tab or Inspector.
+                      No video layers yet — add a Video or BG Video from Media, Layers, or drag onto stage.
                     </div>
                   ) : (
                     videoBars.map((vb) => (
                       <div
                         key={vb.layerId}
                         className={`vid-clip ${selectedLayerIds.includes(vb.layerId) ? "active" : ""}`}
-                        style={{ left: vb.start * pxPerSec, width: Math.max(20, (vb.end - vb.start) * pxPerSec) }}
-                        onClick={() => {
-                          selectSegment(vb.segId);
-                          selectLayer(vb.layerId);
-                        }}
+                        title={`${vb.name} (${vb.start.toFixed(2)}s – ${vb.end.toFixed(2)}s · ${(vb.end - vb.start).toFixed(2)}s) — drag to move, drag edges to extend/shrink`}
+                        style={{ left: vb.start * pxPerSec, width: Math.max(24, (vb.end - vb.start) * pxPerSec), cursor: "grab" }}
+                        onPointerDown={(e) => startMediaLayerDrag(e, vb, "move")}
                       >
-                        {vb.isBg ? "BG · " : ""}{vb.name}
+                        <div className="clip-handle left" onPointerDown={(e) => startMediaLayerDrag(e, vb, "trimLeft")} />
+                        <div className="clip-handle right" onPointerDown={(e) => startMediaLayerDrag(e, vb, "trimRight")} />
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", padding: "0 4px 0 6px", flex: 1 }}>
+                          {vb.isBg ? "BG · " : ""}{vb.name} ({(vb.end - vb.start).toFixed(1)}s)
+                        </span>
+                        <button
+                          className="icon-btn"
+                          style={{ padding: "1px 3px", marginRight: 4, flexShrink: 0 }}
+                          title="Mute / unmute video clip audio"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            updateLayer(vb.segId, vb.layerId, (l) => (l.video ? { ...l, video: { ...l.video, muted: !l.video.muted } } : l));
+                          }}
+                        >
+                          {(() => {
+                            const s = project.segments.find((x) => x.id === vb.segId);
+                            const l = s ? findLayerById(s.layers, vb.layerId) : null;
+                            return l?.video?.muted === false ? <Volume2 size={10} /> : <VolumeX size={10} />;
+                          })()}
+                        </button>
                       </div>
                     ))
                   )}
                 </div>
+
+                {/* Images Lane (drag body to move, drag edges to extend / shrink on ALL templates!) */}
+                <div className="tl-lane videos" style={{ background: "rgba(34,197,94,0.03)" }}>
+                  {imageBars.length === 0 ? (
+                    <div className="hint" style={{ fontSize: 10, padding: "9px 10px" }}>
+                      No added images yet — click or drag any image from Media onto any template.
+                    </div>
+                  ) : (
+                    imageBars.map((ib) => (
+                      <div
+                        key={ib.layerId}
+                        className={`vid-clip ${selectedLayerIds.includes(ib.layerId) ? "active" : ""}`}
+                        title={`${ib.name} (${ib.start.toFixed(2)}s – ${ib.end.toFixed(2)}s · ${(ib.end - ib.start).toFixed(2)}s) — drag to move, drag edges to extend/shrink`}
+                        style={{
+                          left: ib.start * pxPerSec,
+                          width: Math.max(24, (ib.end - ib.start) * pxPerSec),
+                          background: "linear-gradient(90deg, rgba(22,163,74,0.38), rgba(16,185,129,0.28))",
+                          borderColor: selectedLayerIds.includes(ib.layerId) ? "#ffe100" : "rgba(74,222,128,0.55)",
+                          cursor: "grab",
+                        }}
+                        onPointerDown={(e) => startMediaLayerDrag(e, ib, "move")}
+                      >
+                        <div className="clip-handle left" onPointerDown={(e) => startMediaLayerDrag(e, ib, "trimLeft")} />
+                        <div className="clip-handle right" onPointerDown={(e) => startMediaLayerDrag(e, ib, "trimRight")} />
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", padding: "0 6px" }}>
+                          {ib.isBg ? "BG · " : ""}{ib.name} ({(ib.end - ib.start).toFixed(1)}s)
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* FX & Transitions Lane (draggable In/Out transition durations + effect badges per scene) */}
+                {showFxLane && (
+                  <div className="tl-lane" style={{ height: 28, position: "relative", background: "rgba(168,85,247,0.04)", borderBottom: "1px solid rgba(168,85,247,0.18)" }}>
+                    {project.segments.map((seg) => {
+                      const sLeft = seg.start * pxPerSec;
+                      const sWidth = Math.max(22, (seg.end - seg.start) * pxPerSec);
+                      const activeFx = (seg.effects || []).filter((f) => f.enabled);
+                      return (
+                        <React.Fragment key={`fxl_${seg.id}`}>
+                          {activeFx.length > 0 && sWidth > 48 && (
+                            <div
+                              onClick={() => selectSegment(seg.id)}
+                              title={activeFx.map((f) => `${f.label} (${f.intensity}%)`).join(" · ")}
+                              style={{
+                                position: "absolute", left: sLeft + 4, width: Math.max(16, sWidth - 8), top: 5, height: 18,
+                                borderRadius: 4, background: "rgba(168,85,247,0.16)", border: "1px solid rgba(192,132,252,0.35)",
+                                fontSize: 8.5, color: "#e9d5ff", display: "flex", alignItems: "center", justifyContent: "center",
+                                overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis", padding: "0 6px", cursor: "pointer",
+                              }}
+                            >
+                              {activeFx.length} FX · {activeFx.map((f) => f.label).join(", ")}
+                            </div>
+                          )}
+                          {seg.transitionIn && seg.transitionIn.type !== "none" && (
+                            <div
+                              title={`IN: ${seg.transitionIn.type} (${seg.transitionIn.duration.toFixed(2)}s) — drag right edge to resize`}
+                              onPointerDown={(e) => startTransDrag(e, seg.id, "in", seg.transitionIn!.duration)}
+                              style={{
+                                position: "absolute", left: sLeft, width: Math.max(10, seg.transitionIn.duration * pxPerSec),
+                                top: 2, height: 24, borderRadius: "4px 0 0 4px", cursor: "ew-resize", zIndex: 4,
+                                background: "linear-gradient(90deg, rgba(56,189,248,0.68), rgba(56,189,248,0.18))",
+                                borderRight: "2px solid #38bdf8",
+                              }}
+                            />
+                          )}
+                          {seg.transitionOut && seg.transitionOut.type !== "none" && (
+                            <div
+                              title={`OUT: ${seg.transitionOut.type} (${seg.transitionOut.duration.toFixed(2)}s) — drag left edge to resize`}
+                              onPointerDown={(e) => startTransDrag(e, seg.id, "out", seg.transitionOut!.duration)}
+                              style={{
+                                position: "absolute", left: seg.end * pxPerSec - Math.max(10, seg.transitionOut.duration * pxPerSec),
+                                width: Math.max(10, seg.transitionOut.duration * pxPerSec),
+                                top: 2, height: 24, borderRadius: "0 4px 4px 0", cursor: "ew-resize", zIndex: 4,
+                                background: "linear-gradient(270deg, rgba(244,63,94,0.68), rgba(244,63,94,0.18))",
+                                borderLeft: "2px solid #fb7185",
+                              }}
+                            />
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Audio Clip Lanes */}
                 {audioClips.length === 0 ? (
@@ -842,7 +1787,8 @@ export const Timeline: React.FC = () => {
             </div>
           </div>
 
-          {/* Easy Keyframe Dope Sheet */}
+          {/* Easy Keyframe Dope Sheet (collapsed by default to keep timeline uncluttered) */}
+          {showDopeSheet && (
           <div className="kf-panel">
             {!selectedLayer || !activeSeg ? (
               <div className="hint">
@@ -985,6 +1931,56 @@ export const Timeline: React.FC = () => {
                 })()}
               </div>
             )}
+          </div>
+          )}
+        </div>
+      )}
+      {segmentEaseModal && activeTrack && activeSeg && (
+        <div className="modal-backdrop" onClick={() => setSegmentEaseModal(null)}>
+          <div className="modal-card" style={{ width: 390 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <strong>Easing Curve ({segmentEaseModal.fromT.toFixed(2)} → {segmentEaseModal.toT.toFixed(2)})</strong>
+              <button className="icon-btn" onClick={() => setSegmentEaseModal(null)}>✕</button>
+            </div>
+            <p className="hint">Applies to every property keyframe at t={segmentEaseModal.fromT.toFixed(2)} on <strong>{activeTrack.name}</strong>.</p>
+            <EasingEditor
+              value={(() => {
+                for (const list of Object.values(activeTrack.keyframes || {})) {
+                  const found = list.find((k) => Math.abs(k.t - segmentEaseModal.fromT) < 0.025);
+                  if (found) return found.easing;
+                }
+                return "easeInOut";
+              })()}
+              onCopy={() => {
+                for (const list of Object.values(activeTrack.keyframes || {})) {
+                  const found = list.find((k) => Math.abs(k.t - segmentEaseModal.fromT) < 0.025);
+                  if (found) { copyEasing(found.easing); return; }
+                }
+              }}
+              canPaste={Boolean(copiedEasing)}
+              onPaste={() => {
+                if (!copiedEasing) return;
+                if (!activeTrack.isPremium && selectedLayer) {
+                  Object.keys(selectedLayer.keyframes || {}).forEach((prop) => {
+                    const found = (selectedLayer.keyframes[prop] || []).find((k) => Math.abs(k.t - segmentEaseModal.fromT) < 0.025);
+                    if (found) updateKeyframeEasing(activeSeg.id, selectedLayer.id, prop, found.t, copiedEasing);
+                  });
+                } else {
+                  updatePremiumKeyframeEasing(activeSeg.id, activeTrack.key, segmentEaseModal.fromT, copiedEasing, activeTrack.keyframes);
+                }
+                setStatus("Pasted easing curve");
+              }}
+              onChange={(easing) => {
+                if (!activeTrack.isPremium && selectedLayer) {
+                  Object.keys(selectedLayer.keyframes || {}).forEach((prop) => {
+                    const found = (selectedLayer.keyframes[prop] || []).find((k) => Math.abs(k.t - segmentEaseModal.fromT) < 0.025);
+                    if (found) updateKeyframeEasing(activeSeg.id, selectedLayer.id, prop, found.t, easing);
+                  });
+                } else {
+                  updatePremiumKeyframeEasing(activeSeg.id, activeTrack.key, segmentEaseModal.fromT, easing, activeTrack.keyframes);
+                }
+              }}
+            />
           </div>
         </div>
       )}

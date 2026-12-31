@@ -84,8 +84,9 @@ function buildStrategies() {
   const jsArgs = nodeRuntimeArgs()
   // Order prioritizes clients that return directly downloadable (non-403) googlevideo.com URLs
   const strategies = [
-    { label: 'android_vr', args: ['--no-cache-dir', '--extractor-args', 'youtube:player_client=android_vr'] },
     { label: 'mediaconnect', args: ['--no-cache-dir', '--extractor-args', 'youtube:player_client=mediaconnect'] },
+    { label: 'android_vr', args: ['--no-cache-dir', '--extractor-args', 'youtube:player_client=android_vr'] },
+
     { label: 'tv_simply', args: ['--no-cache-dir', ...jsArgs, '--extractor-args', 'youtube:player_client=tv_simply'] },
     { label: 'tv', args: ['--no-cache-dir', ...jsArgs, '--extractor-args', 'youtube:player_client=tv'] },
     { label: 'web_safari', args: ['--no-cache-dir', ...jsArgs, '--extractor-args', 'youtube:player_client=web_safari'] },
@@ -405,8 +406,8 @@ function buildResponse(data, url) {
     videoQuality: bestCombined?.height
       ? `${bestCombined.height}p`
       : bestVideo?.height
-      ? `${bestVideo.height}p`
-      : null,
+        ? `${bestVideo.height}p`
+        : null,
     audioQuality: bestAudio?.abr ? `${Math.round(bestAudio.abr)} kbps` : null,
     combinedFormats: combinedFormats.map(stripHeaders),
     videoFormats: allVideoFormats.map(stripHeaders),
@@ -527,11 +528,11 @@ function pipeYtDlpStdout(res, targetUrl, vid, fmt, dl, filename) {
     res.setHeader('Content-Disposition', buildContentDisposition(filename, `youtube-${vid || 'video'}`, 'mp4'))
   }
   proc.stdout.pipe(res)
-  proc.stderr.on('data', () => {})
+  proc.stderr.on('data', () => { })
   proc.on('error', () => { if (!res.headersSent) res.status(500).end(); else res.end() })
   res.on('close', () => {
     if (!res.writableEnded && !proc.killed) {
-      try { proc.kill('SIGKILL') } catch (_) {}
+      try { proc.kill('SIGKILL') } catch (_) { }
     }
   })
   return true
@@ -654,8 +655,8 @@ async function muxAndDownload(req, res) {
   const formatArgs = isMp3
     ? ['-f', formatId ? `${formatId}/bestaudio/best` : 'bestaudio/best', '-x', '--audio-format', 'mp3', '--audio-quality', '0']
     : isAudio
-    ? ['-f', formatId ? `${formatId}/bestaudio/best` : 'bestaudio/best']
-    : [
+      ? ['-f', formatId ? `${formatId}/bestaudio/best` : 'bestaudio/best']
+      : [
         '-f',
         formatId
           ? `${formatId}+bestaudio[ext=m4a]/${formatId}+bestaudio/${heightSel}`
@@ -682,10 +683,10 @@ async function muxAndDownload(req, res) {
     try {
       for (const name of fs.readdirSync(tmpDir)) {
         if (name.startsWith(`yt_${stamp}`)) {
-          try { fs.unlinkSync(path.join(tmpDir, name)) } catch (_) {}
+          try { fs.unlinkSync(path.join(tmpDir, name)) } catch (_) { }
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   let clientAborted = false
@@ -693,7 +694,7 @@ async function muxAndDownload(req, res) {
     if (!res.writableEnded) {
       clientAborted = true
       if (proc && !proc.killed) {
-        try { proc.kill('SIGKILL') } catch (_) {}
+        try { proc.kill('SIGKILL') } catch (_) { }
       }
     }
   })
@@ -757,10 +758,10 @@ async function muxAndDownload(req, res) {
     const finalName = safeName.toLowerCase().endsWith(`.${ext}`) ? safeName : `${safeName}.${ext}`
     const mime =
       ext === 'mp3' ? 'audio/mpeg' :
-      ext === 'm4a' ? 'audio/mp4' :
-      ext === 'webm' ? (isAudio ? 'audio/webm' : 'video/webm') :
-      ext === 'opus' ? 'audio/ogg' :
-      'video/mp4'
+        ext === 'm4a' ? 'audio/mp4' :
+          ext === 'webm' ? (isAudio ? 'audio/webm' : 'video/webm') :
+            ext === 'opus' ? 'audio/ogg' :
+              'video/mp4'
 
     res.setHeader('Content-Type', mime)
     res.setHeader('Content-Length', stat.size)

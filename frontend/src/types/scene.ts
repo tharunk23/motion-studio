@@ -114,7 +114,15 @@ export type TransitionType =
   | "wipeDown"
   | "blurDissolve"
   | "spinZoom"
-  | "flash";
+  | "flash"
+  | "glitch"
+  | "datamosh"
+  | "cvTracker"
+  | "flashBurn"
+  | "thermalReceipt"
+  | "cyanCrt"
+  | "oneBitDither"
+  | "magentaPhosphor";
 
 export interface TransitionConfig {
   type: TransitionType;
@@ -126,6 +134,7 @@ export interface AudioClip {
   id: string;
   name: string;
   url: string;
+  role?: "voiceover" | "music" | "sfx";
   start: number;
   end: number;
   sourceStart: number;
@@ -135,6 +144,234 @@ export interface AudioClip {
   muted: boolean;
   fadeIn: number;
   fadeOut: number;
+}
+
+export interface WordTimestamp {
+  word: string;
+  start: number;
+  end: number;
+}
+
+export type CaptionStyleKind =
+  | "highlight"
+  | "pill"
+  | "minimal"
+  | "poster_beat"
+  | "layered_cutout"
+  | "editorial_highlight"
+  | "pop_sticker"
+  | "letter_type_on"
+  | "rolodex_flip"
+  | "retro_typer"
+  | "gold_chrome";
+
+export interface CaptionConfig {
+  enabled: boolean;
+  style: CaptionStyleKind;
+  positionY: number;
+  fontFamily: string;
+  fontSize: number;
+  color: string;
+  highlightColor: string;
+  bgColor: string;
+  maxWordsPerLine: number;
+}
+
+export interface StylePackInfo {
+  id: string;
+  label: string;
+  count: number;
+}
+
+export interface ShotListItem {
+  index: number;
+  start: number;
+  end: number;
+  text: string;
+  role: string;
+  searchQuery: string;
+  suggestedAssetType: "cutout" | "photo" | "broll_video" | "none";
+  suggestedSfx: string;
+  matchedImage: string | null;
+  matchedVideo: string | null;
+  status: "ready" | "missing";
+}
+
+export interface SfxItem {
+  id: string;
+  name: string;
+  filename: string;
+  url: string;
+  duration: number;
+  peakSec?: number;
+  category?: string;
+  license?: string;
+  bestFor: string;
+}
+
+export interface DirectorBeat {
+  index: number;
+  start: number;
+  end: number;
+  words: string;
+  wordTimings: WordTimestamp[];
+  keyWord: string;
+  keyWordStart: number;
+  keyWordEnd: number;
+  picture: string;
+  pictureGroupKey: string;
+  expectedFilename: string;
+  imageUrl: string;
+  imageSource: string;
+  motion: "MOVE" | "HOLD";
+  showSpeaker: boolean;
+  isMostPersonal: boolean;
+  phonePhotoOk: boolean;
+  sfxId: string;
+  bgRole: "paper" | "black" | "accent";
+}
+
+export interface DirectorValidationCheck {
+  id: string;
+  label: string;
+  ok: boolean;
+  detail: string;
+}
+
+export interface DirectorPromptItem {
+  number: number;
+  pictureGroupKey: string;
+  filename: string;
+  keyWord: string;
+  beats: number[];
+  phonePhotoOk: boolean;
+  prompt: string;
+  imageUrl: string;
+}
+
+export interface DirectorPlan {
+  id: string;
+  title: string;
+  whoWhat: string;
+  feeling: string;
+  accentColor: string;
+  lightBg: string;
+  darkBg: string;
+  lightRule: string;
+  colorRule: string;
+  grainRule: string;
+  clipPath: string;
+  clipUrl: string;
+  audioUrl: string;
+  audioPath: string;
+  duration: number;
+  rawTranscript: string;
+  words: WordTimestamp[];
+  faceTrack?: {
+    method: string;
+    medianBox: { cx: number; cy: number; w: number; h: number };
+    eyebrowY: number;
+    chinY: number;
+  } | null;
+  editorNotes?: {
+    fillers: Array<{ word: string; start: number; end: number }>;
+    longPauses: Array<{ start: number; end: number; gap: number }>;
+    possibleRetakes: Array<{ phrase: string; droppedRange: number[]; keptStart: number; reason: string }>;
+    prePadSec: number;
+    postPadSec: number;
+    sourceDuration: number;
+  } | null;
+  planApproved: boolean;
+  previewApproved: boolean;
+  imagesDir: string;
+  prompts: DirectorPromptItem[];
+  phonePhotoBeats?: Array<{ beat: number; keyWord: string; filename: string; idea: string }>;
+  beats: DirectorBeat[];
+  validation?: {
+    allPassed: boolean;
+    speakerRatio: number;
+    checks: DirectorValidationCheck[];
+  };
+}
+
+export interface HopEffectItem {
+  id: string;
+  name: string;
+  moment: string;
+  cueExample: string;
+  sourceUrl: string;
+  summary: string;
+  promptTemplate: string;
+  captionCompatible: boolean;
+  needsMatte: boolean;
+  applyAction: Record<string, any>;
+}
+
+export interface TasteStyle {
+  id: string;
+  name: string;
+  accentColor: string;
+  lightBg: string;
+  darkBg: string;
+  feeling: string;
+  captionStyle: CaptionStyleKind;
+  fontFamily: string;
+  fontWeight: number;
+  captionSizePx: number;
+  paceChangesPer10s: number;
+  speakerMinRatio: number;
+  lightRule: string;
+  colorRule: string;
+  grainLensRule: string;
+  fiveRules: string[];
+  beatToVisual: Record<string, string>;
+  soundRules: string[];
+  neverDo: string[];
+  corrections: Array<{ at: string; time: string; rule: string }>;
+  markdown?: string;
+}
+
+export interface QAReport {
+  qaId: string;
+  videoName: string;
+  meta: { duration: number; width: number; height: number; hasAudio: boolean; fps: number };
+  sampledFrames: number;
+  intervalSec: number;
+  sheetUrls: string[];
+  stills: Array<{ t: number; url: string; luma: number }>;
+  loudness: {
+    ok: boolean;
+    integratedLufs?: number;
+    truePeakDb?: number;
+    lra?: number;
+    targetLufs?: number;
+    targetPeakMax?: number;
+    error?: string;
+  };
+  muteStory: string;
+  summary: { errors: number; warnings: number; total: number; passed: boolean; leastHappyWith: string };
+  issues: Array<{ t: number; severity: "error" | "warn" | "info"; category: string; message: string; fixHint: string }>;
+  couldNotCheck: string[];
+}
+
+export interface StockSearchResult {
+  source: "local" | "pexels" | "pixabay";
+  kind: "image" | "video";
+  title: string;
+  url: string;
+  thumb: string;
+  cutoutUrl?: string | null;
+  duration?: number | null;
+}
+
+export interface VideoCueAsset {
+  assetId: string;
+  name: string;
+  url: string;
+  duration?: number | null;
+  useAt: number | null;
+  endAt: number | null;
+  asBackground: boolean;
 }
 
 export type AnchorSide = "top" | "bottom" | "left" | "right" | "center";
@@ -155,17 +392,121 @@ export interface ArrowProps {
 
 export type LayerType = "text" | "shape" | "image" | "video" | "arrow" | "compound";
 
+export type MaskShape =
+  | "rect"
+  | "roundedRect"
+  | "circle"
+  | "ellipse"
+  | "triangle"
+  | "polygon"
+  | "star"
+  | "heart"
+  | "line"
+  | "pen";
+
+export interface MaskItem {
+  id: string;
+  name: string;
+  shape: MaskShape;
+  mode: "inner" | "outer";
+  combine: "add" | "subtract" | "intersect";
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotation: number;
+  cornerRadius: number;
+  feather: number;
+  expansion: number;
+  opacity: number;
+  sides?: number;
+  penPoints?: Array<[number, number]>;
+  keyframes?: Record<string, Keyframe[]>;
+}
+
+export interface EffectStackItem {
+  id: string;
+  type: string;
+  label: string;
+  category: "filter" | "effect" | "transition";
+  enabled: boolean;
+  intensity: number; // 0..100
+  duration: number;  // seconds
+  params?: Record<string, number | string | boolean>;
+}
+
+export type CameraPreset =
+  | "none"
+  | "pushIn"
+  | "pullOut"
+  | "pan"
+  | "orbit"
+  | "handheld"
+  | "shake"
+  | "whipPan"
+  | "dollyZoom";
+
+export interface CameraConfig {
+  enabled: boolean;
+  x: number;
+  y: number;
+  zoom: number;
+  rotation: number;
+  tilt: number;
+  focusDepth: number;
+  focusBlur: number;
+  preset: CameraPreset;
+  keyframes: Record<string, Keyframe[]>;
+}
+
+export interface SpeedConfig {
+  rate: number;
+  reverse?: boolean;
+  freezeFrame?: boolean;
+  freezeAt?: number;
+  rampPoints?: Array<{ t: number; rate: number }>;
+}
+
+export interface ChromaKeyConfig {
+  enabled: boolean;
+  color: string;
+  threshold: number;
+  softness: number;
+}
+
+export interface TimelineMarker {
+  id: string;
+  t: number;
+  label: string;
+  color: string;
+}
+
+export interface SavedPreset {
+  id: string;
+  name: string;
+  kind: "animation" | "effects" | "group" | "mask";
+  data: any;
+}
+
 export interface Layer {
   id: string;
   name: string;
   type: LayerType;
   slotKey?: string | null;
+  slotRole?: "m_img" | "b_img" | "s_img" | null;
   start: number;
   end: number;
   visible: boolean;
   locked: boolean;
   blur: number;
   zIndex: number;
+  depth?: number;
+  lockToScreen?: boolean;
+  parentId?: string | null;
+  blendMode?: string;
+  motionBlur?: number;
+  isNull?: boolean;
+  textAnimPreset?: string;
   transform: Transform;
   shadow: ShadowStyle;
   text?: TextProps | null;
@@ -173,6 +514,12 @@ export interface Layer {
   image?: ImageProps | null;
   video?: VideoProps | null;
   arrow?: ArrowProps | null;
+  masks?: MaskItem[];
+  effects?: EffectStackItem[];
+  speed?: SpeedConfig;
+  chromaKey?: ChromaKeyConfig;
+  transitionIn?: TransitionConfig | null;
+  transitionOut?: TransitionConfig | null;
   keyframes: Record<string, Keyframe[]>;
   children: Layer[];
 }
@@ -531,10 +878,19 @@ export interface Segment {
   start: number;
   end: number;
   text: string;
+  words?: WordTimestamp[];
   slots: Record<string, string>;
   layers: Layer[];
   transitionIn?: TransitionConfig | null;
   transitionOut?: TransitionConfig | null;
+  camera?: CameraConfig | null;
+  effects?: EffectStackItem[];
+  masks?: MaskItem[];
+  markers?: TimelineMarker[];
+  groups?: Array<{ id: string; name: string; memberIds: string[] }>;
+  premiumKeyframes?: Record<string, Record<string, Keyframe[]>>;
+  premiumTimingOverrides?: Record<string, { start: number; end: number }>;
+  premiumHiddenElements?: Record<string, boolean>;
   posterConfig?: PosterConfig | null;
   newsConfig?: NewsConfig | null;
   cinemaConfig?: CinemaConfig | null;
@@ -553,6 +909,12 @@ export interface Project {
   audioUrl: string | null;
   audioName: string | null;
   audioClips?: AudioClip[];
+  captions?: CaptionConfig | null;
+  markers?: TimelineMarker[];
+  beatMarkers?: number[];
+  presets?: SavedPreset[];
+  cameraView?: boolean;
+  snapping?: boolean;
   palette: Palette;
   segments: Segment[];
 }
@@ -566,7 +928,7 @@ export interface TemplateReference {
 
 export type MonoKitAspectKey = "16:9" | "9:16" | "1:1" | "4:5";
 
-export type MonoKitElementKind = "image" | "text" | "bullets" | "ribbon" | "shape" | "icon";
+export type MonoKitElementKind = "image" | "text" | "bullets" | "ribbon" | "shape" | "icon" | "path" | "dot";
 
 export interface MonoKitElementAnim {
   delay: number;        // s
@@ -581,7 +943,12 @@ export interface MonoKitElementAnim {
   floatAmp?: number;    // px
   spinSpeed?: number;   // deg/s continuous
   driftAmp?: number;    // px continuous
-  stagger?: number;     // s per bullet/line
+  stagger?: number;     // s per bullet/line/word
+  overshoot?: number;   // e.g. 1.12 bounce peak for dots
+  reveal?: "line" | "word";
+  wordStartOpacity?: number; // 0..100
+  subDelay?: number;    // s after main delay for line2
+  subDur?: number;      // s duration for line2
 }
 
 export interface MonoKitElementLayout {
@@ -591,6 +958,8 @@ export interface MonoKitElementLayout {
   h: number;
   scale: number;
   rotation?: number;
+  layoutMode?: string;
+  points?: Array<[number, number]>;
 }
 
 export interface MonoKitImageProps {
@@ -660,10 +1029,41 @@ export interface MonoKitShapeProps {
   opacity: number;
 }
 
+export interface MonoKitPathProps {
+  layoutMode?: "horizontalSnake" | "verticalSnake" | "horizontalLine" | "verticalLine" | "arc" | "zigzag" | string;
+  points: Array<[number, number]>;
+  strokeWidth: number;      // fraction of canvas width (e.g. 0.0035)
+  cornerRadius: number;     // 0..1
+  colorKey: "text" | "accent" | "ribbon" | "grid";
+  opacity: number;          // 0..100
+  shadowOpacity?: number;
+  shadowBlur?: number;
+  shadowOffsetX?: number;
+  shadowOffsetY?: number;
+  drawOn?: boolean;
+  startCap?: { start: number; dur: number };
+  segments?: Array<{ from: number; to: number; start: number; dur: number }>;
+}
+
+export type MonoKitDotStyle = "solid" | "ring" | "glow" | "diamond" | "numbered";
+
+export interface MonoKitDotProps {
+  colorKey: "accent" | "text" | "ribbon" | "grid";
+  opacity: number;          // 0..100
+  style?: MonoKitDotStyle;  // user-selectable dot appearance
+  shadowOpacity?: number;
+  shadowBlur?: number;
+  shadowOffsetX?: number;
+  shadowOffsetY?: number;
+  label?: string;
+  imageSlot?: string | null;
+}
+
 export interface MonoKitElement {
   id: string;
   label: string;
   kind: MonoKitElementKind;
+  stopIndex?: number;
   visible: boolean;
   selectable: boolean;
   zIndex: number;
@@ -675,6 +1075,8 @@ export interface MonoKitElement {
   bullets?: MonoKitBulletsProps;
   ribbon?: MonoKitRibbonProps;
   shape?: MonoKitShapeProps;
+  path?: MonoKitPathProps;
+  dot?: MonoKitDotProps;
 }
 
 export type ScarletAspectKey = "9:16" | "16:9" | "1:1" | "4:5" | "21:9";
@@ -1235,6 +1637,9 @@ export interface MonoKitConfig {
     gridWidth: number;
     gridHeight: number;
     gridFadeOnExit: boolean;
+    textureOn?: boolean;
+    textureOpacity?: number;
+    textureScale?: number;
     bgImgUrl: string;
     bgImgOn: boolean;
     bgImgOpacity: number;
@@ -1243,21 +1648,49 @@ export interface MonoKitConfig {
   };
   timing: {
     holdDur: number;
-    easing: "easeOutCubic" | "easeInOut" | "easeOutExpo" | "spring";
+    easing: "easeOutCubic" | "easeInOut" | "easeInOutCubic" | "easeOutExpo" | "spring";
     loop: boolean;
     manualDuration: number;
     exit: {
       on: boolean;
       dur: number;
-      mode: "fade" | "blurOut" | "rotateFade" | "slideDown" | "slideLeft" | "zoomInFade" | "glitchFade";
+      mode: "fade" | "fadeOut" | "blurOut" | "rotateFade" | "slideDown" | "slideLeft" | "zoomInFade" | "glitchFade";
       rotateDeg: number;
       blur: number;
       affectsGrid: boolean;
       affectsIcons: boolean;
     };
   };
+  stops?: {
+    count: number;
+    textGroups: number;
+    assignments: Record<string, number>;
+  };
+  camera?: {
+    followPath: boolean;
+    overviewZoom: number;
+    closeupZoom: number;
+    travelDur: number;
+    easing: "easeOutCubic" | "easeInOut" | "easeInOutCubic" | "easeOutExpo" | "spring";
+    keyframes: Array<{ t: number; focus: string; zoom: number }>;
+  };
+  maskBars?: {
+    on: boolean;
+    mode: "open" | "close";
+    startHeight: number;
+    dur: number;
+  };
   presets: Partial<Record<MonoKitAspectKey, MonoKitPresetOverride>>;
   elements: MonoKitElement[];
+}
+
+export interface TemplateRequiredSlots {
+  textCount: number;
+  imageCount: number;
+  needsCutout: boolean;
+  supportsVideo: boolean;
+  hasArrow: boolean;
+  engine: string;
 }
 
 export interface TemplateDef {
@@ -1266,6 +1699,9 @@ export interface TemplateDef {
   description?: string;
   category?: string;
   collection?: string;
+  pack?: string;
+  role?: string;
+  requiredSlots?: TemplateRequiredSlots;
   isCustom?: boolean;
   isPremium?: boolean;
   reference?: TemplateReference;
@@ -1282,18 +1718,25 @@ export interface TemplateDef {
 
 export interface LibraryVideoItem {
   name: string;
+  filename?: string;
   folder: string;
   url: string;
   duration: number;
   width: number;
   height: number;
+  tags?: string[];
+  platform?: string;
+  trimmed?: boolean;
 }
 
 export interface LibraryAudioItem {
   name: string;
   filename: string;
+  folder?: string;
   url: string;
   duration: number;
+  tags?: string[];
+  platform?: string;
 }
 
 export interface UploadedImageAsset {

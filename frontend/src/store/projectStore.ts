@@ -6,12 +6,16 @@ import { computeScarletTimeline, detectScarletAspectKey, getScarletAspectDimensi
 import { computePrismTimeline, detectPrismAspectKey, getPrismAspectDimensions, getPrismLayoutForKey, getPrismRectsForKey } from "../engine/prismDefaults";
 import { computeNewsReportTimeline, detectNewsReportAspectKey, getNewsReportAspectDimensions, getNewsReportLayoutForKey } from "../engine/newsReportDefaults";
 import { FILTER_PRESETS } from "../engine/effects";
+import { findLayerById } from "../engine/evaluator";
 import { getNewsLayoutForKey } from "../engine/newsDefaults";
 import { detectPosterAspectKey, getPosterLayoutForKey } from "../engine/posterDefaults";
 import { autoAdaptSegmentToAspect } from "../engine/responsive";
 import { buildLocalDraftSegments, instantiateTemplate } from "../engine/templateEngine";
+import { buildCameraPresetKeyframes, createDefaultCamera } from "../engine/camera";
+import { createDefaultMask } from "../engine/masks";
+import { STARTER_SAVED_PRESETS } from "../engine/presets";
 import type {
-  AspectConfig, AudioClip, CinemaConfig, CinemaElementKey, CustomFontAsset, EasingValue, Keyframe, Layer, MonoKitAspectKey, MonoKitConfig, NewsConfig, NewsElementKey, NewsReportAspectKey, NewsReportConfig, NewsReportElementKey, Palette, PosterConfig, PosterElementKey, PrismAspectKey, PrismConfig, PrismElementKey, Project, ScarletAspectKey, ScarletConfig, ScarletElementKey, Segment, ShapeKind, TemplateDef, Transform, TransitionConfig, UploadedImageAsset,
+  AspectConfig, AudioClip, CameraConfig, CameraPreset, CaptionConfig, CinemaConfig, CinemaElementKey, CustomFontAsset, EasingValue, EffectStackItem, Keyframe, Layer, MaskItem, MaskShape, MonoKitAspectKey, MonoKitConfig, NewsConfig, NewsElementKey, NewsReportAspectKey, NewsReportConfig, NewsReportElementKey, Palette, PosterConfig, PosterElementKey, PrismAspectKey, PrismConfig, PrismElementKey, Project, SavedPreset, ScarletAspectKey, ScarletConfig, ScarletElementKey, Segment, ShapeKind, TemplateDef, TimelineMarker, Transform, TransitionConfig, UploadedImageAsset,
 } from "../types/scene";
 
 const DEFAULT_PALETTE: Palette = {
@@ -125,6 +129,9 @@ interface EditorState {
   seekVersion: number;
   isPlaying: boolean;
   selectedLayerIds: string[];
+  selectedPremiumIds: string[];
+  autoKeyframe: boolean;
+  setAutoKeyframe: (enabled: boolean) => void;
   selectedPosterEl: PosterElementKey | null;
   selectedNewsEl: NewsElementKey | null;
   selectedCinemaEl: CinemaElementKey | null;
@@ -201,7 +208,52 @@ interface EditorState {
   clearSegmentImage: (segId: string, layerId: string) => void;
 
   compoundSelectedLayers: (segId: string) => void;
-  ungroupLayer: (segId: string, compoundId: string) => void;
+  ungroupLayer: (segId: string, compoundId: string, applyGroupMotion?: boolean) => void;
+  togglePremiumLayerSelect: (elId: string, multi?: boolean) => void;
+  groupSelectedPremiumLayers: (segId: string) => void;
+  ungroupPremiumGroup: (segId: string, groupId: string) => void;
+  renamePremiumGroup: (segId: string, groupId: string, name: string) => void;
+  addPremiumKeyframe: (segId: string, elKey: string, t: number, prop?: string, value?: number, easing?: EasingValue) => void;
+  removePremiumKeyframeAt: (segId: string, elKey: string, t: number, fallbackKfs?: Record<string, Keyframe[]>) => void;
+  movePremiumKeyframe: (segId: string, elKey: string, oldT: number, newT: number, fallbackKfs?: Record<string, Keyframe[]>) => void;
+  updatePremiumKeyframeEasing: (segId: string, elKey: string, t: number, easing: EasingValue, fallbackKfs?: Record<string, Keyframe[]>) => void;
+  setPremiumElementTiming: (segId: string, elKey: string, start: number, end: number, pushUndo?: boolean) => void;
+  togglePremiumElementVisible: (segId: string, elKey: string) => void;
+  updateSegmentTransitionDuration: (segId: string, which: "in" | "out", duration: number, pushUndo?: boolean) => void;
+  updateLayerTrim: (segId: string, layerId: string, start: number, end: number, pushUndo?: boolean) => void;
+  copiedEasing: EasingValue | null;
+  copiedKeyframes: Record<string, Keyframe[]> | null;
+  selectedMaskId: string | null;
+  selectMask: (maskId: string | null) => void;
+  copyEasing: (e: EasingValue) => void;
+  copyKeyframesFromLayer: (segId: string, layerId: string) => void;
+  pasteKeyframesToLayer: (segId: string, layerId: string) => void;
+  rippleDeleteLayerSection: (segId: string, layerId: string, cutTime: number) => void;
+  splitLayerClipAt: (segId: string, layerId: string, time: number) => void;
+  addNullLayer: (segId: string) => string | null;
+  addLayerMask: (segId: string, layerId: string, shape: MaskShape) => string | null;
+  updateLayerMask: (segId: string, layerId: string, maskId: string, patch: Partial<MaskItem>, pushUndo?: boolean) => void;
+  removeLayerMask: (segId: string, layerId: string, maskId: string) => void;
+  addLayerEffect: (segId: string, layerId: string, fx: Omit<EffectStackItem, "id">) => void;
+  updateLayerEffect: (segId: string, layerId: string, fxId: string, patch: Partial<EffectStackItem>) => void;
+  removeLayerEffect: (segId: string, layerId: string, fxId: string) => void;
+  reorderLayerEffect: (segId: string, layerId: string, fxId: string, dir: -1 | 1) => void;
+  addSceneEffect: (segId: string, fx: Omit<EffectStackItem, "id">) => void;
+  updateSceneEffect: (segId: string, fxId: string, patch: Partial<EffectStackItem>) => void;
+  removeSceneEffect: (segId: string, fxId: string) => void;
+  reorderSceneEffect: (segId: string, fxId: string, dir: -1 | 1) => void;
+  addSceneMask: (segId: string, shape: MaskShape) => string | null;
+  updateSceneMask: (segId: string, maskId: string, patch: Partial<MaskItem>, pushUndo?: boolean) => void;
+  removeSceneMask: (segId: string, maskId: string) => void;
+  updateSegmentCamera: (segId: string, patch: Partial<CameraConfig>, pushUndo?: boolean) => void;
+  applyCameraPreset: (segId: string, preset: CameraPreset) => void;
+  toggleCameraView: () => void;
+  addTimelineMarker: (label?: string, color?: string) => void;
+  removeTimelineMarker: (markerId: string) => void;
+  setSnapping: (enabled: boolean) => void;
+  savePreset: (name: string, kind: SavedPreset["kind"], data: any) => void;
+  deletePreset: (id: string) => void;
+  applyPresetToLayer: (segId: string, layerId: string, preset: SavedPreset) => void;
 
   swapSegmentTemplate: (segId: string, templateId: string) => void;
   updateSegmentText: (segId: string, text: string) => void;
@@ -229,6 +281,10 @@ interface EditorState {
   deleteSegment: (segId: string) => void;
 
   addAudioClip: (clip: Omit<AudioClip, "id">) => string;
+  setAudioClips: (clips: AudioClip[]) => void;
+  setCaptions: (patch: Partial<CaptionConfig>) => void;
+  applyBrandKit: (opts: { fontFamily?: string; accent?: string; ink?: string; bgCenter?: string; bgEdge?: string }) => void;
+  snapSegmentsToBeats: (beats: number[]) => void;
   updateAudioClip: (clipId: string, patch: Partial<AudioClip>, pushUndo?: boolean) => void;
   removeAudioClip: (clipId: string) => void;
   splitAudioClipAt: (clipId: string, time: number) => void;
@@ -271,6 +327,9 @@ export const useProjectStore = create<EditorState>((set, get) => {
     seekVersion: 0,
     isPlaying: false,
     selectedLayerIds: [],
+    selectedPremiumIds: [],
+    autoKeyframe: true,
+    setAutoKeyframe: (enabled) => set({ autoKeyframe: enabled }),
     selectedPosterEl: null,
     selectedNewsEl: null,
     selectedCinemaEl: null,
@@ -280,6 +339,11 @@ export const useProjectStore = create<EditorState>((set, get) => {
     selectedMonoKitElId: null,
     selectedAudioClipId: null,
     activeSegmentId: INITIAL_PROJECT.segments[0]?.id || null,
+    copiedEasing: null,
+    copiedKeyframes: null,
+    selectedMaskId: null,
+    selectMask: (maskId) => set({ selectedMaskId: maskId }),
+    copyEasing: (e) => set({ copiedEasing: e, statusMessage: "Copied easing curve" }),
     copiedStyle: null,
     backendOnline: false,
     geminiConfigured: false,
@@ -1156,7 +1220,17 @@ export const useProjectStore = create<EditorState>((set, get) => {
       const avgY = res.extracted.reduce((s, l) => s + l.transform.y, 0) / res.extracted.length;
       const maxZ = Math.max(...res.extracted.map((l) => l.zIndex));
 
-      // Convert child coordinates to offsets relative to compound pivot
+      const existingNames = new Set<string>();
+      const collectNames = (layers: Layer[]) => {
+        for (const l of layers) {
+          existingNames.add(l.name);
+          if (l.children?.length) collectNames(l.children);
+        }
+      };
+      collectNames(seg.layers);
+      let gNum = 1;
+      while (existingNames.has(`Group ${gNum}`)) gNum++;
+
       const children = res.extracted.map((c) => {
         const dx = c.transform.x - avgX;
         const dy = c.transform.y - avgY;
@@ -1173,7 +1247,7 @@ export const useProjectStore = create<EditorState>((set, get) => {
       const compId = `${segId}_comp_${Date.now().toString(36)}`;
       const compound: Layer = {
         id: compId,
-        name: `Compound (${children.length})`,
+        name: `Group ${gNum}`,
         type: "compound",
         start: 0,
         end: 1,
@@ -1188,41 +1262,93 @@ export const useProjectStore = create<EditorState>((set, get) => {
       };
       seg.layers = [...res.remaining, compound];
       commitProject(next);
-      set({ selectedLayerIds: [compId] });
+      set({ selectedLayerIds: [compId], statusMessage: `Created Group ${gNum}` });
     },
 
-    ungroupLayer: (segId, compoundId) => {
+    ungroupLayer: (segId, compoundId, applyGroupMotion = false) => {
       const next = clone(get().project);
       const seg = next.segments.find((s) => s.id === segId);
       if (!seg) return;
-      const idx = seg.layers.findIndex((l) => l.id === compoundId && l.type === "compound");
-      if (idx === -1) return;
-      const comp = seg.layers[idx];
-      const cx = comp.transform.x;
-      const cy = comp.transform.y;
-      const sx = comp.transform.scaleX;
-      const sy = comp.transform.scaleY;
-      const restored = comp.children.map((c) => {
-        const shiftedKf = clone(c.keyframes || {});
-        if (shiftedKf.x) shiftedKf.x = shiftedKf.x.map((k: Keyframe) => ({ ...k, value: cx + k.value * sx }));
-        if (shiftedKf.y) shiftedKf.y = shiftedKf.y.map((k: Keyframe) => ({ ...k, value: cy + k.value * sy }));
-        return {
-          ...c,
-          transform: {
-            ...c.transform,
-            x: cx + c.transform.x * sx,
-            y: cy + c.transform.y * sy,
-            scaleX: c.transform.scaleX * sx,
-            scaleY: c.transform.scaleY * sy,
-            rotation: c.transform.rotation + comp.transform.rotation,
-            opacity: c.transform.opacity * comp.transform.opacity,
-          },
-          keyframes: shiftedKf,
+
+      const replaceInList = (layers: Layer[]): Layer[] | null => {
+        const idx = layers.findIndex((l) => l.id === compoundId && l.type === "compound");
+        if (idx !== -1) {
+          const comp = layers[idx];
+          const cx = comp.transform.x;
+          const cy = comp.transform.y;
+          const sx = comp.transform.scaleX;
+          const sy = comp.transform.scaleY;
+          const gKf = comp.keyframes || {};
+          const restored = comp.children.map((c) => {
+            const shiftedKf = clone(c.keyframes || {});
+            if (shiftedKf.x) shiftedKf.x = shiftedKf.x.map((k: Keyframe) => ({ ...k, value: cx + k.value * sx }));
+            if (shiftedKf.y) shiftedKf.y = shiftedKf.y.map((k: Keyframe) => ({ ...k, value: cy + k.value * sy }));
+            if (applyGroupMotion) {
+              for (const [prop, gList] of Object.entries(gKf)) {
+                if (!gList?.length) continue;
+                if (!shiftedKf[prop] || shiftedKf[prop].length === 0) {
+                  shiftedKf[prop] = gList.map((k) => {
+                    if (prop === "x") return { ...k, value: Number((k.value + c.transform.x * sx).toFixed(4)) };
+                    if (prop === "y") return { ...k, value: Number((k.value + c.transform.y * sy).toFixed(4)) };
+                    if (prop === "scaleX") return { ...k, value: Number((k.value * c.transform.scaleX).toFixed(4)) };
+                    if (prop === "scaleY") return { ...k, value: Number((k.value * c.transform.scaleY).toFixed(4)) };
+                    if (prop === "rotation") return { ...k, value: Number((k.value + c.transform.rotation).toFixed(2)) };
+                    if (prop === "opacity") return { ...k, value: Number((k.value * c.transform.opacity).toFixed(3)) };
+                    return { ...k };
+                  });
+                }
+              }
+            }
+            return {
+              ...c,
+              transform: {
+                ...c.transform,
+                x: cx + c.transform.x * sx,
+                y: cy + c.transform.y * sy,
+                scaleX: c.transform.scaleX * sx,
+                scaleY: c.transform.scaleY * sy,
+                rotation: c.transform.rotation + comp.transform.rotation,
+                opacity: c.transform.opacity * comp.transform.opacity,
+              },
+              keyframes: shiftedKf,
+            };
+          });
+          const out = [...layers];
+          out.splice(idx, 1, ...restored);
+          return out;
+        }
+        for (let i = 0; i < layers.length; i++) {
+          if (layers[i].children?.length) {
+            const sub = replaceInList(layers[i].children);
+            if (sub) {
+              const out = [...layers];
+              out[i] = { ...layers[i], children: sub };
+              return out;
+            }
+          }
+        }
+        return null;
+      };
+
+      const updated = replaceInList(seg.layers);
+      if (!updated) return;
+      const compFound = (() => {
+        const find = (ls: Layer[]): Layer | null => {
+          for (const l of ls) {
+            if (l.id === compoundId) return l;
+            const r = find(l.children || []);
+            if (r) return r;
+          }
+          return null;
         };
-      });
-      seg.layers.splice(idx, 1, ...restored);
+        return find(seg.layers);
+      })();
+      seg.layers = updated;
       commitProject(next);
-      set({ selectedLayerIds: restored.map((r) => r.id) });
+      set({
+        selectedLayerIds: compFound ? compFound.children.map((c) => c.id) : [],
+        statusMessage: applyGroupMotion ? "Ungrouped & applied group motion to children" : "Ungrouped (group motion discarded)",
+      });
     },
 
     swapSegmentTemplate: (segId, templateId) => {
@@ -1257,6 +1383,7 @@ export const useProjectStore = create<EditorState>((set, get) => {
         preservedAsset,
         old.slots
       );
+      segInst.words = old.words;
       if (segInst.posterConfig) {
         const key = detectPosterAspectKey(next.aspect.width, next.aspect.height);
         segInst.posterConfig.aspectKey = key;
@@ -1941,6 +2068,688 @@ export const useProjectStore = create<EditorState>((set, get) => {
         return { ...l, keyframes: nextKf };
       });
       commitProject(next);
+    },
+
+    setAudioClips: (clips) => {
+      const next = clone(get().project);
+      next.audioClips = clone(clips);
+      recalcProjectDuration(next);
+      commitProject(next);
+    },
+
+    setCaptions: (patch) => {
+      const next = clone(get().project);
+      const base: CaptionConfig = next.captions || {
+        enabled: false,
+        style: "highlight",
+        positionY: 0.84,
+        fontFamily: "Inter",
+        fontSize: 0.044,
+        color: "#FFFFFF",
+        highlightColor: next.palette.accent,
+        bgColor: "rgba(10,10,12,0.72)",
+        maxWordsPerLine: 4,
+      };
+      next.captions = { ...base, ...patch };
+      commitProject(next);
+    },
+
+    applyBrandKit: ({ fontFamily, accent, ink, bgCenter, bgEdge }) => {
+      const next = clone(get().project);
+      if (accent) next.palette.accent = accent;
+      if (ink) next.palette.ink = ink;
+      if (bgCenter) next.palette.bgCenter = bgCenter;
+      if (bgEdge) next.palette.bgEdge = bgEdge;
+      if (next.captions && (fontFamily || accent)) {
+        if (fontFamily) next.captions.fontFamily = fontFamily;
+        if (accent) next.captions.highlightColor = accent;
+      }
+      const visitLayers = (layers: Layer[]) => {
+        for (const l of layers) {
+          if (l.type === "text" && l.text) {
+            if (fontFamily) l.text.fontFamily = fontFamily;
+            if (accent && l.slotKey === "accentText") l.text.color = accent;
+            else if (ink && (l.slotKey === "leadText" || l.slotKey === "fullText")) l.text.color = ink;
+          }
+          if (l.type === "shape" && l.shape && accent && l.shape.fill && l.shape.fill !== "none" && l.shape.fill.toUpperCase() === get().project.palette.accent.toUpperCase()) {
+            l.shape.fill = accent;
+          }
+          if (l.children?.length) visitLayers(l.children);
+        }
+      };
+      for (const seg of next.segments) {
+        visitLayers(seg.layers);
+        if (seg.monoKitConfig) {
+          if (accent) seg.monoKitConfig.colors.accent = accent;
+          if (ink) seg.monoKitConfig.colors.text = ink;
+          if (bgCenter) seg.monoKitConfig.colors.bg = bgCenter;
+          if (fontFamily) {
+            seg.monoKitConfig.elements.forEach((el) => {
+              if (el.text) el.text.fontFamily = fontFamily;
+              if (el.bullets) el.bullets.fontFamily = fontFamily;
+            });
+          }
+        }
+        if (seg.newsReportConfig) {
+          if (accent) seg.newsReportConfig.colors.accent = accent;
+          if (ink) seg.newsReportConfig.colors.ink = ink;
+          if (fontFamily) {
+            seg.newsReportConfig.heading.fontFamily = fontFamily;
+            seg.newsReportConfig.subheading.fontFamily = fontFamily;
+            seg.newsReportConfig.subheading.bodyFont = fontFamily;
+          }
+        }
+        if (seg.posterConfig) {
+          if (accent) seg.posterConfig.colors.accent = accent;
+          if (bgCenter) seg.posterConfig.colors.bg = bgCenter;
+          if (fontFamily) seg.posterConfig.text.fontFamily = fontFamily;
+        }
+        if (seg.newsConfig) {
+          if (accent) seg.newsConfig.colors.accent = accent;
+          if (ink) seg.newsConfig.colors.ink = ink;
+          if (fontFamily) {
+            seg.newsConfig.text.headingFont = fontFamily;
+            seg.newsConfig.text.bodyFont = fontFamily;
+          }
+        }
+        if (seg.scarletConfig) {
+          if (accent) seg.scarletConfig.colors.main = accent;
+          if (bgCenter) seg.scarletConfig.colors.bg = bgCenter;
+          if (fontFamily) {
+            seg.scarletConfig.mainHeading.fontFamily = fontFamily;
+            seg.scarletConfig.subHeading.fontFamily = fontFamily;
+          }
+        }
+      }
+      commitProject(next);
+    },
+
+    snapSegmentsToBeats: (beats) => {
+      if (!beats.length) return;
+      const next = clone(get().project);
+      const segs = next.segments;
+      for (let i = 1; i < segs.length; i++) {
+        const cur = segs[i].start;
+        const nearest = beats.reduce((best, b) => (Math.abs(b - cur) < Math.abs(best - cur) ? b : best), cur);
+        if (Math.abs(nearest - cur) <= 0.45 && nearest > segs[i - 1].start + 0.5 && nearest < segs[i].end - 0.5) {
+          segs[i - 1].end = Number(nearest.toFixed(3));
+          segs[i].start = Number(nearest.toFixed(3));
+        }
+      }
+      recalcProjectDuration(next);
+      commitProject(next);
+    },
+
+    copyKeyframesFromLayer: (segId, layerId) => {
+      const seg = get().project.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const find = (ls: Layer[]): Layer | null => {
+        for (const l of ls) {
+          if (l.id === layerId) return l;
+          const r = find(l.children || []);
+          if (r) return r;
+        }
+        return null;
+      };
+      const layer = find(seg.layers);
+      if (!layer) return;
+      set({ copiedKeyframes: clone(layer.keyframes || {}), statusMessage: `Copied keyframes from "${layer.name}"` });
+    },
+
+    pasteKeyframesToLayer: (segId, layerId) => {
+      const copied = get().copiedKeyframes;
+      if (!copied) return;
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        keyframes: clone(copied),
+      }));
+      commitProject(next);
+      set({ statusMessage: "Pasted keyframes onto layer" });
+    },
+
+    rippleDeleteLayerSection: (segId, layerId, cutTime) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const segDur = Math.max(0.05, seg.end - seg.start);
+      const rel = Math.max(0.05, Math.min(0.95, (cutTime - seg.start) / segDur));
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => {
+        const span = Math.max(0.08, l.end - l.start);
+        const removeLen = Math.min(0.15, span * 0.25);
+        const rStart = Math.max(l.start, rel - removeLen / 2);
+        const rEnd = Math.min(l.end, rStart + removeLen);
+        const gap = rEnd - rStart;
+        const nextKf: Record<string, Keyframe[]> = {};
+        for (const [prop, list] of Object.entries(l.keyframes || {})) {
+          nextKf[prop] = list
+            .filter((k) => k.t < rStart || k.t > rEnd)
+            .map((k) => (k.t > rEnd ? { ...k, t: Number(Math.max(0, k.t - gap).toFixed(4)) } : k));
+        }
+        return {
+          ...l,
+          end: Number(Math.max(l.start + 0.05, l.end - gap).toFixed(4)),
+          keyframes: nextKf,
+        };
+      });
+      commitProject(next);
+      set({ statusMessage: "Ripple deleted section & shifted keyframes" });
+    },
+
+    splitLayerClipAt: (segId, layerId, time) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const segDur = Math.max(0.05, seg.end - seg.start);
+      const rel = (time - seg.start) / segDur;
+      const idx = seg.layers.findIndex((l) => l.id === layerId);
+      if (idx === -1) return;
+      const orig = seg.layers[idx];
+      if (rel <= orig.start + 0.03 || rel >= orig.end - 0.03) return;
+      const leftKf: Record<string, Keyframe[]> = {};
+      const rightKf: Record<string, Keyframe[]> = {};
+      for (const [p, list] of Object.entries(orig.keyframes || {})) {
+        leftKf[p] = list.filter((k) => k.t <= rel);
+        rightKf[p] = list.filter((k) => k.t >= rel);
+      }
+      const partB: Layer = {
+        ...clone(orig),
+        id: `${orig.id}_pt2_${Date.now().toString(36).slice(-3)}`,
+        name: `${orig.name} (2)`,
+        start: Number(rel.toFixed(4)),
+        keyframes: rightKf,
+      };
+      seg.layers[idx] = { ...orig, end: Number(rel.toFixed(4)), keyframes: leftKf };
+      seg.layers.splice(idx + 1, 0, partB);
+      commitProject(next);
+      set({ selectedLayerIds: [partB.id], statusMessage: "Split layer clip at playhead" });
+    },
+
+    addNullLayer: (segId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return null;
+      const id = `${segId}_null_${Date.now().toString(36).slice(-4)}`;
+      const maxZ = seg.layers.reduce((m, l) => Math.max(m, l.zIndex), 0);
+      seg.layers.push({
+        id,
+        name: "Null Controller",
+        type: "shape",
+        isNull: true,
+        start: 0,
+        end: 1,
+        visible: true,
+        locked: false,
+        blur: 0,
+        zIndex: maxZ + 1,
+        transform: { x: 0.5, y: 0.5, scaleX: 1, scaleY: 1, rotation: 0, opacity: 1, anchorX: 0.5, anchorY: 0.5 },
+        shadow: { enabled: false, color: "rgba(0,0,0,0)", blur: 0, offsetX: 0, offsetY: 0 },
+        shape: { kind: "rect", width: 0.16, height: 0.16, fill: "none", stroke: "#38bdf8", strokeWidth: 0.004, cornerRadius: 0, blendMode: "normal" },
+        keyframes: {},
+        children: [],
+      });
+      commitProject(next);
+      set({ selectedLayerIds: [id], statusMessage: "Added Null Controller layer" });
+      return id;
+    },
+
+    addLayerMask: (segId, layerId, shape) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return null;
+      const m = createDefaultMask(shape);
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        masks: [...(l.masks || []), m],
+      }));
+      commitProject(next);
+      set({ selectedMaskId: m.id, statusMessage: `Added ${m.name} mask` });
+      return m.id;
+    },
+
+    updateLayerMask: (segId, layerId, maskId, patch, pushUndo = true) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        masks: (l.masks || []).map((m) => (m.id === maskId ? { ...m, ...patch } : m)),
+      }));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    removeLayerMask: (segId, layerId, maskId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        masks: (l.masks || []).filter((m) => m.id !== maskId),
+      }));
+      commitProject(next);
+      set((s) => ({ selectedMaskId: s.selectedMaskId === maskId ? null : s.selectedMaskId }));
+    },
+
+    addLayerEffect: (segId, layerId, fx) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const item: EffectStackItem = { ...fx, id: `fx_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}` };
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        effects: [...(l.effects || []), item],
+      }));
+      commitProject(next);
+    },
+
+    updateLayerEffect: (segId, layerId, fxId, patch) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        effects: (l.effects || []).map((e) => (e.id === fxId ? { ...e, ...patch } : e)),
+      }));
+      commitProject(next);
+    },
+
+    removeLayerEffect: (segId, layerId, fxId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => ({
+        ...l,
+        effects: (l.effects || []).filter((e) => e.id !== fxId),
+      }));
+      commitProject(next);
+    },
+
+    reorderLayerEffect: (segId, layerId, fxId, dir) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => {
+        const arr = [...(l.effects || [])];
+        const i = arr.findIndex((e) => e.id === fxId);
+        const j = i + dir;
+        if (i === -1 || j < 0 || j >= arr.length) return l;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        return { ...l, effects: arr };
+      });
+      commitProject(next);
+    },
+
+    addSceneEffect: (segId, fx) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.effects = [...(seg.effects || []), { ...fx, id: `sfx_${Date.now().toString(36)}` }];
+      commitProject(next);
+    },
+
+    updateSceneEffect: (segId, fxId, patch) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.effects = (seg.effects || []).map((e) => (e.id === fxId ? { ...e, ...patch } : e));
+      commitProject(next);
+    },
+
+    removeSceneEffect: (segId, fxId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.effects = (seg.effects || []).filter((e) => e.id !== fxId);
+      commitProject(next);
+    },
+
+    reorderSceneEffect: (segId, fxId, dir) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const arr = [...(seg.effects || [])];
+      const i = arr.findIndex((e) => e.id === fxId);
+      const j = i + dir;
+      if (i === -1 || j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      seg.effects = arr;
+      commitProject(next);
+    },
+
+    addSceneMask: (segId, shape) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return null;
+      const m = createDefaultMask(shape);
+      seg.masks = [...(seg.masks || []), m];
+      commitProject(next);
+      set({ selectedMaskId: m.id, statusMessage: `Added scene mask: ${m.name}` });
+      return m.id;
+    },
+
+    updateSceneMask: (segId, maskId, patch, pushUndo = true) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.masks = (seg.masks || []).map((m) => (m.id === maskId ? { ...m, ...patch } : m));
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    removeSceneMask: (segId, maskId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.masks = (seg.masks || []).filter((m) => m.id !== maskId);
+      commitProject(next);
+      set((s) => ({ selectedMaskId: s.selectedMaskId === maskId ? null : s.selectedMaskId }));
+    },
+
+    updateSegmentCamera: (segId, patch, pushUndo = true) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const base = seg.camera || createDefaultCamera();
+      seg.camera = { ...base, ...patch };
+      if (pushUndo) commitProject(next);
+      else set((s) => ({ project: next, saveVersion: s.saveVersion + 1 }));
+    },
+
+    applyCameraPreset: (segId, preset) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const base = seg.camera || createDefaultCamera();
+      seg.camera = {
+        ...base,
+        enabled: true,
+        preset,
+        x: 0.5,
+        y: 0.5,
+        zoom: 1,
+        rotation: 0,
+        tilt: 0,
+        keyframes: buildCameraPresetKeyframes(preset),
+      };
+      commitProject(next);
+      set({ statusMessage: `Camera preset: ${preset}` });
+    },
+
+    toggleCameraView: () => {
+      const next = clone(get().project);
+      next.cameraView = !next.cameraView;
+      commitProject(next);
+      set({ statusMessage: next.cameraView ? "Camera View ON" : "Edit View ON" });
+    },
+
+    addTimelineMarker: (label = "Marker", color = "#38bdf8") => {
+      const next = clone(get().project);
+      const t = Number(get().currentTime.toFixed(2));
+      const list = next.markers || [];
+      next.markers = [...list, { id: `mk_${Date.now().toString(36)}`, t, label: label || `M${list.length + 1}`, color }];
+      commitProject(next);
+      set({ statusMessage: `Added marker at ${t.toFixed(2)}s` });
+    },
+
+    removeTimelineMarker: (markerId) => {
+      const next = clone(get().project);
+      next.markers = (next.markers || []).filter((m) => m.id !== markerId);
+      commitProject(next);
+    },
+
+    setSnapping: (enabled) => {
+      const next = clone(get().project);
+      next.snapping = enabled;
+      commitProject(next);
+    },
+
+    savePreset: (name, kind, data) => {
+      const next = clone(get().project);
+      const existing = next.presets || [...STARTER_SAVED_PRESETS];
+      const item: SavedPreset = { id: `pr_${Date.now().toString(36)}`, name, kind, data: clone(data) };
+      next.presets = [item, ...existing];
+      commitProject(next);
+      set({ statusMessage: `Saved preset "${name}"` });
+    },
+
+    deletePreset: (id) => {
+      const next = clone(get().project);
+      next.presets = (next.presets || [...STARTER_SAVED_PRESETS]).filter((p) => p.id !== id);
+      commitProject(next);
+    },
+
+    applyPresetToLayer: (segId, layerId, preset) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      seg.layers = updateLayerRecursive(seg.layers, layerId, (l) => {
+        if (preset.kind === "animation") return { ...l, keyframes: clone(preset.data) };
+        if (preset.kind === "effects") return { ...l, effects: [...(l.effects || []), ...clone(preset.data)] };
+        if (preset.kind === "mask") return { ...l, masks: [...(l.masks || []), ...clone(preset.data)] };
+        return l;
+      });
+      commitProject(next);
+      set({ statusMessage: `Applied preset "${preset.name}"` });
+    },
+
+    togglePremiumLayerSelect: (elId, multi = false) => {
+      set((s) => {
+        if (!multi) return { selectedPremiumIds: [elId] };
+        const exists = s.selectedPremiumIds.includes(elId);
+        return {
+          selectedPremiumIds: exists
+            ? s.selectedPremiumIds.filter((id) => id !== elId)
+            : [...s.selectedPremiumIds, elId],
+        };
+      });
+    },
+
+    groupSelectedPremiumLayers: (segId) => {
+      const { selectedPremiumIds, project } = get();
+      if (selectedPremiumIds.length < 2) return;
+      const next = clone(project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const existing = seg.groups || [];
+      const names = new Set(existing.map((g) => g.name));
+      let n = 1;
+      while (names.has(`Group ${n}`)) n++;
+      const gid = `pgrp_${Date.now().toString(36).slice(-5)}`;
+      const memberSet = new Set(selectedPremiumIds);
+      // Remove members from any previous group so membership stays clean
+      const cleaned = existing
+        .map((g) => ({ ...g, memberIds: g.memberIds.filter((id) => !memberSet.has(id)) }))
+        .filter((g) => g.memberIds.length > 0);
+      seg.groups = [...cleaned, { id: gid, name: `Group ${n}`, memberIds: [...selectedPremiumIds] }];
+      commitProject(next);
+      set({ selectedPremiumIds: [gid], statusMessage: `Created Group ${n}` });
+    },
+
+    ungroupPremiumGroup: (segId, groupId) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.groups) return;
+      const target = seg.groups.find((g) => g.id === groupId);
+      if (!target) return;
+      seg.groups = seg.groups.filter((g) => g.id !== groupId);
+      commitProject(next);
+      set({ selectedPremiumIds: [...target.memberIds], statusMessage: `Ungrouped "${target.name}"` });
+    },
+
+    renamePremiumGroup: (segId, groupId, name) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg || !seg.groups) return;
+      seg.groups = seg.groups.map((g) => (g.id === groupId ? { ...g, name } : g));
+      commitProject(next);
+    },
+
+    addPremiumKeyframe: (segId, elKey, t, prop = "value", value = 1, easing = "easeInOut") => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const pk = seg.premiumKeyframes || {};
+      const elMap = pk[elKey] || {};
+      const list = (elMap[prop] || []).filter((k) => Math.abs(k.t - t) >= 0.02);
+      list.push({ t: Number(Math.max(0, Math.min(1, t)).toFixed(3)), value, easing });
+      list.sort((a, b) => a.t - b.t);
+      seg.premiumKeyframes = { ...pk, [elKey]: { ...elMap, [prop]: list } };
+      commitProject(next);
+    },
+
+    removePremiumKeyframeAt: (segId, elKey, t, fallbackKfs) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const pk = clone(seg.premiumKeyframes || {});
+      const base = pk[elKey] && Object.keys(pk[elKey]).length ? clone(pk[elKey]) : clone(fallbackKfs || {});
+      if (!Object.keys(base).length) return;
+      for (const prop of Object.keys(base)) {
+        base[prop] = (base[prop] || []).filter((k: Keyframe) => Math.abs(k.t - t) >= 0.03);
+      }
+      pk[elKey] = base;
+      seg.premiumKeyframes = pk;
+      commitProject(next);
+    },
+
+    movePremiumKeyframe: (segId, elKey, oldT, newT, fallbackKfs) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const segDur = Math.max(0.05, seg.end - seg.start);
+      const clamped = Number(Math.max(0, Math.min(1, newT)).toFixed(3));
+
+      // Materialize built-in/fallback keyframes if user drags a diamond that wasn't stored yet
+      const pk = clone(seg.premiumKeyframes || {});
+      let elMap = pk[elKey] && Object.keys(pk[elKey]).length ? clone(pk[elKey]) : clone(fallbackKfs || {});
+      if (!Object.keys(elMap).length) return;
+
+      for (const prop of Object.keys(elMap)) {
+        elMap[prop] = (elMap[prop] || [])
+          .map((k: Keyframe) => (Math.abs(k.t - oldT) < 0.03 ? { ...k, t: clamped } : k))
+          .sort((a: Keyframe, b: Keyframe) => a.t - b.t);
+      }
+      pk[elKey] = elMap;
+      seg.premiumKeyframes = pk;
+
+      // Live-sync monoKit element entrance delay/duration so dragging keyframes actually retimes the animation!
+      if (seg.monoKitConfig && elMap.anim && elMap.anim.length >= 2) {
+        const el = seg.monoKitConfig.elements.find((x) => x.id === elKey);
+        if (el && el.anim) {
+          const t0 = Math.max(0, Math.min(0.95, elMap.anim[0].t));
+          const t1 = Math.max(t0 + 0.02, Math.min(1, elMap.anim[elMap.anim.length - 1].t));
+          el.anim.delay = Number((t0 * segDur).toFixed(3));
+          el.anim.dur = Number(Math.max(0.08, (t1 - t0) * segDur).toFixed(3));
+        }
+      }
+
+      commitProject(next);
+    },
+
+    updatePremiumKeyframeEasing: (segId, elKey, t, easing, fallbackKfs) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const pk = clone(seg.premiumKeyframes || {});
+      const base = pk[elKey] && Object.keys(pk[elKey]).length ? clone(pk[elKey]) : clone(fallbackKfs || {});
+      if (!Object.keys(base).length) return;
+      for (const prop of Object.keys(base)) {
+        base[prop] = (base[prop] || []).map((k: Keyframe) => (Math.abs(k.t - t) < 0.03 ? { ...k, easing } : k));
+      }
+      pk[elKey] = base;
+      seg.premiumKeyframes = pk;
+      commitProject(next);
+    },
+
+    setPremiumElementTiming: (segId, elKey, start, end, pushUndo = true) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const s = Number(Math.max(0, Math.min(0.98, start)).toFixed(3));
+      const e = Number(Math.max(s + 0.02, Math.min(1, end)).toFixed(3));
+      seg.premiumTimingOverrides = {
+        ...(seg.premiumTimingOverrides || {}),
+        [elKey]: { start: s, end: e },
+      };
+      // Live-sync monoKit element delay so native entrance animation travels intact with the trimmed bar
+      if (seg.monoKitConfig) {
+        const el = seg.monoKitConfig.elements.find((x) => x.id === elKey);
+        if (el && el.anim) {
+          const segDur = Math.max(0.05, seg.end - seg.start);
+          el.anim.delay = Number((s * segDur).toFixed(3));
+        }
+      }
+      if (pushUndo) commitProject(next);
+      else set({ project: next });
+    },
+
+    togglePremiumElementVisible: (segId, elKey) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const hidden = { ...(seg.premiumHiddenElements || {}) };
+      if (seg.monoKitConfig) {
+        const el = seg.monoKitConfig.elements.find((x) => x.id === elKey);
+        if (el) {
+          const nextVis = el.visible === false;
+          el.visible = nextVis;
+          if (nextVis) delete hidden[elKey];
+          else hidden[elKey] = true;
+          seg.premiumHiddenElements = hidden;
+          commitProject(next);
+          return;
+        }
+      }
+      if (hidden[elKey]) delete hidden[elKey];
+      else hidden[elKey] = true;
+      seg.premiumHiddenElements = hidden;
+      commitProject(next);
+    },
+
+    updateSegmentTransitionDuration: (segId, which, duration, pushUndo = true) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const clamped = Number(Math.max(0.05, Math.min(4.0, duration)).toFixed(2));
+      if (which === "in" && seg.transitionIn) {
+        seg.transitionIn = { ...seg.transitionIn, duration: clamped };
+      } else if (which === "out" && seg.transitionOut) {
+        seg.transitionOut = { ...seg.transitionOut, duration: clamped };
+      }
+      if (pushUndo) commitProject(next);
+      else set({ project: next });
+    },
+
+    updateLayerTrim: (segId, layerId, start, end, pushUndo = true) => {
+      const next = clone(get().project);
+      const seg = next.segments.find((s) => s.id === segId);
+      if (!seg) return;
+      const layer = findLayerById(seg.layers, layerId);
+      if (!layer) return;
+      const oldS = layer.start;
+      const oldE = layer.end;
+      const s = Number(Math.max(0, Math.min(0.98, start)).toFixed(3));
+      const e = Number(Math.max(s + 0.02, Math.min(1, end)).toFixed(3));
+      const delta = s - oldS;
+      const isSlide = Math.abs((e - s) - (oldE - oldS)) < 0.008 && Math.abs(delta) > 0.0005;
+      layer.start = s;
+      layer.end = e;
+      // Preserve relative keyframes when sliding a layer clip bar horizontally
+      if (isSlide && layer.keyframes) {
+        const nk: Layer["keyframes"] = {};
+        for (const [prop, list] of Object.entries(layer.keyframes)) {
+          const arr = Array.isArray(list) ? list : [];
+          nk[prop] = arr
+            .map((k: Keyframe) => ({ ...k, t: Number(Math.max(0, Math.min(1, k.t + delta)).toFixed(3)) }))
+            .sort((a: Keyframe, b: Keyframe) => a.t - b.t);
+        }
+        layer.keyframes = nk;
+      }
+      if (pushUndo) commitProject(next);
+      else set({ project: next });
     },
   };
 });

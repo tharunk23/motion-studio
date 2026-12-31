@@ -102,6 +102,77 @@ export function instantiateTemplate(
     return layer;
   };
 
+  const clonedPoster = tpl.posterConfig ? JSON.parse(JSON.stringify(tpl.posterConfig)) : null;
+  const clonedNews = tpl.newsConfig ? JSON.parse(JSON.stringify(tpl.newsConfig)) : null;
+  const clonedCinema = tpl.cinemaConfig ? JSON.parse(JSON.stringify(tpl.cinemaConfig)) : null;
+  const clonedScarlet = tpl.scarletConfig ? JSON.parse(JSON.stringify(tpl.scarletConfig)) : null;
+  const clonedPrism = tpl.prismConfig ? JSON.parse(JSON.stringify(tpl.prismConfig)) : null;
+  const clonedNewsReport = tpl.newsReportConfig ? JSON.parse(JSON.stringify(tpl.newsReportConfig)) : null;
+  const clonedMonoKit = tpl.monoKitConfig ? JSON.parse(JSON.stringify(tpl.monoKitConfig)) : null;
+  const chosenImgUrl = imageAsset ? (imageAsset.useCutout && imageAsset.cutoutUrl ? imageAsset.cutoutUrl : imageAsset.url) : "";
+
+  if (text.trim() && !existingSlots) {
+    if (clonedMonoKit && Array.isArray(clonedMonoKit.elements)) {
+      let textFilled = false;
+      let imgFilled = false;
+      for (const el of clonedMonoKit.elements) {
+        if (el.kind === "text" && el.text && !textFilled) {
+          el.text.line1 = (slots.leadText || text).toUpperCase();
+          el.text.line2 = (slots.accentText || slots.bgWord).toUpperCase();
+          textFilled = true;
+        } else if (el.kind === "image" && el.image && chosenImgUrl && !imgFilled) {
+          el.image.url = chosenImgUrl;
+          imgFilled = true;
+        }
+      }
+      if (clonedMonoKit.colors && palette.accent) clonedMonoKit.colors.accent = palette.accent;
+    }
+    if (clonedNewsReport) {
+      if (clonedNewsReport.heading) clonedNewsReport.heading.text = (slots.accentText || text).toUpperCase();
+      if (clonedNewsReport.subheading) clonedNewsReport.subheading.text = slots.leadText || text;
+      if (clonedNewsReport.mImg && chosenImgUrl) clonedNewsReport.mImg.url = chosenImgUrl;
+    }
+    if (clonedPoster) {
+      if (clonedPoster.text) {
+        clonedPoster.text.heading = (slots.accentText || slots.bgWord || text).toUpperCase();
+        clonedPoster.text.subheading = (slots.leadText || text).toUpperCase();
+      }
+      if (clonedPoster.images && chosenImgUrl) clonedPoster.images.main = chosenImgUrl;
+    }
+    if (clonedNews) {
+      if (clonedNews.text) {
+        clonedNews.text.heading = (slots.accentText || text).toUpperCase();
+        clonedNews.text.subheading = slots.leadText || text;
+      }
+      if (clonedNews.images && chosenImgUrl) clonedNews.images.main = chosenImgUrl;
+    }
+    if (clonedCinema) {
+      if (clonedCinema.text) clonedCinema.text.heading = text.toUpperCase();
+      if (clonedCinema.subjects && chosenImgUrl) clonedCinema.subjects.urlA = chosenImgUrl;
+    }
+    if (clonedScarlet) {
+      if (clonedScarlet.mainHeading) clonedScarlet.mainHeading.text = (slots.accentText || slots.bgWord || text).toUpperCase();
+      if (clonedScarlet.subHeading) clonedScarlet.subHeading.text = slots.leadText || text;
+      if (clonedScarlet.image && chosenImgUrl) clonedScarlet.image.url = chosenImgUrl;
+    }
+    if (clonedPrism) {
+      if (clonedPrism.heading) clonedPrism.heading.text = (slots.accentText || text).toUpperCase();
+      if (clonedPrism.subHeading) clonedPrism.subHeading.text = (slots.leadText || text).toUpperCase();
+      if (clonedPrism.mImg && chosenImgUrl) clonedPrism.mImg.url = chosenImgUrl;
+    }
+  } else if (chosenImgUrl) {
+    if (clonedMonoKit && Array.isArray(clonedMonoKit.elements)) {
+      const imgEl = clonedMonoKit.elements.find((e: { kind: string; image?: { url: string } }) => e.kind === "image" && e.image);
+      if (imgEl?.image) imgEl.image.url = chosenImgUrl;
+    }
+    if (clonedNewsReport?.mImg) clonedNewsReport.mImg.url = chosenImgUrl;
+    if (clonedPoster?.images) clonedPoster.images.main = chosenImgUrl;
+    if (clonedNews?.images) clonedNews.images.main = chosenImgUrl;
+    if (clonedCinema?.subjects) clonedCinema.subjects.urlA = chosenImgUrl;
+    if (clonedScarlet?.image) clonedScarlet.image.url = chosenImgUrl;
+    if (clonedPrism?.mImg) clonedPrism.mImg.url = chosenImgUrl;
+  }
+
   return {
     id: segId,
     templateId: tpl.id,
@@ -111,13 +182,13 @@ export function instantiateTemplate(
     text,
     slots,
     layers: cloned.map(remap),
-    posterConfig: tpl.posterConfig ? JSON.parse(JSON.stringify(tpl.posterConfig)) : null,
-    newsConfig: tpl.newsConfig ? JSON.parse(JSON.stringify(tpl.newsConfig)) : null,
-    cinemaConfig: tpl.cinemaConfig ? JSON.parse(JSON.stringify(tpl.cinemaConfig)) : null,
-    scarletConfig: tpl.scarletConfig ? JSON.parse(JSON.stringify(tpl.scarletConfig)) : null,
-    prismConfig: tpl.prismConfig ? JSON.parse(JSON.stringify(tpl.prismConfig)) : null,
-    newsReportConfig: tpl.newsReportConfig ? JSON.parse(JSON.stringify(tpl.newsReportConfig)) : null,
-    monoKitConfig: tpl.monoKitConfig ? JSON.parse(JSON.stringify(tpl.monoKitConfig)) : null,
+    posterConfig: clonedPoster,
+    newsConfig: clonedNews,
+    cinemaConfig: clonedCinema,
+    scarletConfig: clonedScarlet,
+    prismConfig: clonedPrism,
+    newsReportConfig: clonedNewsReport,
+    monoKitConfig: clonedMonoKit,
   };
 }
 

@@ -97,31 +97,48 @@ def _build_audio_mix_args(
     audio_clips: Optional[List[dict]],
     legacy_audio_path: Optional[Path],
     duration: Optional[float],
+    video_audio_clips: Optional[List[dict]] = None,
+    duck_music: bool = False,
+    normalize_loudness: bool = False,
+    silence_ranges: Optional[List[dict]] = None,
 ) -> tuple[list[str], list[str], bool]:
     """
-    Build FFmpeg input + filter_complex args for split/trimmed/faded/multi-track audio clips.
-    Falls back cleanly to legacy single audio_path when audio_clips is empty.
+    Build FFmpeg input + filter_complex args for split/trimmed/faded/multi-track audio clips
+    AND unmuted video-layer audio, with optional automatic music ducking under voiceover,
+    pre-climax silence carve-outs (on music/SFX beds), and EBU R128 -14 LUFS loudness mastering.
     """
-    valid_clips: List[dict] = []
+    combined: List[dict] = []
     if audio_clips:
         for c in audio_clips:
             if c.get("muted"):
                 continue
             p = c.get("path")
-            if isinstance(p, Path) and p.exists():
-                if float(c.get("volume", 1.0)) > 0.001:
-                    valid_clips.append(c)
+            if isinstance(p, Path) and p.exists() and float(c.get("volume", 1.0)) > 0.001:
+                combined.append({**c, "role": c.get("role") or "voiceover"})
 
-    if not valid_clips:
+    if video_audio_clips:
+        for v in video_audio_clips:
+            if v.get("muted"):
+                continue
+            p = v.get("path")
+            if isinstance(p, Path) and p.exists() and float(v.get("volume", 1.0)) > 0.001:
+                combined.append({**v, "role": "video"})
+
+    if not combined:
         if legacy_audio_path and legacy_audio_path.exists():
             extra = ["-c:a", "aac", "-b:a", "192k", "-shortest"]
+            if normalize_loudness:
+                extra = ["-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", "48000"] + extra
             return ["-i", str(legacy_audio_path)], extra, False
         return [], [], False
 
     in_args: list[str] = []
     chains: list[str] = []
-    labels: list[str] = []
-    for k, c in enumerate(valid_clips):
+    vo_labels: list[str] = []
+    music_labels: list[str] = []
+    other_labels: list[str] = []
+
+    for k, c in enumerate(combined):
         in_args += ["-i", str(c["path"])]
         in_idx = k + 1  # input 0 is image2pipe video
         src_start = max(0.0, float(c.get("sourceStart", 0.0) or 0.0))
@@ -135,11 +152,15 @@ def _build_audio_mix_args(
         vol = max(0.0, float(c.get("volume", 1.0)))
         fade_in = max(0.0, float(c.get("fadeIn", 0.0) or 0.0))
         fade_out = max(0.0, float(c.get("fadeOut", 0.0) or 0.0))
+        rate = float(c.get("playbackRate", 1.0) or 1.0)
         delay_ms = int(round(clip_start * 1000))
 
         steps = [f"atrim=start={src_start:.3f}" + (f":end={src_start + clip_dur:.3f}" if clip_dur is not None else "")]
         steps.append("asetpts=PTS-STARTPTS")
-        steps.append("aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo")
+        if c.get("role") == "video" and abs(rate - 1.0) > 0.02:
+            clamped_r = max(0.5, min(2.0, rate))
+            steps.append(f"atempo={clamped_r:.3f}")
+        steps.append("aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo")
         if abs(vol - 1.0) > 0.01:
             steps.append(f"volume={vol:.3f}")
         if fade_in > 0.02:
@@ -150,22 +171,56 @@ def _build_audio_mix_args(
         if delay_ms > 0:
             steps.append(f"adelay={delay_ms}|{delay_ms}")
 
+        # Apply pre-climax silence carve-out to music/sfx beds ONLY (never muting voice)
+        role = c.get("role")
+        if silence_ranges and role in ("music", "sfx"):
+            for sr in silence_ranges:
+                s0 = max(0.0, float(sr.get("start", 0.0)))
+                s1 = max(s0 + 0.05, float(sr.get("end", s0 + 0.4)))
+                steps.append(f"volume=enable='between(t,{s0:.3f},{s1:.3f})':volume=0")
+
         lbl = f"[ac{k}]"
         chains.append(f"[{in_idx}:a]{','.join(steps)}{lbl}")
-        labels.append(lbl)
+        if role == "voiceover":
+            vo_labels.append(lbl)
+        elif role == "music":
+            music_labels.append(lbl)
+        else:
+            other_labels.append(lbl)
 
-    if len(labels) == 1:
-        filter_str = ";".join(chains)
-        out_label = labels[0]
+    all_labels = vo_labels + music_labels + other_labels
+    if duck_music and vo_labels and music_labels:
+        if len(vo_labels) == 1:
+            chains.append(f"{vo_labels[0]}asplit=2[vo_mix][vo_sc]")
+        else:
+            chains.append(f"{''.join(vo_labels)}amix=inputs={len(vo_labels)}:duration=longest:normalize=0:dropout_transition=0,asplit=2[vo_mix][vo_sc]")
+        if len(music_labels) == 1:
+            mus_pre = music_labels[0]
+        else:
+            chains.append(f"{''.join(music_labels)}amix=inputs={len(music_labels)}:duration=longest:normalize=0:dropout_transition=0[mus_pre]")
+            mus_pre = "[mus_pre]"
+        chains.append(f"{mus_pre}[vo_sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[mus_duck]")
+        mix_inputs = ["[vo_mix]", "[mus_duck]"] + other_labels
+        chains.append(f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:duration=longest:normalize=0:dropout_transition=0[amixout]")
+        cur_lbl = "[amixout]"
+    elif len(all_labels) == 1:
+        cur_lbl = all_labels[0]
     else:
-        filter_str = ";".join(chains) + f";{''.join(labels)}amix=inputs={len(labels)}:duration=longest:normalize=0:dropout_transition=0[aout]"
-        out_label = "[aout]"
+        chains.append(f"{''.join(all_labels)}amix=inputs={len(all_labels)}:duration=longest:normalize=0:dropout_transition=0[amixout]")
+        cur_lbl = "[amixout]"
 
+    if normalize_loudness:
+        chains.append(f"{cur_lbl}loudnorm=I=-14:TP=-1:LRA=11[aout]")
+        out_label = "[aout]"
+    else:
+        out_label = cur_lbl
+
+    filter_str = ";".join(chains)
     out_args = [
         "-filter_complex", filter_str,
         "-map", "0:v:0",
         "-map", out_label,
-        "-c:a", "aac", "-b:a", "192k",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
     ]
     if duration and duration > 0:
         out_args += ["-t", str(round(duration, 3))]
@@ -181,6 +236,10 @@ def start_stream_export(
     temp_mkv: Optional[Path] = None,
     job_id: Optional[str] = None,
     audio_clips: Optional[List[dict]] = None,
+    video_audio_clips: Optional[List[dict]] = None,
+    duck_music: bool = False,
+    normalize_loudness: bool = False,
+    silence_ranges: Optional[List[dict]] = None,
 ) -> dict:
     """
     Launch an FFmpeg image2pipe process that encodes MJPEG frame batches directly
@@ -204,7 +263,15 @@ def start_stream_export(
     part_mp4 = output_mp4.parent / f".{output_mp4.stem}.part.mp4"
     err_fh = stderr_log.open("wb")
 
-    in_audio, out_audio, used_filter = _build_audio_mix_args(audio_clips, audio_path, duration)
+    in_audio, out_audio, used_filter = _build_audio_mix_args(
+        audio_clips,
+        audio_path,
+        duration,
+        video_audio_clips=video_audio_clips,
+        duck_music=duck_music,
+        normalize_loudness=normalize_loudness,
+        silence_ranges=silence_ranges,
+    )
 
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",

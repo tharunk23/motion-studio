@@ -9,6 +9,26 @@ import {
   type NormalizedFilter,
   type TransitionFrameState,
 } from "../engine/effects";
+import { cameraTransformForLayer, evaluateCameraAtTime } from "../engine/camera";
+import { compositeWithMasksCanvas, drawSceneEffectOverlays } from "../engine/canvasFx";
+import { drawCaptionOverlay } from "../engine/captions";
+import { applyCvTrackerToCanvas } from "../engine/cvTracker";
+import { applyDatamoshToCanvas } from "../engine/datamosh";
+import { applyFlashBurnToCanvas } from "../engine/flashBurn";
+import { applyThermalReceiptToCanvas } from "../engine/thermalReceipt";
+import { applyCyanCrtToCanvas } from "../engine/cyanCrt";
+import { applyOneBitDitherToCanvas, type OneBitPattern } from "../engine/oneBitDither";
+import { applyMagentaPhosphorToCanvas } from "../engine/magentaPhosphor";
+import {
+  applyCinemaOverrides,
+  applyMonoKitOverrides,
+  applyNewsOverrides,
+  applyNewsReportOverrides,
+  applyPosterOverrides,
+  applyPrismOverrides,
+  applyScarletOverrides,
+} from "../engine/premiumElementOverrides";
+import { evaluateEffectStackStyle } from "../engine/presets";
 import { createCinemaCaches, renderCinemaKeyArtFrame, type CinemaCaches } from "../engine/cinemaRenderer";
 import { createScarletCaches, renderScarletLetterboxFrame, type ScarletCaches } from "../engine/scarletRenderer";
 import { createPrismCaches, renderPrismColumnsFrame, type PrismCaches } from "../engine/prismRenderer";
@@ -42,6 +62,8 @@ import type { Layer, Project } from "../types/scene";
 
 interface Props {
   onClose: () => void;
+  onOpenChecker?: (videoUrl: string) => void;
+  onOpenCompare?: (videoUrl: string) => void;
 }
 
 interface LoadedImage {
@@ -316,33 +338,28 @@ function drawSingleSegment(
   const segDur = Math.max(0.05, seg.end - seg.start);
   const rawSec = localT * segDur;
   if (seg.posterConfig) {
-    renderLegacyPosterFrame(ctx, W, H, seg.posterConfig, remapPosterTime(rawSec, segDur, seg.posterConfig), posterImages, posterCaches);
-    return;
+    const eff = applyPosterOverrides(seg.posterConfig, seg, localT, segDur);
+    renderLegacyPosterFrame(ctx, W, H, eff, remapPosterTime(rawSec, segDur, eff), posterImages, posterCaches);
+  } else if (seg.newsConfig) {
+    const eff = applyNewsOverrides(seg.newsConfig, seg, localT, segDur);
+    renderNewsExplainerFrame(ctx, W, H, eff, remapNewsTime(rawSec, segDur, eff), posterImages, newsCaches);
+  } else if (seg.cinemaConfig) {
+    const eff = applyCinemaOverrides(seg.cinemaConfig, seg, localT, segDur);
+    renderCinemaKeyArtFrame(ctx, W, H, eff, remapCinemaTime(rawSec, segDur, eff), posterImages, cinemaCaches);
+  } else if (seg.scarletConfig) {
+    const eff = applyScarletOverrides(seg.scarletConfig, seg, localT, segDur);
+    renderScarletLetterboxFrame(ctx, W, H, eff, remapScarletTime(rawSec, segDur, eff), posterImages, scarletCaches);
+  } else if (seg.prismConfig) {
+    const eff = applyPrismOverrides(seg.prismConfig, seg, localT, segDur);
+    renderPrismColumnsFrame(ctx, W, H, eff, remapPrismTime(rawSec, segDur, eff), posterImages, prismCaches);
+  } else if (seg.newsReportConfig) {
+    const eff = applyNewsReportOverrides(seg.newsReportConfig, seg, localT, segDur);
+    renderNewsReportFrame(ctx, W, H, eff, remapNewsReportTime(rawSec, segDur, eff), posterImages, newsReportCaches);
+  } else if (seg.monoKitConfig) {
+    const eff = applyMonoKitOverrides(seg.monoKitConfig, seg, localT, segDur);
+    renderMonoKitFrame(ctx, W, H, eff, remapMonoKitTime(rawSec, segDur, eff), posterImages, monoKitCaches);
   }
-  if (seg.newsConfig) {
-    renderNewsExplainerFrame(ctx, W, H, seg.newsConfig, remapNewsTime(rawSec, segDur, seg.newsConfig), posterImages, newsCaches);
-    return;
-  }
-  if (seg.cinemaConfig) {
-    renderCinemaKeyArtFrame(ctx, W, H, seg.cinemaConfig, remapCinemaTime(rawSec, segDur, seg.cinemaConfig), posterImages, cinemaCaches);
-    return;
-  }
-  if (seg.scarletConfig) {
-    renderScarletLetterboxFrame(ctx, W, H, seg.scarletConfig, remapScarletTime(rawSec, segDur, seg.scarletConfig), posterImages, scarletCaches);
-    return;
-  }
-  if (seg.prismConfig) {
-    renderPrismColumnsFrame(ctx, W, H, seg.prismConfig, remapPrismTime(rawSec, segDur, seg.prismConfig), posterImages, prismCaches);
-    return;
-  }
-  if (seg.newsReportConfig) {
-    renderNewsReportFrame(ctx, W, H, seg.newsReportConfig, remapNewsReportTime(rawSec, segDur, seg.newsReportConfig), posterImages, newsReportCaches);
-    return;
-  }
-  if (seg.monoKitConfig) {
-    renderMonoKitFrame(ctx, W, H, seg.monoKitConfig, remapMonoKitTime(rawSec, segDur, seg.monoKitConfig), posterImages, monoKitCaches);
-    return;
-  }
+  if (!seg.layers || seg.layers.length === 0) return;
   const metrics = getResponsiveMetrics(W, H);
   const unitScale = metrics.unitW / 1080;
   const short = metrics.unitW;
@@ -590,7 +607,25 @@ function drawSingleSegment(
     ctx.restore();
   };
 
-  [...seg.layers].sort((a, b) => a.zIndex - b.zIndex).forEach((l) => drawLayer(l, false));
+  const hasPremiumStage = Boolean(
+    seg.posterConfig ||
+    seg.newsConfig ||
+    seg.cinemaConfig ||
+    seg.scarletConfig ||
+    seg.prismConfig ||
+    seg.newsReportConfig ||
+    seg.monoKitConfig
+  );
+  [...seg.layers]
+    .filter((l) => {
+      if (!hasPremiumStage) return true;
+      if (l.type === "shape" && l.locked && l.zIndex === 0 && (l.shape?.width ?? 0) >= 0.95 && (l.shape?.height ?? 0) >= 0.95) {
+        return false;
+      }
+      return true;
+    })
+    .sort((a, b) => a.zIndex - b.zIndex)
+    .forEach((l) => drawLayer(l, false));
 }
 
 function drawWithTransition(
@@ -720,6 +755,153 @@ function drawSceneFrame(
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
   }
+
+  // Export parity: apply Scene-level Filters/Effects, Masks, Camera 2.5D, and Overlays!
+  const sceneFx = evaluateEffectStackStyle(seg.effects, localT, time);
+  if (sceneFx.cssFilter || (seg.masks && seg.masks.length > 0)) {
+    const snap = document.createElement("canvas");
+    snap.width = W;
+    snap.height = H;
+    const sctx = snap.getContext("2d");
+    if (sctx) {
+      if (sceneFx.cssFilter) sctx.filter = sceneFx.cssFilter;
+      sctx.drawImage(ctx.canvas, 0, 0);
+      sctx.filter = "none";
+      const masked = seg.masks && seg.masks.length > 0 ? compositeWithMasksCanvas(snap, seg.masks, localT) : snap;
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = project.palette.bgCenter;
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(masked, 0, 0);
+      ctx.restore();
+    }
+  }
+  if (seg.camera?.enabled && project.cameraView) {
+    const camState = evaluateCameraAtTime(seg.camera, localT, time);
+    const camInfo = cameraTransformForLayer(camState, 0, false);
+    if (camInfo.transform || camInfo.blurPx > 0.2) {
+      const snap = document.createElement("canvas");
+      snap.width = W;
+      snap.height = H;
+      snap.getContext("2d")?.drawImage(ctx.canvas, 0, 0);
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      ctx.translate(W * 0.5 + (0.5 - camState.x) * W, H * 0.5 + (0.5 - camState.y) * H);
+      ctx.rotate((camState.rotation * Math.PI) / 180);
+      ctx.scale(camState.zoom, camState.zoom);
+      if (camInfo.blurPx > 0.2) ctx.filter = `blur(${camInfo.blurPx.toFixed(1)}px)`;
+      ctx.drawImage(snap, -W * 0.5, -H * 0.5);
+      ctx.restore();
+    }
+  }
+  drawSceneEffectOverlays(ctx, seg.effects, W, H);
+
+  // Authentic P-frame macroblock Datamosh (Effect OR In/Out Transition) — zero blur, zero RGB split, zero tint!
+  const moshFx = (seg.effects || []).find((e) => e.enabled && e.type === "datamosh" && e.intensity > 2);
+  const moshInActive = inActive && tIn?.type === "datamosh";
+  const moshOutActive = outActive && tOut?.type === "datamosh";
+  if (moshFx || moshInActive || moshOutActive) {
+    const transStrength = moshInActive ? (1 - inProg) : moshOutActive ? outProg : 0;
+    const strength = Math.max(moshFx ? moshFx.intensity / 100 : 0, transStrength);
+    if (strength > 0.03) {
+      const moshDir = (moshFx?.params?.direction as "right" | "left" | "both") || "right";
+      const bs = Math.max(8, Math.min(16, Math.round((W / 1080) * 12)));
+      // Keep seed deterministic per segment (or stepped during transition) so frame feels genuinely damaged
+      const seed = moshInActive || moshOutActive ? Math.floor(time * 6) + segIdx * 13 : segIdx * 17 + 7;
+      applyDatamoshToCanvas(ctx, W, H, { intensity: strength, blockSize: bs, direction: moshDir, seed });
+    }
+  }
+
+  // Authentic Vision Tracker (CV) raw hairline annotation (Effect OR In/Out Transition)
+  const cvFx = (seg.effects || []).find((e) => e.enabled && e.type === "cvTracker" && e.intensity > 2);
+  const cvInActive = inActive && tIn?.type === "cvTracker";
+  const cvOutActive = outActive && tOut?.type === "cvTracker";
+  if (cvFx || cvInActive || cvOutActive) {
+    const transStrength = cvInActive ? (1 - inProg) : cvOutActive ? outProg : 0;
+    const strength = Math.max(cvFx ? cvFx.intensity / 100 : 0, transStrength);
+    if (strength > 0.03) {
+      const accent = (cvFx?.params?.accent as "red" | "orange") || "red";
+      const seed = cvInActive || cvOutActive ? Math.floor(time * 4) + segIdx * 19 : segIdx * 23 + 11;
+      applyCvTrackerToCanvas(ctx, W, H, { intensity: strength, accent, seed });
+    }
+  }
+
+  // Authentic direct on-camera Flash Burn (Effect OR In/Out Transition) — pure white clipped subject + bloom
+  const burnFx = (seg.effects || []).find((e) => e.enabled && e.type === "flashBurn" && e.intensity > 2);
+  const burnInActive = inActive && tIn?.type === "flashBurn";
+  const burnOutActive = outActive && tOut?.type === "flashBurn";
+  if (burnFx || burnInActive || burnOutActive) {
+    const transStrength = burnInActive ? (1 - inProg) : burnOutActive ? outProg : 0;
+    const strength = Math.max(burnFx ? burnFx.intensity / 100 : 0, transStrength);
+    if (strength > 0.03) {
+      const shadowCast = (burnFx?.params?.shadowCast as "teal" | "green" | "magenta") || "teal";
+      const seed = burnInActive || burnOutActive ? Math.floor(time * 5) + segIdx * 29 : segIdx * 31 + 13;
+      applyFlashBurnToCanvas(ctx, W, H, { intensity: strength, shadowCast, seed });
+    }
+  }
+
+  // Authentic full-frame Thermal Till Receipt (Effect OR In/Out Transition) — binary dots only, zero colour
+  const rcptFx = (seg.effects || []).find((e) => e.enabled && e.type === "thermalReceipt" && e.intensity > 2);
+  const rcptInActive = inActive && tIn?.type === "thermalReceipt";
+  const rcptOutActive = outActive && tOut?.type === "thermalReceipt";
+  if (rcptFx || rcptInActive || rcptOutActive) {
+    const transStrength = rcptInActive ? (1 - inProg) : rcptOutActive ? outProg : 0;
+    const strength = Math.max(rcptFx ? rcptFx.intensity / 100 : 0, transStrength);
+    if (strength > 0.03) {
+      const subjectMode = (rcptFx?.params?.subjectMode as "auto" | "cutout" | "block") || "auto";
+      const rawPitch = Number(rcptFx?.params?.dotPitch);
+      const dotPitch: 3 | 4 | 5 = rawPitch === 3 || rawPitch === 5 ? rawPitch : 4;
+      const seed = segIdx * 37 + 19;
+      applyThermalReceiptToCanvas(ctx, W, H, { intensity: strength, dotPitch, subjectMode, seed });
+    }
+  }
+
+  // Authentic electric-cyan CRT contour-bending lines on absolute black (Effect OR In/Out Transition)
+  const crtFx = (seg.effects || []).find((e) => e.enabled && e.type === "cyanCrt" && e.intensity > 2);
+  const crtInActive = inActive && tIn?.type === "cyanCrt";
+  const crtOutActive = outActive && tOut?.type === "cyanCrt";
+  if (crtFx || crtInActive || crtOutActive) {
+    const transStrength = crtInActive ? (1 - inProg) : crtOutActive ? outProg : 0;
+    const strength = Math.max(crtFx ? crtFx.intensity / 100 : 0, transStrength);
+    if (strength > 0.03) {
+      const rawPitch = Number(crtFx?.params?.linePitch);
+      const linePitch: 3 | 4 | 5 | 6 =
+        rawPitch === 3 || rawPitch === 5 || rawPitch === 6 ? rawPitch : 4;
+      const seed = crtInActive || crtOutActive ? Math.floor(time * 5) + segIdx * 41 : segIdx * 43 + 23;
+      applyCyanCrtToCanvas(ctx, W, H, { intensity: strength, linePitch, seed });
+    }
+  }
+
+  // Authentic pure 1-Bit ordered dither (Effect OR In/Out Transition) — strictly #000000 and #FFFFFF only
+  const obFx = (seg.effects || []).find((e) => e.enabled && e.type === "oneBitDither" && e.intensity > 2);
+  const obInActive = inActive && tIn?.type === "oneBitDither";
+  const obOutActive = outActive && tOut?.type === "oneBitDither";
+  if (obFx || obInActive || obOutActive) {
+    const rawCell = Number(obFx?.params?.cellSize);
+    const cellSize: 2 | 3 | 4 = rawCell === 2 || rawCell === 4 ? rawCell : 3;
+    const pattern = (obFx?.params?.pattern as OneBitPattern) || "bayer4";
+    const reveal = obFx ? 1 : obInActive ? (1 - inProg) : outProg;
+    const strength = obFx ? obFx.intensity / 100 : 1;
+    applyOneBitDitherToCanvas(ctx, W, H, { intensity: strength, cellSize, pattern, reveal });
+  }
+
+  // Authentic single-channel Magenta Phosphor dot-matrix display (Effect OR In/Out Transition)
+  const magFx = (seg.effects || []).find((e) => e.enabled && e.type === "magentaPhosphor" && e.intensity > 2);
+  const magInActive = inActive && tIn?.type === "magentaPhosphor";
+  const magOutActive = outActive && tOut?.type === "magentaPhosphor";
+  if (magFx || magInActive || magOutActive) {
+    const transStrength = magInActive ? (1 - inProg) : magOutActive ? outProg : 0;
+    const strength = Math.max(magFx ? magFx.intensity / 100 : 0, transStrength);
+    if (strength > 0.03) {
+      const rawPitch = Number(magFx?.params?.dotPitch);
+      const dotPitch: 2 | 3 | 4 = rawPitch === 2 || rawPitch === 4 ? rawPitch : 3;
+      const seed = magInActive || magOutActive ? Math.floor(time * 6) + segIdx * 47 : segIdx * 53 + 29;
+      applyMagentaPhosphorToCanvas(ctx, W, H, { intensity: strength, dotPitch, seed });
+    }
+  }
+
+  // Dedicated dynamic word-by-word captions overlay
+  drawCaptionOverlay(ctx, project, time, W, H);
 }
 
 function concatChunks(chunks: Uint8Array[]): Uint8Array {
@@ -742,16 +924,56 @@ function fmtEta(secs: number): string {
   return m > 0 ? `${m}m ${String(r).padStart(2, "0")}s` : `${r}s`;
 }
 
-export const ExportModal: React.FC<Props> = ({ onClose }) => {
+function collectVideoAudioClips(project: Project) {
+  const out: Array<{
+    url: string;
+    start: number;
+    end: number;
+    sourceStart: number;
+    sourceEnd: number | null;
+    volume: number;
+    muted: boolean;
+    playbackRate: number;
+  }> = [];
+  for (const seg of project.segments) {
+    const segDur = Math.max(0.05, seg.end - seg.start);
+    const visit = (layers: Layer[]) => {
+      for (const l of layers) {
+        if (l.visible && l.type === "video" && l.video && l.video.url && !l.video.muted && (l.video.volume ?? 1) > 0.001) {
+          out.push({
+            url: l.video.url,
+            start: Number((seg.start + l.start * segDur).toFixed(3)),
+            end: Number((seg.start + l.end * segDur).toFixed(3)),
+            sourceStart: Number(l.video.sourceStart || 0),
+            sourceEnd: l.video.sourceEnd ?? null,
+            volume: Number(l.video.volume ?? 1),
+            muted: false,
+            playbackRate: Number(l.video.playbackRate || 1),
+          });
+        }
+        if (l.children?.length) visit(l.children);
+      }
+    };
+    visit(seg.layers);
+  }
+  return out;
+}
+
+export const ExportModal: React.FC<Props> = ({ onClose, onOpenChecker, onOpenCompare }) => {
   const { project, backendOnline } = useProjectStore();
   const [progress, setProgress] = useState(0);
   const [stageLabel, setStageLabel] = useState("");
   const [running, setRunning] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [lastFilename, setLastFilename] = useState<string | null>(null);
   const [encoderUsed, setEncoderUsed] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [exportFps, setExportFps] = useState<number>(project.fps);
-  const [resScale, setResScale] = useState<"full" | "720p">("full");
+  const [resScale, setResScale] = useState<"full" | "720p" | "540p">("full");
+  const [duckMusic, setDuckMusic] = useState(true);
+  const [normalizeLoudness, setNormalizeLoudness] = useState(true);
+  const [first5sOnly, setFirst5sOnly] = useState(false);
+  const [batchExports, setBatchExports] = useState<Array<{ label: string; url: string; sizeMb: string }>>([]);
   const [tabHidden, setTabHidden] = useState<boolean>(document.hidden);
   const cancelRef = useRef(false);
   const activeJobRef = useRef<string | null>(null);
@@ -772,14 +994,12 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [running]);
 
+  const scaleH = resScale === "540p" ? 540 : resScale === "720p" ? 720 : project.aspect.height;
   const targetW =
-    resScale === "720p"
-      ? Math.max(240, Math.round(((project.aspect.width / Math.max(1, project.aspect.height)) * 720) / 2) * 2)
-      : project.aspect.width;
-  const targetH =
-    resScale === "720p"
-      ? 720
-      : project.aspect.height;
+    resScale === "full"
+      ? project.aspect.width
+      : Math.max(240, Math.round(((project.aspect.width / Math.max(1, project.aspect.height)) * scaleH) / 2) * 2);
+  const targetH = scaleH;
 
   const handleCancel = async () => {
     cancelRef.current = true;
@@ -790,7 +1010,7 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
     }
   };
 
-  const runExport = async () => {
+  const runExport = async (overrideAspect?: { width: number; height: number; label: string }) => {
     setRunning(true);
     cancelRef.current = false;
     setErr(null);
@@ -799,9 +1019,11 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
     let jobId: string | null = null;
     try {
       await document.fonts.ready;
+      const runW = overrideAspect ? overrideAspect.width : targetW;
+      const runH = overrideAspect ? overrideAspect.height : targetH;
       setStageLabel("Preloading & scaling media...");
       const [imgs, vids] = await Promise.all([
-        preloadImages(project, targetW, targetH),
+        preloadImages(project, runW, runH),
         preloadVideos(project),
       ]);
       const blurCache: BlurCache = { map: new Map(), maxEntries: 64 };
@@ -817,25 +1039,41 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
 
       const scaledProject: Project = {
         ...project,
-        aspect: { ...project.aspect, width: targetW, height: targetH },
+        aspect: { ...project.aspect, width: runW, height: runH },
       };
 
       const canvas = document.createElement("canvas");
-      canvas.width = targetW;
-      canvas.height = targetH;
+      canvas.width = runW;
+      canvas.height = runH;
       const scratch = document.createElement("canvas");
-      scratch.width = targetW;
-      scratch.height = targetH;
+      scratch.width = runW;
+      scratch.height = runH;
       const ctx = canvas.getContext("2d", { alpha: false })!;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "medium";
 
       const fps = exportFps;
-      const totalFrames = Math.max(1, Math.ceil(project.duration * fps));
+      const runDuration = first5sOnly ? Math.min(5.0, project.duration) : project.duration;
+      const totalFrames = Math.max(1, Math.ceil(runDuration * fps));
       const BATCH_SIZE = 24;
 
+      // Auto-carve a 0.45s silence bed before any beat marked isMostPersonal
+      const silenceRanges = project.segments
+        .filter((s) => s.slots?.isMostPersonal === "true" && s.start > 0.2)
+        .map((s) => ({ start: Math.max(0, s.start - 0.45), end: s.start }));
+
       setStageLabel("Starting live FFmpeg pipe...");
-      const init = await api.exportStreamInit(fps, project.audioUrl, project.duration, project.audioClips);
+      const videoAudioClips = collectVideoAudioClips(project);
+      const init = await api.exportStreamInit(
+        fps,
+        project.audioUrl,
+        runDuration,
+        project.audioClips,
+        videoAudioClips,
+        duckMusic,
+        normalizeLoudness,
+        silenceRanges
+      );
       jobId = init.jobId;
       activeJobRef.current = jobId;
       setEncoderUsed(init.encoder);
@@ -896,7 +1134,12 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
       setProgress(100);
       setEncoderUsed(result.encoder);
       setDownloadUrl(result.downloadUrl);
+      setLastFilename(result.downloadUrl.split("/").pop() || null);
       setStageLabel(`Done · ${result.framesWritten} frames · ${(result.sizeBytes / 1024 / 1024).toFixed(2)} MB`);
+      setBatchExports((prev) => [
+        { label: `${targetW}×${targetH} @ ${fps}fps`, url: result.downloadUrl, sizeMb: (result.sizeBytes / 1024 / 1024).toFixed(2) },
+        ...prev.slice(0, 4),
+      ]);
     } catch (e: unknown) {
       if (jobId) {
         await api.exportStreamCancel(jobId);
@@ -921,9 +1164,10 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
         <div className="field-row">
           <div className="field">
             <span>Resolution</span>
-            <select disabled={running} value={resScale} onChange={(e) => setResScale(e.target.value as "full" | "720p")}>
+            <select disabled={running} value={resScale} onChange={(e) => setResScale(e.target.value as "full" | "720p" | "540p")}>
               <option value="full">Full ({project.aspect.width}×{project.aspect.height})</option>
               <option value="720p">Fast 720p ({Math.max(240, Math.round(((project.aspect.width / Math.max(1, project.aspect.height)) * 720) / 2) * 2)}×720)</option>
+              <option value="540p">Draft 540p ({Math.max(240, Math.round(((project.aspect.width / Math.max(1, project.aspect.height)) * 540) / 2) * 2)}×540)</option>
             </select>
           </div>
           <div className="field">
@@ -935,6 +1179,31 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
             </select>
           </div>
         </div>
+        <label className="chk" style={{ fontSize: 11.5 }}>
+          <input type="checkbox" checked={duckMusic} onChange={(e) => setDuckMusic(e.target.checked)} disabled={running} />
+          Auto-duck background music under voiceover (includes unmuted video-layer audio)
+        </label>
+        <div className="field-row">
+          <label className="chk" style={{ fontSize: 11.5 }}>
+            <input type="checkbox" checked={normalizeLoudness} onChange={(e) => setNormalizeLoudness(e.target.checked)} disabled={running} />
+            Normalize to −14 LUFS (peaks &lt; −1 dB)
+          </label>
+          <label className="chk" style={{ fontSize: 11.5 }}>
+            <input type="checkbox" checked={first5sOnly} onChange={(e) => setFirst5sOnly(e.target.checked)} disabled={running} />
+            Start Small: First 5s only
+          </label>
+        </div>
+        {batchExports.length > 1 && (
+          <div className="section" style={{ gap: 4 }}>
+            <span className="hint">Recent renders this session:</span>
+            {batchExports.map((b) => (
+              <div key={b.url} style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
+                <span>{b.label} ({b.sizeMb} MB)</span>
+                <a href={b.url} download>Download</a>
+              </div>
+            ))}
+          </div>
+        )}
         {!backendOnline && (
           <p className="hint" style={{ color: "#f59e0b" }}>
             Backend offline — start FastAPI + FFmpeg to export MP4, or download the Project JSON below.
@@ -953,11 +1222,19 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
         )}
         {err && <div className="hint" style={{ color: "#fca5a5" }}>{err}</div>}
         {downloadUrl && (
-          <div className="section" style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+          <div className="section" style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
             <span className="hint">Encoded with <strong>{encoderUsed}</strong></span>
-            <a href={downloadUrl} download>
-              <button className="primary"><Download size={13} /> Download MP4</button>
-            </a>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {lastFilename && onOpenChecker && (
+                <button onClick={() => onOpenChecker(`/media/exports/${lastFilename}`)}>Run Checker QA</button>
+              )}
+              {lastFilename && onOpenCompare && (
+                <button onClick={() => onOpenCompare(`/media/exports/${lastFilename}`)}>RAW vs EDITED</button>
+              )}
+              <a href={downloadUrl} download>
+                <button className="primary"><Download size={13} /> Download MP4</button>
+              </a>
+            </div>
           </div>
         )}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
@@ -976,7 +1253,24 @@ export const ExportModal: React.FC<Props> = ({ onClose }) => {
               Export JSON
             </button>
           )}
-          <button className="primary" disabled={running || !backendOnline} onClick={runExport}>
+          <button
+            disabled={running || !backendOnline}
+            title="Queue 9:16, 16:9, and 1:1 renders sequentially"
+            onClick={async () => {
+              const queue = [
+                { label: "9:16", width: 1080, height: 1920 },
+                { label: "16:9", width: 1920, height: 1080 },
+                { label: "1:1", width: 1080, height: 1080 },
+              ];
+              for (const q of queue) {
+                if (cancelRef.current) break;
+                await runExport(q);
+              }
+            }}
+          >
+            Batch 3 Formats
+          </button>
+          <button className="primary" disabled={running || !backendOnline} onClick={() => runExport()}>
             {running ? "Streaming..." : "Start MP4 Render"}
           </button>
         </div>

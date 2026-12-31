@@ -1,13 +1,21 @@
 import type {
-  AspectConfig, AudioClip, CustomFontAsset, LibraryAudioItem, LibraryVideoItem, Palette, Project, TemplateDef, TranscriptCue, UploadedImageAsset,
+  AspectConfig, AudioClip, CustomFontAsset, DirectorPlan, DirectorPromptItem, HopEffectItem,
+  LibraryAudioItem, LibraryVideoItem, Palette, Project, QAReport, SfxItem, ShotListItem,
+  StockSearchResult, StylePackInfo, TasteStyle, TemplateDef, TranscriptCue, UploadedImageAsset,
+  VideoCueAsset,
 } from "../types/scene";
 
 export const api = {
   async health(): Promise<{
     status: string;
     ffmpegAvailable: boolean;
+    ffprobeAvailable?: boolean;
+    ytdlpAvailable?: boolean;
+    memelabOnline?: boolean;
     geminiConfigured: boolean;
     geminiModel: string;
+    pexelsConfigured?: boolean;
+    pixabayConfigured?: boolean;
     whisperModel: string;
     rembgModel: string;
   }> {
@@ -21,6 +29,109 @@ export const api = {
     if (!r.ok) throw new Error("Failed to load templates");
     const d = await r.json();
     return d.templates || [];
+  },
+
+  async listTemplatesWithPacks(): Promise<{ templates: TemplateDef[]; packs: StylePackInfo[] }> {
+    const r = await fetch("/api/templates");
+    if (!r.ok) throw new Error("Failed to load templates");
+    const d = await r.json();
+    return { templates: d.templates || [], packs: d.packs || [] };
+  },
+
+  async listSfx(): Promise<SfxItem[]> {
+    const r = await fetch("/api/sfx");
+    if (!r.ok) return [];
+    const d = await r.json();
+    return d.sfx || [];
+  },
+
+  async getShotList(payload: {
+    transcriptText: string;
+    cues: TranscriptCue[];
+    images: UploadedImageAsset[];
+    videos: VideoCueAsset[];
+  }): Promise<{ duration: number; totalBeats: number; missingAssets: number; items: ShotListItem[] }> {
+    const r = await fetch("/api/planner/shot-list", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Shot list failed");
+    return r.json();
+  },
+
+  async computeRoughCut(payload: {
+    url: string;
+    duration?: number;
+    words?: { word: string; start: number; end: number }[];
+    minSilenceDur?: number;
+    removeFillers?: boolean;
+  }): Promise<{
+    originalDuration: number;
+    newDuration: number;
+    savedSeconds: number;
+    silenceCount: number;
+    fillerCount: number;
+    keeps: Array<{ sourceStart: number; sourceEnd: number; start: number; end: number }>;
+  }> {
+    const r = await fetch("/api/audio/rough-cut", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Rough-cut failed");
+    return r.json();
+  },
+
+  async detectBeats(url: string): Promise<{ bpm: number; beats: number[] }> {
+    const r = await fetch("/api/audio/beats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url }),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Beat detection failed");
+    return r.json();
+  },
+
+  async batchCutout(urls: string[], modelName = "silueta"): Promise<Array<{ url: string; ok: boolean; cutoutUrl?: string; error?: string }>> {
+    const r = await fetch("/api/assets/batch-cutout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls, modelName }),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Batch cutout failed");
+    const d = await r.json();
+    return d.results || [];
+  },
+
+  async searchAssets(query: string, kind = "all"): Promise<{
+    results: StockSearchResult[];
+    providers: { local: boolean; pexels: boolean; pixabay: boolean };
+  }> {
+    const r = await fetch("/api/assets/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, kind }),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Asset search failed");
+    return r.json();
+  },
+
+  async fetchStockAsset(payload: {
+    url: string;
+    kind: "image" | "video";
+    title: string;
+    folder?: string;
+    source?: string;
+    removeBg?: boolean;
+  }): Promise<{ url: string; cutoutUrl?: string | null; filename: string; folder: string; title: string }> {
+    const r = await fetch("/api/assets/fetch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Download failed");
+    return r.json();
   },
 
   async importTemplateFile(file: File): Promise<TemplateDef> {
@@ -150,7 +261,7 @@ export const api = {
     return d.cutoutUrl;
   },
 
-  async listLibraryImages(): Promise<Array<{ name: string; folder: string; url: string; cutoutUrl: string | null }>> {
+  async listLibraryImages(): Promise<Array<{ name: string; folder: string; url: string; cutoutUrl: string | null; tags?: string[]; platform?: string }>> {
     const r = await fetch("/api/library-images");
     if (!r.ok) return [];
     const d = await r.json();
@@ -188,9 +299,16 @@ export const api = {
     transcriptText: string;
     cues: TranscriptCue[];
     images: UploadedImageAsset[];
+    videos?: VideoCueAsset[];
     audioUrl: string | null;
     audioName: string | null;
     audioDuration: number | null;
+    musicUrl?: string | null;
+    stylePack?: string;
+    includeCaptions?: boolean;
+    captionStyle?: string;
+    autoSfx?: boolean;
+    duckMusic?: boolean;
     aspect: AspectConfig;
     fps: 24 | 30 | 60;
     useGemini: boolean;
@@ -234,13 +352,30 @@ export const api = {
     fps: number,
     audioUrl: string | null,
     duration: number,
-    audioClips?: AudioClip[]
+    audioClips?: AudioClip[],
+    videoAudioClips?: Array<{
+      url: string;
+      start: number;
+      end: number;
+      sourceStart: number;
+      sourceEnd: number | null;
+      volume: number;
+      muted: boolean;
+      playbackRate: number;
+    }>,
+    duckMusic?: boolean,
+    normalizeLoudness?: boolean,
+    silenceRanges?: Array<{ start: number; end: number }>
   ): Promise<{ jobId: string; encoder: string }> {
     const fd = new FormData();
     fd.append("fps", String(fps));
     fd.append("duration", String(duration));
     if (audioUrl) fd.append("audio_url", audioUrl);
     if (audioClips && audioClips.length > 0) fd.append("audio_clips_json", JSON.stringify(audioClips));
+    if (videoAudioClips && videoAudioClips.length > 0) fd.append("video_audio_json", JSON.stringify(videoAudioClips));
+    if (duckMusic) fd.append("duck_music", "true");
+    if (normalizeLoudness) fd.append("normalize_loudness", "true");
+    if (silenceRanges && silenceRanges.length > 0) fd.append("silence_ranges_json", JSON.stringify(silenceRanges));
     const r = await fetch("/api/export/stream/init", { method: "POST", body: fd });
     if (!r.ok) {
       let msg = `Stream init failed (HTTP ${r.status})`;
@@ -323,6 +458,199 @@ export const api = {
     if (audioUrl) fd.append("audio_url", audioUrl);
     const r = await fetch("/api/export/finalize", { method: "POST", body: fd });
     if (!r.ok) throw new Error((await r.json()).detail || "MP4 finalize failed");
+    return r.json();
+  },
+
+  // --- Exports Listing ---
+  async listExports(): Promise<Array<{ filename: string; url: string; downloadUrl: string; sizeBytes: number; duration: number; width: number; height: number }>> {
+    const r = await fetch("/api/exports/list");
+    if (!r.ok) return [];
+    const d = await r.json();
+    return d.exports || [];
+  },
+
+  // --- Hop Effects & Curated Resources ---
+  async getHopEffects(): Promise<{
+    effects: HopEffectItem[];
+    moments: string[];
+    captionStyles: Array<{ id: string; label: string }>;
+    resources: { sounds: any[]; fonts: any[]; logos: any[]; musicTip: string };
+  }> {
+    const r = await fetch("/api/hop-effects");
+    if (!r.ok) throw new Error("Failed to load Hop effects catalog");
+    return r.json();
+  },
+
+  // --- Director Workflow (Stages 1, 2, 3) ---
+  async listDirectorProjects(): Promise<Array<{ id: string; title: string; duration: number; beatsCount: number; planApproved: boolean; previewApproved: boolean }>> {
+    const r = await fetch("/api/director/projects");
+    if (!r.ok) return [];
+    return (await r.json()).projects || [];
+  },
+
+  async getDirectorProject(id: string): Promise<DirectorPlan> {
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}`);
+    if (!r.ok) throw new Error("Director project not found");
+    return (await r.json()).plan;
+  },
+
+  async directorIngest(opts: { file?: File; videoUrl?: string; title?: string; modelSize?: string }): Promise<any> {
+    const fd = new FormData();
+    if (opts.file) fd.append("file", opts.file);
+    if (opts.videoUrl) fd.append("video_url", opts.videoUrl);
+    if (opts.title) fd.append("title", opts.title);
+    fd.append("model_size", opts.modelSize || "small");
+    const r = await fetch("/api/director/ingest", { method: "POST", body: fd });
+    if (!r.ok) throw new Error((await r.json()).detail || "Clip ingest failed");
+    return r.json();
+  },
+
+  async directorCreatePlan(payload: Record<string, any>): Promise<DirectorPlan> {
+    const r = await fetch("/api/director/plan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Plan build failed");
+    return (await r.json()).plan;
+  },
+
+  async directorUpdatePlan(id: string, patch: Partial<DirectorPlan>): Promise<DirectorPlan> {
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Plan update failed");
+    return (await r.json()).plan;
+  },
+
+  async directorGeneratePrompts(id: string): Promise<{ imagesDir: string; prompts: DirectorPromptItem[]; phonePhotoBeats: any[] }> {
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}/prompts`, { method: "POST" });
+    if (!r.ok) throw new Error((await r.json()).detail || "Prompt generation failed");
+    return r.json();
+  },
+
+  async directorScanImages(id: string): Promise<{ bound: number; filesFound: string[]; plan: DirectorPlan }> {
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}/scan-images`, { method: "POST" });
+    if (!r.ok) throw new Error((await r.json()).detail || "Image scan failed");
+    return r.json();
+  },
+
+  async directorUploadBeatImage(id: string, filename: string, file: File): Promise<{ bound: number; plan: DirectorPlan }> {
+    const fd = new FormData();
+    fd.append("filename", filename);
+    fd.append("file", file);
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}/upload-image`, { method: "POST", body: fd });
+    if (!r.ok) throw new Error((await r.json()).detail || "Beat image upload failed");
+    return r.json();
+  },
+
+  async directorRender(id: string, opts: { previewFirst5s: boolean; useSpeakerCutout: boolean; normalizeLoudness: boolean; fps?: number }): Promise<{
+    mode: string;
+    duration: number;
+    filename: string;
+    mediaUrl: string;
+    downloadUrl: string;
+    sizeBytes: number;
+    stills: Array<{ index: number; t: number; url: string }>;
+  }> {
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}/render`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(opts),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Poster Reel render failed");
+    return r.json();
+  },
+
+  async directorToStudio(id: string): Promise<Project> {
+    const r = await fetch(`/api/director/projects/${encodeURIComponent(id)}/to-studio`, { method: "POST" });
+    if (!r.ok) throw new Error((await r.json()).detail || "Convert to studio project failed");
+    return (await r.json()).project;
+  },
+
+  // --- Taste / House Style Library ---
+  async listStyles(): Promise<TasteStyle[]> {
+    const r = await fetch("/api/styles");
+    if (!r.ok) return [];
+    return (await r.json()).styles || [];
+  },
+
+  async saveStyle(style: Partial<TasteStyle>): Promise<TasteStyle> {
+    const r = await fetch("/api/styles", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(style),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Style save failed");
+    return (await r.json()).style;
+  },
+
+  async appendStyleRule(id: string, time: string, rule: string, addToNever: boolean): Promise<TasteStyle> {
+    const r = await fetch(`/api/styles/${encodeURIComponent(id)}/rule`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ time, rule, addToNever }),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Failed to add rule");
+    return (await r.json()).style;
+  },
+
+  async extractReferenceSheet(file: File): Promise<{ sheetUrl: string; videoUrl: string; intervalSec: number; frames: number }> {
+    const fd = new FormData();
+    fd.append("file", file);
+    const r = await fetch("/api/styles/reference-sheet", { method: "POST", body: fd });
+    if (!r.ok) throw new Error((await r.json()).detail || "Reference sheet extraction failed");
+    return r.json();
+  },
+
+  // --- Checker / Picky-Editor QA ---
+  async runQaCheck(payload: { videoUrl: string; directorProjectId?: string; retranscribe?: boolean }): Promise<QAReport> {
+    const r = await fetch("/api/qa/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "QA check failed");
+    return r.json();
+  },
+
+  async uploadAndCheckQa(file: File, directorProjectId?: string, retranscribe = false): Promise<QAReport & { videoUrl: string }> {
+    const fd = new FormData();
+    fd.append("file", file);
+    if (directorProjectId) fd.append("director_project_id", directorProjectId);
+    fd.append("retranscribe", String(retranscribe));
+    const r = await fetch("/api/qa/upload-and-check", { method: "POST", body: fd });
+    if (!r.ok) throw new Error((await r.json()).detail || "QA upload check failed");
+    return r.json();
+  },
+
+  // --- RAW vs EDITED Comparison Exporter ---
+  async renderCompareReel(payload: {
+    rawUrl: string;
+    editedUrl: string;
+    headline: string;
+    layout: "stacked" | "side_by_side";
+    accent: string;
+    previewOnly: boolean;
+  }): Promise<{
+    jobId: string;
+    mode: "preview" | "render";
+    stills: Array<{ label: string; t: number; url: string }>;
+    syncWarning?: string | null;
+    durationDeltaSec?: number;
+    downloadUrl?: string;
+    mediaUrl?: string;
+    filename?: string;
+    sizeBytes?: number;
+  }> {
+    const r = await fetch("/api/compare/render", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error((await r.json()).detail || "Compare render failed");
     return r.json();
   },
 };

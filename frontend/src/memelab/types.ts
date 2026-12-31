@@ -158,3 +158,91 @@ export interface HistoryEntry {
   thumb?: string | null;
   ts: number;
 }
+
+export interface SaveFolderInfo {
+  name: string;
+  relPath: string;
+  fullPath: string;
+  fileCount: number;
+}
+
+export interface FolderListResponse {
+  ok: boolean;
+  rootDir: string;
+  excluded: string[];
+  folders: SaveFolderInfo[];
+}
+
+export interface CropRect {
+  enabled: boolean;
+  x: number; // normalized 0..1
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface SaveMediaRequest {
+  folder: string;
+  filename: string;
+  overwrite?: boolean;
+  kind: "image" | "video" | "audio";
+  url?: string;
+  source?: "direct" | "youtube" | "hls" | "local";
+  localId?: string;
+  youtubeUrl?: string;
+  formatId?: string;
+  height?: number | null;
+  mode?: "video" | "audio" | "mp3";
+  title?: string;
+  platform?: string;
+  tags?: string[];
+  durationHint?: number | null;
+  includeAudio?: boolean;
+  crop?: CropRect;
+  trim?: {
+    enabled: boolean;
+    start: number;
+    end: number;
+    fastCopy: boolean;
+  };
+}
+
+export interface SaveMediaResponse {
+  ok: boolean;
+  folder: string;
+  filename: string;
+  savedPath: string;
+  workspaceUrl?: string;
+  metaPath?: string | null;
+  sizeBytes: number;
+  sizeH: string | null;
+  trimmed: boolean;
+  cropped?: boolean;
+  hasAudio?: boolean;
+  method: string;
+  error?: string;
+}
+
+export interface SaveModalTarget {
+  kind: "image" | "video" | "audio";
+  title: string;
+  defaultFilename: string;
+  extHint: string;
+  previewSrc: string;
+  fallbackPreviewSrc?: string;
+  poster?: string;
+  isHls?: boolean;
+  rawUrl: string;
+  browserDownloadHref: string;
+  source: "direct" | "youtube" | "hls" | "local";
+  localId?: string;
+  youtubeUrl?: string;
+  youtubeVideoId?: string;
+  embedUrl?: string;
+  needsTranscode?: boolean;
+  formatId?: string;
+  height?: number | null;
+  mode?: "video" | "audio" | "mp3";
+  durationHint?: number | null;
+  qualityLabel?: string;
+}
